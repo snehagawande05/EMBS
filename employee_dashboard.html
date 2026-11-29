@@ -573,6 +573,7 @@
           <button class="nav-menu-item" onclick="closeNavMenu(); openBankDocsModal('bank');">📁 Bank &amp; Docs</button>
           <button class="nav-menu-item" onclick="closeNavMenu(); openPasswordModal();">🔒 Change Password</button>
           <button class="nav-menu-item" onclick="closeNavMenu(); openHolidayCalendarModal();">📅 Academic Calendar</button>
+          <button class="nav-menu-item" onclick="closeNavMenu(); openBankDocsModal('slips');">💸 Payment Slip</button>
         </div>
       </div>
       <button class="nav-btn logout" onclick="doLogout()">🚪 Logout</button>
@@ -587,7 +588,8 @@
     <button class="nav-btn" onclick="openTargetModal()">🎯 My Target</button>
     <button class="nav-btn" onclick="openBankDocsModal('bank')">📁 Bank & Docs</button>
     <button class="nav-btn" onclick="openPasswordModal()">🔒 Change Password</button>
-    <button class="nav-btn" onclick="openHolidayCalendarModal()">📅 Academic Calendar</button>
+     <button class="nav-btn" onclick="openHolidayCalendarModal()">📅 Academic Calendar</button>
+    <button class="nav-btn" onclick="openBankDocsModal('slips')">💸 Payment Slip</button>
     <button class="nav-btn logout" onclick="doLogout()">🚪 Logout</button>
   </div>
 
@@ -671,7 +673,10 @@
 
     <!-- NEW Daily Tasks Section -->
      <div class="tasks-section" id="dailyTasksSection" style="display: none; margin-bottom: 22px;">
-  <div class="section-label">🔄 Today's Daily Tasks</div>
+     <div class="section-label" style="justify-content:space-between;">
+    <span>🔄 Today's Daily Tasks</span>
+    <button type="button" class="btn-dt-add" onclick="openDailyTasksModal(); toggleDtModalAddForm();">+ Add Task</button>
+  </div>
   <div id="dailyChecklistCard"></div>
 </div>
 
@@ -1468,23 +1473,28 @@
         const slips = (payload.data && payload.data.data) || [];
         if (!slips.length) { wrapper.innerHTML = '<div class="empty-note">No salary slip has been generated yet.</div>'; return; }
         const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-        wrapper.innerHTML = slips.map(s => `
-          <div class="leave-row-item" style="cursor:pointer;" onclick="openSlipDetail('${s.slip_id}')">
-            <div class="leave-row-left">
-              <div class="leave-type-text">${monthNames[(parseInt(s.month) || 1) - 1]} ${s.year}</div>
-              <div class="leave-dates-text">Net Pay: ₹${parseFloat(s.net_salary || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</div>
-            </div>
-            <span class="badge badge-completed">View →</span>
-          </div>`).join('');
-      } catch (e) { wrapper.innerHTML = '<div class="empty-note">Could not load salary slips.</div>'; }
-    }
+                 wrapper.innerHTML = slips.map(s => {
+          const m = (parseInt(s.month) || 1);
+          const open = isSlipUnlocked(s);
+          const unlockOn = slipUnlockDate(m, parseInt(s.year, 10)).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+          return `
+            <div class="leave-row-item" style="${open ? 'cursor:pointer;' : 'opacity:0.7;'}" ${open ? `onclick="openSlipDetail('${s.slip_id}')"` : ''}>
+              <div class="leave-row-left">
+                <div class="leave-type-text">${monthNames[m - 1]} ${s.year}</div>
+                <div class="leave-dates-text">${open ? 'Net Pay: ₹' + parseFloat(s.net_salary || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 }) : '🔒 Available from ' + unlockOn}</div>
+              </div>
+              <span class="badge ${open ? 'badge-completed' : 'badge-pending'}">${open ? 'View →' : 'Locked'}</span>
+            </div>`;
+        }).join('');
 
     async function openSlipDetail(slipId) {
       try {
         const res = await fetch(`${API_URL}?action=getSingleSalarySlip&token=${TOKEN}&slip_id=${slipId}`);
         const payload = await res.json();
         if (payload.status === 'success') {
-          const b = payload.data; const s = b.slip;
+                    const b = payload.data; const s = b.slip;
+          if (!isSlipUnlocked(s)) { showToast('This payment slip is not available yet.'); return; }
+          window._currentSlipUnlocked = true;
           const monthNamesFull = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
           document.getElementById('slipPeriod').textContent = `Statement Period: ${monthNamesFull[parseInt(s.month) || 1] || 'Month ' + s.month} — ${s.year}`;
           document.getElementById('slipEmpId').textContent = s.emp_id || '—';
@@ -1504,15 +1514,31 @@
       } catch (e) { showToast('Network error.'); }
     }
 
-    function printSalarySlip() {
+         function printSalarySlip() {
+      if (!window._currentSlipUnlocked) { showToast('This payment slip is not available yet.'); return; }
       const cardEl = document.getElementById('empSlipCard');
       const printWindow = window.open('', '_blank');
       printWindow.document.write(`<html><head><title>Salary Slip</title><style>body{font-family:Inter,sans-serif;margin:0;padding:24px;background:#fff;}table{border-collapse:collapse;width:100%;}</style></head><body>${cardEl.outerHTML}</body></html>`);
       printWindow.document.close();
       setTimeout(() => printWindow.print(), 350);
     }
-    function closeSlipDetail() { document.getElementById('slipDetailWrapper').style.display = 'none'; document.getElementById('slipsListWrapper').style.display = 'block'; }
+     // Slip unlock rule: slip wale mahine ke last din se N din pehle se available
+    const SLIP_UNLOCK_DAYS_BEFORE = 4;
 
+    function slipUnlockDate(month, year) {
+      const d = new Date(year, month, 0);               // us mahine ka last din
+      d.setDate(d.getDate() - SLIP_UNLOCK_DAYS_BEFORE);
+      return d;
+    }
+    function isSlipUnlocked(s) {
+      return TODAY >= slipUnlockDate(parseInt(s.month, 10) || 1, parseInt(s.year, 10));
+    }
+
+    function closeSlipDetail() {
+      window._currentSlipUnlocked = false;
+      document.getElementById('slipDetailWrapper').style.display = 'none';
+      document.getElementById('slipsListWrapper').style.display = 'block';
+    }
     function openPasswordModal() { document.getElementById('changePasswordForm').reset(); document.getElementById('passwordModal').classList.add('open'); }
 
     async function submitPasswordChange(e) {
@@ -2417,7 +2443,7 @@ function renderTaskCard(t) {
         const d = done[t.id];
         return `<div class="dt-item" style="display:flex; justify-content:space-between; gap:8px; align-items:center; padding:9px 12px;">
         <div class="dt-item-title" style="${d ? '' : 'color:var(--text-dim);'}">${d ? '✓' : '○'} ${escapeHtml(t.title || '')}${d && d.value !== undefined ? ': <span style="color:var(--accent);">' + escapeHtml(String(d.value)) + '</span>' : ''}</div>
-          <span style="font-size:11.5px; color:var(--text-dim); white-space:nowrap;">${d ? fmt(d.at) : 'pending'}</span>
+        <span style="font-size:11.5px; white-space:nowrap; color:${d ? 'var(--text-dim)' : (dateKey < chkTodayKey() ? '#B91C1C' : '#92400E')};">${d ? fmt(d.at) : (dateKey < chkTodayKey() ? 'Not done' : 'Pending')}</span>
         </div>`;
       }).join('');
     }
@@ -2480,7 +2506,12 @@ function chkMarkDone(id, value) {
   if (_chkTasks.length && _chkTasks.every(t => state[String(t.task_id)])) showToast("All of today's tasks are done! 🎉");
 }
 
-function toggleDailyChecklist(taskId) {
+ function toggleDailyChecklist(taskId) {
+  if (_chkDay && _chkDay !== chkTodayKey()) {   // din badal gaya, purani checklist lock
+    showToast('This day is over. Pending tasks cannot be completed now.');
+    loadTasks();
+    return;
+  }
   const id = String(taskId);
   const state = chkLoad();
   if (state[id]) {            // untick
