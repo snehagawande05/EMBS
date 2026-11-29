@@ -532,29 +532,25 @@
     .btn-download-pdf { background: #6E217D; }
     .punch-col-label { color: #85728F; }
     .bd-tab.active { border-bottom-color: #6E217D; }
-    /* ═══ Daily Checklist card ═══ */
+     /* ═══ Daily Checklist card (white + purple) ═══ */
 #dailyChecklistCard { margin-bottom: 14px; }
-.chk-widget { max-width: 460px; border-radius: 22px; overflow: hidden; border: 1px solid #2c2c2e; background: #212121; box-shadow: 0 10px 28px rgba(38,17,43,0.18); }
-.chk-head { background: #1473E6; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; }
+.chk-widget { max-width: 460px; border-radius: 22px; overflow: hidden; border: 1px solid #E4D9E9; background: #FFFFFF; box-shadow: 0 10px 28px rgba(110,33,125,0.12); }
+.chk-head { background: #6E217D; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; }
 .chk-head-title { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; }
 .chk-head-title svg { width: 26px; height: 26px; flex-shrink: 0; }
 .chk-count { background: rgba(255,255,255,0.22); border-radius: 99px; padding: 4px 12px; font-size: 13px; font-weight: 700; white-space: nowrap; }
 .chk-body { padding: 4px 20px 6px; }
 .chk-row { display: flex; align-items: center; gap: 14px; cursor: pointer; }
-.chk-text { flex: 1; min-width: 0; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.09); color: #F2F2F7; font-size: 16.5px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.15s; }
+.chk-text { flex: 1; min-width: 0; padding: 14px 0; border-bottom: 1px solid #EEE7F1; color: #26112B; font-size: 16.5px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.15s; }
 .chk-row:last-child .chk-text { border-bottom: none; }
-.chk-row.done .chk-text { color: #8E8E93; text-decoration: line-through; }
-.chk-radio { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin: 0; flex-shrink: 0; border: 2px solid #8E8E93; border-radius: 50%; background: transparent; cursor: pointer; display: grid; place-content: center; transition: background 0.15s, border-color 0.15s; }
-.chk-radio:hover { border-color: #C7C7CC; }
-.chk-radio:checked { background: #34C759; border-color: #34C759; }
+.chk-row.done .chk-text { color: #A39AAA; text-decoration: line-through; }
+.chk-radio { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin: 0; flex-shrink: 0; border: 2px solid #A39AAA; border-radius: 50%; background: transparent; cursor: pointer; display: grid; place-content: center; transition: background 0.15s, border-color 0.15s; }
+.chk-radio:hover { border-color: #6E217D; }
+.chk-radio:checked { background: #6E217D; border-color: #6E217D; }
 .chk-radio:checked::after { content: ''; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
-.chk-more { display: block; width: 100%; background: none; border: none; text-align: left; padding: 10px 20px 16px; font-size: 15px; color: #8E8E93; cursor: pointer; font-family: 'Inter', sans-serif; }
-.chk-more:hover { color: #C7C7CC; }
+.chk-more { display: block; width: 100%; background: none; border: none; text-align: left; padding: 10px 20px 16px; font-size: 15px; color: #6E217D; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
+.chk-more:hover { color: #581C66; }
 .chk-foot-pad { height: 10px; }
-/* Inside the Daily Tasks popup: card fills the full width */
-.modal-body #dailyChecklistCard { margin-bottom: 16px; }
-.modal-body .chk-widget { max-width: 100%; width: 100%; }
-#dailyTasksList { width: 100%; }
   </style>
 </head>
 
@@ -674,10 +670,10 @@
     </div>
 
     <!-- NEW Daily Tasks Section -->
-    <div class="tasks-section" id="dailyTasksSection" style="display: none; margin-bottom: 22px;">
-             <div class="section-label">🔄 Today's Daily Tasks</div>
-      <div id="dailyTasksListContainer" style="display: flex; flex-direction: column; gap: 10px;"></div>
-    </div>
+     <div class="tasks-section" id="dailyTasksSection" style="display: none; margin-bottom: 22px;">
+  <div class="section-label">🔄 Today's Daily Tasks</div>
+  <div id="dailyChecklistCard"></div>
+</div>
 
     <div class="tasks-section">
       <div class="section-label">📋 My Tasks</div>
@@ -705,7 +701,7 @@
       <div class="modal-card">
         <div class="modal-header"><h3>📝 My Self-Logged Tasks</h3><button class="modal-close-btn" onclick="closeDailyTasksModal()">✕ Close</button></div>
         <div class="modal-body">
-          <div id="dailyChecklistCard"></div>
+          
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
             <div style="font-size:12px; color:var(--text-muted);">Your self-logged daily work, submitted for admin approval.</div>
             <button type="button" class="btn-dt-add" id="dtmAddToggleBtn" onclick="toggleDtModalAddForm()">+ Add Task</button>
@@ -726,6 +722,16 @@
         </div>
       </div>
     </div>
+    <div class="modal-overlay" id="chkInputModal" style="z-index:2100;">
+  <div class="modal-card">
+    <div class="modal-header"><h3>🔢 Enter Number</h3><button class="modal-close-btn" onclick="closeChkInput()">✕ Close</button></div>
+    <div class="modal-body">
+      <div id="chkInputTitle" style="font-weight:700; margin-bottom:12px;"></div>
+      <div class="form-group"><label>Number *</label><input type="number" id="chkInputValue" min="0" step="1" placeholder="e.g. 12" /></div>
+      <button class="btn-submit-leave" onclick="saveChkInput()">Save &amp; Mark Done</button>
+    </div>
+  </div>
+</div>
 
     <div class="modal-overlay" id="submitWorkModal" style="z-index:300;">
       <div class="modal-card">
@@ -1928,10 +1934,9 @@
     let _dtmEditingTaskId = null;
     let _dtmTasksCache = {};
 
-    function openDailyTasksModal() {
+         function openDailyTasksModal() {
       document.getElementById('dailyTasksModal').classList.add('open');
       document.getElementById('dtmAddForm').classList.remove('open');
-      renderDailyChecklist(_chkTasks);
       loadMyDailyTasksList();
     }
     function closeDailyTasksModal() {
@@ -2305,37 +2310,16 @@ function renderTaskCard(t) {
       return set;
     }
 
-    async function renderDailyTasksSection(tasks) {
+         async function renderDailyTasksSection(tasks) {
       const section = document.getElementById('dailyTasksSection');
-      const container = document.getElementById('dailyTasksListContainer');
-            if (!tasks || tasks.length === 0) { section.style.display = 'none'; renderDailyChecklist([]); return; }
+      if (!tasks || tasks.length === 0) { section.style.display = 'none'; renderDailyChecklist([]); return; }
 
-      await PROFILE_READY;                      // weekly_off must be loaded first
+      await PROFILE_READY;
       const offReason = await getTodayOffReason();
-            if (offReason) { section.style.display = 'none'; renderDailyChecklist([]); return; }   // off day: no daily tasks
-      renderDailyChecklist(tasks.slice());   // keep admin's original order (before the sort below)
-
-      const logged = await getLoggedDailyTitlesToday();
-      const isLogged = t => logged.has(String(t.title || '').trim().toLowerCase());
-      tasks.sort((a, b) => (isLogged(a) ? 1 : 0) - (isLogged(b) ? 1 : 0));
+      if (offReason) { section.style.display = 'none'; renderDailyChecklist([]); return; }
 
       section.style.display = 'block';
-      container.innerHTML = tasks.map(t => {
-        const done = isLogged(t);
-        return `
-          <div class="glass-card task-card" style="border-left: 3px solid ${done ? 'var(--success)' : 'var(--indigo)'};">
-            <div class="task-top">
-              <div class="task-title">${escapeHtml(t.title || '')} <span class="badge badge-daily">🔄 Daily</span></div>
-              <span class="badge ${priorityClass[t.priority] || 'badge-low'}">${(t.priority || '').toUpperCase()}</span>
-            </div>
-            ${t.description ? `<div style="font-size:11.5px;color:var(--text-dim);margin:4px 0;">${escapeHtml(t.description)}</div>` : ''}
-            <div class="task-footer" style="margin-top:10px;">
-              ${done
-                ? `<span style="color:var(--success);font-size:12px;font-weight:600;">✓ Logged today</span>`
-                : `<button class="btn-done" onclick="logDailyTask('${t.task_id}')">📝 Log today's work</button>`}
-            </div>
-          </div>`;
-      }).join('');
+      renderDailyChecklist(tasks.slice());
     }
 
         /* ══════════ Daily checklist card (resets every IST day) ══════════ */
@@ -2389,10 +2373,10 @@ function renderTaskCard(t) {
       Object.keys(prev).forEach(id => { if (!ids.has(id)) done[id] = prev[id]; });
       _chkTasks.forEach(t => {
         const id = String(t.task_id);
-        if (state[id]) done[id] = { at: state[id], title: t.title || 'Untitled task' };
-      });
+        if (state[id]) done[id] = { at: state[id], title: chkCleanTitle(t), value: state['val_' + id] };
+       });
       h[key] = {
-        tasks: _chkTasks.map(t => ({ id: String(t.task_id), title: t.title || 'Untitled task' })),
+      tasks: _chkTasks.map(t => ({ id: String(t.task_id), title: chkCleanTitle(t) })),
         done: done
       };
       chkHistSave(h);
@@ -2432,7 +2416,7 @@ function renderTaskCard(t) {
       list.innerHTML = all.map(t => {
         const d = done[t.id];
         return `<div class="dt-item" style="display:flex; justify-content:space-between; gap:8px; align-items:center; padding:9px 12px;">
-          <div class="dt-item-title" style="${d ? '' : 'color:var(--text-dim);'}">${d ? '✓' : '○'} ${escapeHtml(t.title || '')}</div>
+        <div class="dt-item-title" style="${d ? '' : 'color:var(--text-dim);'}">${d ? '✓' : '○'} ${escapeHtml(t.title || '')}${d && d.value !== undefined ? ': <span style="color:var(--accent);">' + escapeHtml(String(d.value)) + '</span>' : ''}</div>
           <span style="font-size:11.5px; color:var(--text-dim); white-space:nowrap;">${d ? fmt(d.at) : 'pending'}</span>
         </div>`;
       }).join('');
@@ -2456,7 +2440,8 @@ function renderTaskCard(t) {
       const rows = shown.map(t => {
         const id = String(t.task_id);
         const isDone = !!state[id];
-        const title = escapeHtml(t.title || 'Untitled task');
+        const val = state['val_' + id];
+        const title = escapeHtml(chkCleanTitle(t) + (val !== undefined ? ': ' + val : ''));
         return `<label class="chk-row${isDone ? ' done' : ''}">
           <input type="radio" class="chk-radio" name="chk_${escapeHtml(id)}" ${isDone ? 'checked' : ''}
                  onclick="event.preventDefault(); toggleDailyChecklist('${escapeHtml(id)}')" />
@@ -2482,14 +2467,50 @@ function renderTaskCard(t) {
         </div>`;
     }
 
-    function toggleDailyChecklist(taskId) {
-      const state = chkLoad();
-      const id = String(taskId);
-      if (state[id]) delete state[id]; else state[id] = new Date().toISOString();
-      chkSave(state);
-      renderDailyChecklist(_chkTasks);
-      if (state[id] && _chkTasks.length && _chkTasks.every(t => state[String(t.task_id)])) showToast("All of today's tasks are done! 🎉");
-    }
+     let _chkPendingId = null;
+function chkNeedsInput(t) { return /\[#\]/.test(t.title || ''); }
+function chkCleanTitle(t) { return String(t.title || 'Untitled task').replace(/\s*\[#\]\s*/g, '').trim(); }
+
+function chkMarkDone(id, value) {
+  const state = chkLoad();
+  state[id] = new Date().toISOString();
+  if (value !== undefined) state['val_' + id] = value;
+  chkSave(state);
+  renderDailyChecklist(_chkTasks);
+  if (_chkTasks.length && _chkTasks.every(t => state[String(t.task_id)])) showToast("All of today's tasks are done! 🎉");
+}
+
+function toggleDailyChecklist(taskId) {
+  const id = String(taskId);
+  const state = chkLoad();
+  if (state[id]) {            // untick
+    delete state[id]; delete state['val_' + id];
+    chkSave(state); renderDailyChecklist(_chkTasks);
+    return;
+  }
+  const t = _chkTasks.find(x => String(x.task_id) === id);
+  if (t && chkNeedsInput(t)) {   // needs a number first
+    _chkPendingId = id;
+    document.getElementById('chkInputTitle').textContent = chkCleanTitle(t);
+    document.getElementById('chkInputValue').value = '';
+    document.getElementById('chkInputModal').classList.add('open');
+    setTimeout(() => document.getElementById('chkInputValue').focus(), 50);
+    return;
+  }
+  chkMarkDone(id);
+}
+
+function closeChkInput() {
+  document.getElementById('chkInputModal').classList.remove('open');
+  _chkPendingId = null;
+}
+function saveChkInput() {
+  const val = document.getElementById('chkInputValue').value.trim();
+  if (val === '' || Number(val) < 0) { showToast('Please enter a valid number.'); return; }
+  const id = _chkPendingId;
+  closeChkInput();
+  if (id) chkMarkDone(id, Number(val));
+}
 
     function chkToggleExpand() { _chkExpanded = !_chkExpanded; renderDailyChecklist(_chkTasks); }
 
@@ -2503,7 +2524,7 @@ function renderTaskCard(t) {
       if (!t) return;
       openDailyTasksModal();
       toggleDtModalAddForm();
-      document.getElementById('dtmTaskTitle').value = t.title || '';
+      document.getElementById('dtmTaskTitle').value = chkCleanTitle(t);
       document.getElementById('dtmTaskDescription').value = t.description || '';
     }
 
