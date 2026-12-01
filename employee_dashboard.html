@@ -1926,31 +1926,44 @@
 
     const DT_APPROVAL_BADGE = { 'Pending Approval': 'badge-pending-approval', 'Approved': 'badge-approved', 'Rejected': 'badge-rejected', 'Correction Required': 'badge-correction' };
 
-         async function loadDailyTasksForDate(dateKey) {
-      const listEl = document.getElementById('calDayModalTasksList');
-      listEl.innerHTML = '<div class="dt-empty">Loading…</div>';
-      try {
-        const res = await fetch(`${API_URL}?action=getTasks&token=${TOKEN}&_ts=${Date.now()}`, { cache: 'no-store' });
-        const payload = await res.json();
-        if (payload.status !== 'success') { listEl.innerHTML = '<div class="dt-empty">Could not load tasks for this date.</div>'; return; }
-        const all = ((payload.data && payload.data.data) || [])
-          .filter(t => t.assigned_to === USER.employee_id && !isDailyTask(t));
+          async function loadDailyTasksForDate(dateKey) {
+  const listEl = document.getElementById('calDayModalTasksList');
+  listEl.innerHTML = '<div class="dt-empty">Loading…</div>';
+  try {
+    const res = await fetch(`${API_URL}?action=getTasks&token=${TOKEN}&_ts=${Date.now()}`, { cache: 'no-store' });
+    const payload = await res.json();
+    if (payload.status !== 'success') { listEl.innerHTML = '<div class="dt-empty">Could not load tasks for this date.</div>'; return; }
 
-        const dayTasks = all.filter(t => {
-          const a = t.assigned_at_display ? toISTDateStr(t.assigned_at_display) : '';
-          return a === dateKey;
-        });
+    const mine = ((payload.data && payload.data.data) || [])
+      .filter(t => t.assigned_to === USER.employee_id && !isDailyTask(t));
 
-        if (!dayTasks.length) { listEl.innerHTML = '<div class="dt-empty">No tasks were assigned on this date.</div>'; return; }
+    // Sirf pending tasks (completed nahi) + jo is date tak assign ho chuke the
+    const dayTasks = mine.filter(t => {
+      if (t.status === 'completed') return false;               // complete ho gaya -> kabhi nahi dikhega
+      const a = t.assigned_at_display ? toISTDateStr(t.assigned_at_display) : '';
+      return !a || a <= dateKey;                                // assign hone ke din se, complete hone tak
+    });
 
-        const statusLabel = { completed: 'Completed', in_review: 'In Review', in_progress: 'In Progress', todo: 'Assigned' };
-        listEl.innerHTML = dayTasks.map(t => `
-          <div class="dt-item" style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+    if (!dayTasks.length) { listEl.innerHTML = '<div class="dt-empty">No pending tasks.</div>'; return; }
+
+    const colLabel = { assigned: 'Assigned', progress: 'In Progress', review: 'In Review' };
+    listEl.innerHTML = dayTasks.map(t => {
+      const due = formatTaskDate(t.due_date);
+      const dueD = parseDMY(t.due_date);
+      const overdue = dueD && dueD < TODAY;
+      return `
+        <div class="dt-item">
+          <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
             <div class="dt-item-title">${escapeHtml(t.title || 'Untitled task')}</div>
-            <span class="badge badge-low">${statusLabel[t.status] || 'Assigned'}</span>
-          </div>`).join('');
-      } catch (e) { listEl.innerHTML = '<div class="dt-empty">Network error loading tasks.</div>'; }
-    }
+            <span class="badge badge-low">${colLabel[getTaskColumn(t)] || 'Assigned'}</span>
+          </div>
+          <div class="dt-item-desc" style="color:${overdue ? '#DC2626' : 'var(--text-muted)'}; font-weight:600;">
+            📅 Due: ${due}${overdue ? ' (Overdue)' : ''}
+          </div>
+        </div>`;
+    }).join('');
+  } catch (e) { listEl.innerHTML = '<div class="dt-empty">Network error loading tasks.</div>'; }
+}
 
     function renderDailyTaskItem(t, opts) {
       opts = opts || {};
