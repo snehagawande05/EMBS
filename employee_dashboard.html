@@ -825,7 +825,7 @@
         </div>
 
         <div class="dt-section">
-          <div class="dt-section-header"><label>📝 Daily Tasks</label></div>
+          <div class="dt-section-header"><label>📝Tasks</label></div>
           <div id="calDayModalTasksList"><div class="dt-empty">Loading…</div></div>
         </div>
       </div>
@@ -1926,16 +1926,29 @@
 
     const DT_APPROVAL_BADGE = { 'Pending Approval': 'badge-pending-approval', 'Approved': 'badge-approved', 'Rejected': 'badge-rejected', 'Correction Required': 'badge-correction' };
 
-    async function loadDailyTasksForDate(dateKey) {
+         async function loadDailyTasksForDate(dateKey) {
       const listEl = document.getElementById('calDayModalTasksList');
       listEl.innerHTML = '<div class="dt-empty">Loading…</div>';
       try {
-        const res = await fetch(`${API_URL}?action=getDailyTasks&token=${TOKEN}&date=${dateKey}&_ts=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetch(`${API_URL}?action=getTasks&token=${TOKEN}&_ts=${Date.now()}`, { cache: 'no-store' });
         const payload = await res.json();
         if (payload.status !== 'success') { listEl.innerHTML = '<div class="dt-empty">Could not load tasks for this date.</div>'; return; }
-        const tasks = (payload.data && payload.data.data) || [];
-        if (!tasks.length) { listEl.innerHTML = '<div class="dt-empty">No tasks were added for this date.</div>'; return; }
-        listEl.innerHTML = tasks.map(t => renderDailyTaskItem(t, { showDate: false, readOnly: true })).join('');
+        const all = ((payload.data && payload.data.data) || [])
+          .filter(t => t.assigned_to === USER.employee_id && !isDailyTask(t));
+
+        const dayTasks = all.filter(t => {
+          const a = t.assigned_at_display ? toISTDateStr(t.assigned_at_display) : '';
+          return a === dateKey;
+        });
+
+        if (!dayTasks.length) { listEl.innerHTML = '<div class="dt-empty">No tasks were assigned on this date.</div>'; return; }
+
+        const statusLabel = { completed: 'Completed', in_review: 'In Review', in_progress: 'In Progress', todo: 'Assigned' };
+        listEl.innerHTML = dayTasks.map(t => `
+          <div class="dt-item" style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+            <div class="dt-item-title">${escapeHtml(t.title || 'Untitled task')}</div>
+            <span class="badge badge-low">${statusLabel[t.status] || 'Assigned'}</span>
+          </div>`).join('');
       } catch (e) { listEl.innerHTML = '<div class="dt-empty">Network error loading tasks.</div>'; }
     }
 
@@ -2503,7 +2516,7 @@ function renderTaskCard(t) {
         const past = dateKey < chkTodayKey();
         return `<div class="dt-item" style="display:flex; justify-content:space-between; gap:8px; align-items:center; padding:9px 12px;">
         <div class="dt-item-title" style="${d ? '' : 'color:var(--text-dim);'}">${d ? '✓' : '○'} ${escapeHtml(t.title || '')}${d && d.value !== undefined ? ': <span style="color:var(--accent);">' + escapeHtml(String(d.value)) + '</span>' : ''}</div>
-        <span style="font-size:11.5px; white-space:nowrap; color:${d ? 'var(--text-dim)' : (past ? '#B91C1C' : '#92400E')};">${d ? fmt(d.at) : (past ? 'Not done' : 'Pending')}</span>
+         <span style="font-size:11.5px; white-space:nowrap; font-weight:600; color:${d ? 'var(--text-dim)' : '#B45309'};">${d ? fmt(d.at) : 'Pending'}</span>
         </div>`;
       }).join('');
     }
