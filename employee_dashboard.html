@@ -534,7 +534,7 @@
     .bd-tab.active { border-bottom-color: #6E217D; }
      /* ═══ Daily Checklist card (white + purple) ═══ */
 #dailyChecklistCard { margin-bottom: 14px; }
-.chk-widget { max-width: 460px; border-radius: 22px; overflow: hidden; border: 1px solid #E4D9E9; background: #FFFFFF; box-shadow: 0 10px 28px rgba(110,33,125,0.12); }
+.chk-widget {width: 100%; border-radius: 22px; overflow: hidden; border: 1px solid #E4D9E9; background: #FFFFFF; box-shadow: 0 10px 28px rgba(110,33,125,0.12); }
 .chk-head { background: #6E217D; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; }
 .chk-head-title { display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; }
 .chk-head-title svg { width: 26px; height: 26px; flex-shrink: 0; }
@@ -671,14 +671,13 @@
       </div>
     </div>
 
-    <!-- NEW Daily Tasks Section -->
-     <div class="tasks-section" id="dailyTasksSection" style="display: none; margin-bottom: 22px;">
-     <div class="section-label" style="justify-content:space-between;">
-    <span>🔄 Today's Daily Tasks</span>
-    <button type="button" class="btn-dt-add" onclick="openDailyTasksModal(); toggleDtModalAddForm();">+ Add Task</button>
-  </div>
-  <div id="dailyChecklistCard"></div>
-</div>
+             <div class="tasks-section" id="dailyTasksSection" style="display: none; margin-bottom: 22px;">
+      <div class="section-label" style="justify-content:flex-start; gap:12px; flex-wrap:wrap;">
+        <span>🔄 Today's Daily Tasks</span>
+        <button type="button" class="btn-dt-add" style="background:#6E217D; color:#fff; border-color:#6E217D;" onclick="openDailyTasksModal(); toggleDtModalAddForm();">+ Add Task</button>
+      </div>
+      <div id="dailyChecklistCard" style="width:100%;"></div>
+    </div>
 
     <div class="tasks-section">
       <div class="section-label">📋 My Tasks</div>
@@ -1485,7 +1484,9 @@
               </div>
               <span class="badge ${open ? 'badge-completed' : 'badge-pending'}">${open ? 'View →' : 'Locked'}</span>
             </div>`;
-        }).join('');
+                }).join('');
+      } catch (e) { wrapper.innerHTML = '<div class="empty-note">Could not load salary slips.</div>'; }
+    }
 
     async function openSlipDetail(slipId) {
       try {
@@ -2386,7 +2387,16 @@ function renderTaskCard(t) {
     function chkHistSave(h) {
       try { localStorage.setItem(chkHistKey(), JSON.stringify(h)); } catch (e) { /* storage full/blocked */ }
     }
-
+    // Save today's checklist to the backend (called only on tick / untick)
+    function chkPushBackend(state) {
+      try {
+        const items = _chkTasks.map(t => {
+          const id = String(t.task_id);
+          return state[id] ? { task_id: id, title: chkCleanTitle(t), value: state['val_' + id], done_at: state[id] } : null;
+        }).filter(Boolean);
+        fetch(API_URL, { method: 'POST', body: JSON.stringify({ token: TOKEN, action: 'saveChecklistLog', log_date: chkTodayKey(), items: items }) }).catch(() => {});
+      } catch (e) {}
+    }
     // Aaj ki checklist ko history me sync karta hai (tick / untick dono)
     function chkHistSync(state) {
       if (!_chkTasks.length) return;
@@ -2409,7 +2419,7 @@ function renderTaskCard(t) {
     }
 
     // Calendar popup me us date ka checklist record dikhao
-    function renderCalDayChecklist(dateKey, isOffDay) {
+    function renderCalDayChecklistold(dateKey, isOffDay) {
       const sec = document.getElementById('calDayChecklistSection');
       const list = document.getElementById('calDayChecklistList');
       const cnt = document.getElementById('calDayChecklistCount');
@@ -2447,7 +2457,54 @@ function renderTaskCard(t) {
         </div>`;
       }).join('');
     }
+    async function renderCalDayChecklist(dateKey, isOffDay) {
+      const sec = document.getElementById('calDayChecklistSection');
+      const list = document.getElementById('calDayChecklistList');
+      const cnt = document.getElementById('calDayChecklistCount');
+      if (!sec || !list || !cnt) return;
 
+      list.innerHTML = '<div class="dt-empty">Loading…</div>';
+      cnt.textContent = '';
+      sec.style.display = 'block';
+
+      const day = chkHistLoad()[dateKey];
+      const tasks = ((day && day.tasks) || []).slice();
+      const done = {};
+      Object.keys((day && day.done) || {}).forEach(id => { done[id] = day.done[id]; });
+
+      try {
+        const res = await fetch(`${API_URL}?action=getChecklistLog&token=${TOKEN}&date=${dateKey}&_ts=${Date.now()}`, { cache: 'no-store' });
+        const payload = await res.json();
+        if (payload.status === 'success') {
+          const rows = Array.isArray(payload.data) ? payload.data : ((payload.data && payload.data.data) || []);
+          rows.forEach(r => {
+            done[String(r.task_id)] = { at: r.done_at, title: r.title, value: (r.value === '' ? undefined : r.value) };
+          });
+        }
+      } catch (e) { /* fall back to local data */ }
+
+      const known = new Set(tasks.map(t => t.id));
+      Object.keys(done).forEach(id => { if (!known.has(id)) tasks.push({ id: id, title: done[id].title }); });
+
+      if (isOffDay && !Object.keys(done).length) { sec.style.display = 'none'; return; }
+      if (!tasks.length) { list.innerHTML = '<div class="dt-empty">No checklist activity for this date.</div>'; return; }
+
+      const fmt = iso => {
+        const d = new Date(iso);
+        return isNaN(d.getTime()) ? '' : d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+      };
+      const doneCount = tasks.filter(t => done[t.id]).length;
+      cnt.textContent = `${doneCount}/${tasks.length} done`;
+
+      list.innerHTML = tasks.map(t => {
+        const d = done[t.id];
+        const past = dateKey < chkTodayKey();
+        return `<div class="dt-item" style="display:flex; justify-content:space-between; gap:8px; align-items:center; padding:9px 12px;">
+        <div class="dt-item-title" style="${d ? '' : 'color:var(--text-dim);'}">${d ? '✓' : '○'} ${escapeHtml(t.title || '')}${d && d.value !== undefined ? ': <span style="color:var(--accent);">' + escapeHtml(String(d.value)) + '</span>' : ''}</div>
+        <span style="font-size:11.5px; white-space:nowrap; color:${d ? 'var(--text-dim)' : (past ? '#B91C1C' : '#92400E')};">${d ? fmt(d.at) : (past ? 'Not done' : 'Pending')}</span>
+        </div>`;
+      }).join('');
+    }
     function renderDailyChecklist(tasks) {
       const host = document.getElementById('dailyChecklistCard');
       if (!host) return;
@@ -2502,6 +2559,7 @@ function chkMarkDone(id, value) {
   state[id] = new Date().toISOString();
   if (value !== undefined) state['val_' + id] = value;
   chkSave(state);
+  chkPushBackend(state);
   renderDailyChecklist(_chkTasks);
   if (_chkTasks.length && _chkTasks.every(t => state[String(t.task_id)])) showToast("All of today's tasks are done! 🎉");
 }
@@ -2516,7 +2574,7 @@ function chkMarkDone(id, value) {
   const state = chkLoad();
   if (state[id]) {            // untick
     delete state[id]; delete state['val_' + id];
-    chkSave(state); renderDailyChecklist(_chkTasks);
+    chkSave(state);chkPushBackend(state); renderDailyChecklist(_chkTasks);
     return;
   }
   const t = _chkTasks.find(x => String(x.task_id) === id);
