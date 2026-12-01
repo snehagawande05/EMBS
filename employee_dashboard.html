@@ -2516,7 +2516,7 @@ function renderTaskCard(t) {
         const past = dateKey < chkTodayKey();
         return `<div class="dt-item" style="display:flex; justify-content:space-between; gap:8px; align-items:center; padding:9px 12px;">
         <div class="dt-item-title" style="${d ? '' : 'color:var(--text-dim);'}">${d ? '✓' : '○'} ${escapeHtml(t.title || '')}${d && d.value !== undefined ? ': <span style="color:var(--accent);">' + escapeHtml(String(d.value)) + '</span>' : ''}</div>
-         <span style="font-size:11.5px; white-space:nowrap; font-weight:600; color:${d ? 'var(--text-dim)' : '#B45309'};">${d ? fmt(d.at) : 'Pending'}</span>
+         <span style="font-size:11.5px; white-space:nowrap; font-weight:600; color:${d ? '#15803D' : '#B91C1C'};">${d ? fmt(d.at) : 'Not done'}</span>
         </div>`;
       }).join('');
     }
