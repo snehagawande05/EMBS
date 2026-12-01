@@ -2390,10 +2390,10 @@ function renderTaskCard(t) {
     // Save today's checklist to the backend (called only on tick / untick)
     function chkPushBackend(state) {
       try {
-        const items = _chkTasks.map(t => {
+                 const items = _chkTasks.map(t => {
           const id = String(t.task_id);
-          return state[id] ? { task_id: id, title: chkCleanTitle(t), value: state['val_' + id], done_at: state[id] } : null;
-        }).filter(Boolean);
+          return { task_id: id, title: chkCleanTitle(t), value: state['val_' + id], done_at: state[id] || '' };
+        });
         fetch(API_URL, { method: 'POST', body: JSON.stringify({ token: TOKEN, action: 'saveChecklistLog', log_date: chkTodayKey(), items: items }) }).catch(() => {});
       } catch (e) {}
     }
@@ -2477,8 +2477,10 @@ function renderTaskCard(t) {
         const payload = await res.json();
         if (payload.status === 'success') {
           const rows = Array.isArray(payload.data) ? payload.data : ((payload.data && payload.data.data) || []);
-          rows.forEach(r => {
-            done[String(r.task_id)] = { at: r.done_at, title: r.title, value: (r.value === '' ? undefined : r.value) };
+                     rows.forEach(r => {
+            const id = String(r.task_id);
+            if (r.done_at) done[id] = { at: r.done_at, title: r.title, value: (r.value === '' ? undefined : r.value) };
+            else if (!tasks.some(t => t.id === id)) tasks.push({ id: id, title: r.title });
           });
         }
       } catch (e) { /* fall back to local data */ }
@@ -2515,6 +2517,7 @@ function renderTaskCard(t) {
 
       const state = chkLoad();
       chkHistSync(state);   // NEW: har render par aaj ka record history me save
+            if (!window._chkInitialPushed) { window._chkInitialPushed = true; chkPushBackend(state); }
       const total = _chkTasks.length;
       const done = _chkTasks.filter(t => state[String(t.task_id)]).length;
       const shown = _chkExpanded ? _chkTasks : _chkTasks.slice(0, CHK_VISIBLE);
