@@ -143,82 +143,17 @@
     @media (max-width: 900px) { .profile-info-grid { margin-left: 0; width: 100%; } }
     @media (max-width: 480px) { .profile-info-grid { grid-template-columns: 1fr; } }
 
+    /* ═══ Calendar wrapper (base) ═══ */
     .calendar-card { padding: 20px; margin-bottom: 22px; }
-    .calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
     .calendar-month-label { font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; font-weight: 600; }
     .calendar-nav { display: flex; gap: 8px; }
     .btn-cal-nav { background: var(--glass-strong); border: 1px solid var(--glass-border); color: var(--text-primary); border-radius: 8px; padding: 6px 12px; font-size: 13px; cursor: pointer; transition: background 0.15s; }
     .btn-cal-nav:hover { background: rgba(255,255,255,0.14); }
     .btn-cal-nav:disabled { opacity: 0.35; cursor: not-allowed; }
-
-    .calendar-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 16px; font-size: 11.5px; color: var(--text-muted); }
-    .legend-dot { display: inline-flex; align-items: center; gap: 5px; }
-    .legend-dot span { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
-
     .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .cal-weekday { text-align: center; font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.4px; padding-bottom: 4px; font-weight: 600; }
 
-    .cal-cell {
-      aspect-ratio: 1;
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 12.5px;
-      font-weight: 600;
-      border: 1px solid transparent;
-      position: relative;
-      min-height: 44px;
-      padding: 4px 3px;
-      gap: 2px;
-      overflow: hidden;
-      text-align: center;
-    }
-    .cal-cell.empty { background: transparent; }
-    .cal-day-num { font-size: 12.5px; font-weight: 600; line-height: 1; }
-
-    .cal-holiday-name {
-      font-size: 8.5px;
-      font-weight: 800;
-      color: #C2410C;
-      line-height: 1.05;
-      max-width: 100%;
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      word-break: break-word;
-      text-align: center;
-      padding: 0 2px;
-      letter-spacing: 0.1px;
-    }
-
-    /* Fixed Mobile Calendar */
-    @media (max-width: 600px) { 
-      .cal-cell { 
-        aspect-ratio: auto; 
-        min-height: 60px; 
-        padding: 6px 2px; 
-        justify-content: flex-start; 
-      } 
-      .cal-holiday-name { font-size: 7.5px; line-height: 1.1; } 
-      .cal-day-num { font-size: 12px; margin-bottom: 2px; } 
-    }
-
-    .cal-present { background: rgba(52,211,153,0.16); color: #6EE7B7; border-color: rgba(52,211,153,0.25); }
-    .cal-irregular { background: rgba(168,85,247,0.18); color: #C084FC; border-color: rgba(168,85,247,0.3); }
-    .cal-absent { background: rgba(248,113,113,0.16); color: #FCA5A5; border-color: rgba(248,113,113,0.25); }
-    .cal-leave { background: rgba(96,165,250,0.16); color: #93C5FD; border-color: rgba(96,165,250,0.25); }
-    .cal-off { background: rgba(212,217,230,0.14); color: var(--accent-glow); border-color: rgba(212,217,230,0.2); }
-    .cal-future { background: rgba(255,255,255,0.02); color: var(--text-dim); }
-    .cal-half { background: #FFF7ED; color: #C2410C; border-color: #FDBA74; }
     .cal-day-modal-status.st-halfday { background: #FFF7ED; color: #C2410C; }
-    .cal-holiday { background: rgba(249,115,22,0.16); color: #C2410C; border-color: rgba(249,115,22,0.5); font-weight: 700; }
-
-    .cal-cell.cal-hasshift::after { content: ''; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-glow); }
-    .cal-cell.cal-clickable { cursor: pointer; transition: filter 0.15s; }
-    .cal-cell.cal-clickable:hover { filter: brightness(1.35); }
 
     .cal-day-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(6px); z-index: 1300; display: none; align-items: center; justify-content: center; padding: 16px; }
     .cal-day-modal-overlay.open { display: flex; }
@@ -480,15 +415,6 @@
     .task-sub-box a { color: #6E217D; }
     .task-sub-box { background: #FAF7FB; }
     .leave-row-item { border-bottom-color: #EEE7F1; }
-    .cal-present { background: rgba(34,197,94,0.14); color: #166534; border-color: rgba(34,197,94,0.35); }
-    .cal-irregular { background: rgba(124,58,237,0.12); color: #6D28D9; border-color: rgba(124,58,237,0.3); }
-    .cal-absent { background: rgba(220,38,38,0.10); color: #B91C1C; border-color: rgba(220,38,38,0.28); }
-    .cal-leave { background: rgba(59,130,246,0.12); color: #1D4ED8; border-color: rgba(59,130,246,0.3); }
-    .cal-off { background: #F1F1F4; color: #52525B; border-color: #D4D4DB; }
-    .cal-future { background: #FFFFFF; color: #A39AAA; }
-    .cal-holiday { background: rgba(249,115,22,0.20); color: #C2410C; border-color: rgba(249,115,22,0.7); }
-    .cal-holiday-name { color: #9A3412; }
-    .cal-cell.cal-hasshift::after { background: #6E217D; }
     .cal-day-modal-card { background: #FFFFFF; border-color: #E4D9E9; box-shadow: 0 24px 60px rgba(38,17,43,0.22); }
     /* ═══ FIX: Day popup white theme ═══ */
 .cal-day-modal-overlay { background: rgba(38,17,43,0.45); backdrop-filter: none; }
@@ -551,6 +477,86 @@
 .chk-more { display: block; width: 100%; background: none; border: none; text-align: left; padding: 10px 20px 16px; font-size: 15px; color: #6E217D; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
 .chk-more:hover { color: #581C66; }
 .chk-foot-pad { height: 10px; }
+
+/* ═══════════════════════════════════════════════
+   NEW CALENDAR FORMAT (replaces old calendar)
+   ═══════════════════════════════════════════════ */
+.cd-card { padding: 22px; border-radius: 22px; background: #fff; border: 1px solid #E8E1EC; box-shadow: 0 10px 28px rgba(110,33,125,0.07); }
+.cd-head { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.cd-title-wrap { flex: 1; min-width: 200px; }
+.cd-title { font-family: 'Space Grotesk','Inter',sans-serif; font-size: 22px; font-weight: 700; color: #1F1230; }
+.cd-sub { font-size: 11.5px; color: #85728F; margin-top: 3px; }
+.cd-month-chip { background: #F5EEFA; border: 1px solid #E4D3F0; color: #6E217D; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 8px; align-self: center; }
+.cd-head .calendar-nav { align-self: center; }
+.cd-head .btn-cal-nav { background: #F5EEFA; border: 1px solid #E4D3F0; color: #6E217D; border-radius: 99px; padding: 8px 16px; font-weight: 700; font-size: 13px; }
+.cd-head .btn-cal-nav:hover { background: #EBDDF5; }
+
+.cd-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.cd-chip { font-family: 'Inter',sans-serif; font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 99px; cursor: pointer; border: 1px solid transparent; transition: transform .15s, box-shadow .15s; }
+.cd-chip:hover { transform: translateY(-1px); }
+.cd-chip[data-filter="all"]     { background: #fff; color: #26112B; border-color: #E4D9E9; }
+.cd-chip[data-filter="flags"]   { background: #FEF1F2; color: #B91C1C; border-color: #FBC9CE; }
+.cd-chip[data-filter="off"]     { background: #EFF8FD; color: #0369A1; border-color: #C9E6F5; }
+.cd-chip[data-filter="ontime"]  { background: #F0FBF6; color: #047857; border-color: #CDEFDD; }
+.cd-chip.active { box-shadow: 0 0 0 2px rgba(110,33,125,0.18); }
+.cd-chip[data-filter="all"].active { background: #0F0F12; color: #fff; border-color: #0F0F12; }
+
+.cd-grid.calendar-grid { gap: 8px; }
+.cd-grid .cal-weekday { text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .6px; color: #A39AAA; padding: 6px 0 4px; }
+
+.cd-cell { position: relative; border-radius: 14px; border: 1px solid #EEF0F3; background: #fff; padding: 9px 9px 8px; min-height: 92px; display: flex; flex-direction: column; gap: 4px; transition: opacity .2s, transform .15s, box-shadow .15s; overflow: hidden; }
+.cd-cell.cd-empty { background: transparent; border: none; min-height: 0; }
+.cd-clickable { cursor: pointer; }
+.cd-clickable:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(38,17,43,0.10); }
+.cd-today { outline: 2px solid #6E217D; outline-offset: 1px; }
+.cd-top { display: flex; justify-content: space-between; align-items: center; }
+.cd-num { font-family: 'Space Grotesk',sans-serif; font-size: 14px; font-weight: 700; color: #1F1230; }
+.cd-dot { width: 8px; height: 8px; border-radius: 50%; background: #94A3B8; }
+.cd-future .cd-dot { display: none; }
+.cd-badge { align-self: flex-start; max-width: 100%; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 7px; border: 1px solid transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.cd-mid { font-size: 10.5px; color: #6B7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cd-bot { font-size: 10.5px; color: #6B7280; margin-top: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cd-bot.cd-ded { color: #BE123C; font-weight: 700; }
+
+.cd-p      { background:#F0FBF6; border-color:#CDEFDD; } .cd-p .cd-dot{background:#10B981}  .cd-p .cd-badge{background:#DDF6EA;color:#047857;border-color:#BCEBD3}
+.cd-wo     { background:#F3F5F8; border-color:#E0E4EB; } .cd-wo .cd-dot{background:#64748B} .cd-wo .cd-badge{background:#E7EBF1;color:#334155;border-color:#D3D9E2}
+.cd-ph     { background:#FFF6EE; border-color:#FADCC0; } .cd-ph .cd-dot{background:#F97316} .cd-ph .cd-badge{background:#FFE8D2;color:#C2410C;border-color:#FBCFA6}
+.cd-al     { background:#EFF8FD; border-color:#C9E6F5; } .cd-al .cd-dot{background:#0EA5E9} .cd-al .cd-badge{background:#D9EFFA;color:#0369A1;border-color:#B5DDF2}
+.cd-late   { background:#FFFAEB; border-color:#F9E3A1; } .cd-late .cd-dot{background:#F59E0B} .cd-late .cd-badge{background:#FDEFBF;color:#92400E;border-color:#F6DC8A}
+.cd-early  { background:#FAF5FF; border-color:#E9D8FB; } .cd-early .cd-dot{background:#A855F7} .cd-early .cd-badge{background:#F1E4FD;color:#7E22CE;border-color:#E2CBF9}
+.cd-hd     { background:#FEFCE8; border-color:#F5E08A; } .cd-hd .cd-dot{background:#CA8A04} .cd-hd .cd-badge{background:#FBF0B3;color:#854D0E;border-color:#F0D96A}
+.cd-ab     { background:#FEF1F2; border-color:#FBC9CE; } .cd-ab .cd-dot{background:#EF4444} .cd-ab .cd-badge{background:#FDDCE0;color:#B91C1C;border-color:#F9B8BF}
+.cd-future { background:#fff; border-color:#F0EDF2; }
+
+/* filtering: dim cells that are not in the selected group */
+.cd-grid[data-filter="flags"]  .cd-cell:not(.cd-empty):not([data-cat="flags"])  { opacity: .22; }
+.cd-grid[data-filter="off"]    .cd-cell:not(.cd-empty):not([data-cat="off"])    { opacity: .22; }
+.cd-grid[data-filter="ontime"] .cd-cell:not(.cd-empty):not([data-cat="ontime"]) { opacity: .22; }
+
+.cd-legend-title { margin: 18px 0 10px; padding-top: 14px; border-top: 1px solid #EEE7F1; font-size: 11.5px; color: #85728F; }
+.cd-legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cd-legend span { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 600; padding: 7px 10px; border-radius: 9px; border: 1px solid; }
+.cd-legend i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.lg-p{background:#F0FBF6;border-color:#CDEFDD;color:#047857}.lg-p i{background:#10B981}
+.lg-wo{background:#F3F5F8;border-color:#E0E4EB;color:#334155}.lg-wo i{background:#64748B}
+.lg-ph{background:#FFF6EE;border-color:#FADCC0;color:#C2410C}.lg-ph i{background:#F97316}
+.lg-al{background:#EFF8FD;border-color:#C9E6F5;color:#0369A1}.lg-al i{background:#0EA5E9}
+.lg-late{background:#FFFAEB;border-color:#F9E3A1;color:#92400E}.lg-late i{background:#F59E0B}
+.lg-early{background:#FAF5FF;border-color:#E9D8FB;color:#7E22CE}.lg-early i{background:#A855F7}
+.lg-hd{background:#FEFCE8;border-color:#F5E08A;color:#854D0E}.lg-hd i{background:#CA8A04}
+.lg-ab{background:#FEF1F2;border-color:#FBC9CE;color:#B91C1C}.lg-ab i{background:#EF4444}
+
+@media (max-width: 760px) { .cd-legend { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+  .cd-card { padding: 14px 10px; }
+  .cd-grid.calendar-grid { gap: 4px; }
+  .cd-cell { min-height: 78px; padding: 6px 5px; border-radius: 10px; gap: 3px; }
+  .cd-num { font-size: 12px; }
+  .cd-badge { font-size: 8.5px; padding: 1px 5px; }
+  .cd-mid, .cd-bot { font-size: 8.5px; }
+  .cd-dot { width: 6px; height: 6px; }
+  .cd-title { font-size: 18px; }
+}
   </style>
 </head>
 
@@ -780,27 +786,41 @@
       </div>
     </div>
 
-    <div class="glass-card calendar-card">
-      <div class="calendar-header">
-        <div class="calendar-month-label" id="calendarMonthLabel">— —</div>
+    <!-- ═══ NEW CALENDAR ═══ -->
+    <div class="glass-card calendar-card cd-card">
+      <div class="cd-head">
+        <div class="cd-title-wrap">
+          <div class="calendar-month-label cd-title" id="calendarMonthLabel">— —</div>
+          <div class="cd-sub" id="calSubtitle">Tap any day for full breakdown</div>
+        </div>
+        <span class="cd-month-chip" id="calMonthChip">—</span>
         <div class="calendar-nav">
           <button class="btn-cal-nav" id="btnCalPrev" onclick="changeCalendarMonth(-1)">← Prev</button>
           <button class="btn-cal-nav" id="btnCalNext" onclick="changeCalendarMonth(1)">Next →</button>
         </div>
       </div>
-      <div class="calendar-grid" id="calendarGrid">
+
+      <div class="cd-filters" id="calFilters">
+        <button type="button" class="cd-chip active" data-filter="all" onclick="setCalFilter('all')">All Days</button>
+        <button type="button" class="cd-chip" data-filter="flags" onclick="setCalFilter('flags')">Deductions &amp; Flags (Late / Early / HD / AB)</button>
+        <button type="button" class="cd-chip" data-filter="off" onclick="setCalFilter('off')">Weekly Offs, Holidays &amp; Approved Leaves</button>
+        <button type="button" class="cd-chip" data-filter="ontime" onclick="setCalFilter('ontime')">On-Time Present</button>
+      </div>
+
+      <div class="calendar-grid cd-grid" id="calendarGrid" data-filter="all">
         <div class="empty-note" style="grid-column: 1 / -1;">Loading calendar...</div>
       </div>
 
-      <div class="calendar-legend">
-        <span class="legend-dot"><span style="background:#34D399;"></span>Present</span>
-        <span class="legend-dot"><span style="background:#C084FC;"></span>Irregular Timing</span>
-        <span class="legend-dot"><span style="background:#FDBA74;"></span>Half Day</span>
-        <span class="legend-dot"><span style="background:#F87171;"></span>Absent</span>
-        <span class="legend-dot"><span style="background:#D4D9E6;"></span>Weekly Off</span>
-        <span class="legend-dot"><span style="background:#F97316;"></span>Public Holiday</span>
-        <span class="legend-dot"><span style="background:#D4D9E6;"></span>Shift Override</span>
-        <span class="legend-dot"><span style="background:#60A5FA;"></span>Approved Leave</span>
+      <div class="cd-legend-title">Calendar Badge Legend (Visible Directly on Each Day):</div>
+      <div class="cd-legend">
+        <span class="lg-p"><i></i>P • Present</span>
+        <span class="lg-wo"><i></i>WO • Week Off</span>
+        <span class="lg-ph"><i></i>PH • Holiday</span>
+        <span class="lg-al"><i></i>AL • Appr. Leave</span>
+        <span class="lg-late"><i></i>Late +Xm</span>
+        <span class="lg-early"><i></i>Early -Xm</span>
+        <span class="lg-hd"><i></i>HD • Half Day</span>
+        <span class="lg-ab"><i></i>AB • Absent/LOP</span>
       </div>
     </div>
 
@@ -815,7 +835,7 @@
         <div class="cal-day-modal-row out-time"><label>Out-Time</label><div class="cal-day-modal-time" id="calDayModalOut">—</div></div>
         <div class="cal-day-modal-row shift-time"><label id="calDayModalShiftLabel">Shift</label><div class="cal-day-modal-time" id="calDayModalShift">—</div></div>
 
-        <!-- NEW: Daily Checklist history (us din kaun se tasks complete kiye) -->
+        <!-- Daily Checklist history (us din kaun se tasks complete kiye) -->
         <div class="dt-section" id="calDayChecklistSection">
           <div class="dt-section-header">
             <label>✅ Daily Checklist</label>
@@ -1250,10 +1270,13 @@
     });
     function getShiftRosterCached(fromDate, toDate) { return getShiftRosterCachedRaw(fromDate + '_' + toDate); }
 
-    const CAL_DEFAULT_SHIFT_START_MIN = 9 * 60;  // FIXED: 09:00 AM
-    const CAL_DEFAULT_SHIFT_END_MIN = 18 * 60;   // FIXED: 06:00 PM
+    // Default shift (used when no template / roster override exists).
+    // Change to 9 * 60 + 30 and 18 * 60 + 30 if your standard shift is 09:30 – 18:30.
+    const CAL_DEFAULT_SHIFT_START_MIN = 9 * 60;  // 09:00 AM
+    const CAL_DEFAULT_SHIFT_END_MIN = 18 * 60;   // 06:00 PM
     const CAL_GRACE_MIN = 15;
-    const HALF_DAY_MIN = 6 * 60; // 6+ hours worked on a late/early day = Half Day
+    const HALF_DAY_MIN = 6 * 60; // less than 6 hours worked on a late/early day = Half Day
+    const CAL_DEDUCT_AFTER_MIN = 40; // late/early beyond this many minutes = -0.25d
 
     function timeToMinutes(t) {
       if (!t) return null;
@@ -1290,9 +1313,10 @@
         const earlyOut = outMin !== null && outMin < shiftEndMin - CAL_GRACE_MIN;
         const missingPunch = (outMin === null && !isToday);
         if (lateIn || earlyOut) {
-          let worked = (inMin !== null && outMin !== null) ? outMin - inMin : 0;
+          if (outMin === null) return 'irregular';
+          let worked = outMin - inMin;
           if (worked < 0) worked += 24 * 60; // Overnight shift fix
-          return worked >= HALF_DAY_MIN ? 'halfday' : 'irregular';
+          return worked < HALF_DAY_MIN ? 'halfday' : 'irregular';
         }
         return missingPunch ? 'irregular' : 'present';
       }
@@ -1708,11 +1732,28 @@
     }
 
     /* ══════════════════════════════════════════════════════════════
-       CALENDAR — with PUBLIC HOLIDAYS (orange + name below date)
+       CALENDAR — NEW FORMAT (badges, dots, filters, deductions)
        ══════════════════════════════════════════════════════════════ */
+    let CAL_FILTER = 'all';
+
+    function minToHHMM(min) {
+      min = ((min % 1440) + 1440) % 1440;
+      return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+    }
+    function clockHHMM(t) { const m = timeToMinutes(t); return m === null ? '' : minToHHMM(m); }
+
+    function setCalFilter(f) {
+      CAL_FILTER = f;
+      document.querySelectorAll('#calFilters .cd-chip').forEach(c => c.classList.toggle('active', c.dataset.filter === f));
+      const g = document.getElementById('calendarGrid');
+      if (g) g.setAttribute('data-filter', f);
+    }
+
     async function loadCalendar() {
       const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const monthShort = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       document.getElementById('calendarMonthLabel').textContent = `${monthNames[CAL_MONTH]} ${CAL_YEAR}`;
+      document.getElementById('calMonthChip').textContent = `${monthShort[CAL_MONTH]} '${String(CAL_YEAR).slice(2)}`;
 
       const now = new Date();
       document.getElementById('btnCalNext').disabled = (CAL_YEAR === now.getFullYear() && CAL_MONTH === now.getMonth());
@@ -1723,13 +1764,10 @@
       const startWeekday = new Date(CAL_YEAR, CAL_MONTH, 1).getDay();
 
       const gridEl = document.getElementById('calendarGrid');
+      gridEl.setAttribute('data-filter', CAL_FILTER);
       gridEl.innerHTML = '<div class="empty-note" style="grid-column: 1 / -1;">Loading calendar...</div>';
 
-      console.log('%c[CAL] Rendering ' + monthNames[CAL_MONTH] + ' ' + CAL_YEAR, 'color: orange; font-weight: bold');
-      console.log('[CAL] PUBLIC_HOLIDAYS[' + CAL_YEAR + '] available:', !!PUBLIC_HOLIDAYS[CAL_YEAR]);
-
-      let attendanceMap = {}, leaveDatesSet = new Set(), shiftMap = {};
-
+      let attendanceMap = {}, leaveDatesSet = new Set(), leaveTypeMap = {}, shiftMap = {};
       let attendanceLogs = [], approvedLeaves = [], backendHolidays = [], rosterRows = [];
       try {
         [attendanceLogs, approvedLeaves, backendHolidays, rosterRows] = await Promise.all([
@@ -1738,9 +1776,7 @@
           getHolidaysCached(CAL_YEAR),
           getShiftRosterCached(firstDay, lastDay)
         ]);
-      } catch (e) {
-        console.error('[CAL] Promise.all failed:', e);
-      }
+      } catch (e) { console.error('[CAL] Promise.all failed:', e); }
 
       attendanceLogs = Array.isArray(attendanceLogs) ? attendanceLogs : [];
       approvedLeaves = Array.isArray(approvedLeaves) ? approvedLeaves : [];
@@ -1755,10 +1791,10 @@
       approvedLeaves.forEach(l => {
         let d = new Date(l.from_date);
         const to = new Date(l.to_date);
-        while (d <= to) { leaveDatesSet.add(formatDateYMD(d)); d.setDate(d.getDate() + 1); }
+        const type = String(l.leave_type || 'Leave').replace(/\s*leave\s*$/i, '') || 'Leave';
+        while (d <= to) { const k = formatDateYMD(d); leaveDatesSet.add(k); leaveTypeMap[k] = type; d.setDate(d.getDate() + 1); }
       });
 
-      // ── Build holiday map ──────────────────────────────────
       const holidayNameMap = {};
       backendHolidays.forEach(h => {
         const key = toISTDateStr(h.date);
@@ -1767,9 +1803,6 @@
       const localYearHolidays = PUBLIC_HOLIDAYS[CAL_YEAR] || {};
       Object.keys(localYearHolidays).forEach(k => { holidayNameMap[k] = localYearHolidays[k]; });
       const holidaySet = new Set(Object.keys(holidayNameMap));
-
-      console.log('[CAL] Merged holiday count:', holidaySet.size);
-      console.log('[CAL] Sample holidays:', Object.entries(holidayNameMap).slice(0, 5));
 
       rosterRows.forEach(a => {
         if (a.emp_id !== USER.employee_id) return;
@@ -1785,14 +1818,20 @@
         } catch (e) {}
       }
 
+      // subtitle: "30-day cycle • Shift 09:30–18:30 • Tap any day…"
+      const subStart = defaultTmpl ? timeToMinutes(defaultTmpl.start_time) : CAL_DEFAULT_SHIFT_START_MIN;
+      const subEnd = defaultTmpl ? timeToMinutes(defaultTmpl.end_time) : CAL_DEFAULT_SHIFT_END_MIN;
+      document.getElementById('calSubtitle').textContent =
+        `${daysInMonth}-day cycle • Shift ${minToHHMM(subStart)}–${minToHHMM(subEnd)} • Tap any day for full breakdown`;
+
       const weeklyOff = (EMPLOYEE_DATA && EMPLOYEE_DATA.weekly_off) || null;
       const weekdayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
       let html = '';
       let cntPresent = 0, cntIrregular = 0, cntAbsent = 0, cntHalf = 0;
 
-      ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(w => html += `<div class="cal-weekday">${w}</div>`);
-      for (let i = 0; i < startWeekday; i++) html += `<div class="cal-cell empty"></div>`;
+      ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'].forEach(w => html += `<div class="cal-weekday">${w}</div>`);
+      for (let i = 0; i < startWeekday; i++) html += `<div class="cd-cell cd-empty"></div>`;
 
       for (let day = 1; day <= daysInMonth; day++) {
         const dateObj = new Date(CAL_YEAR, CAL_MONTH, day);
@@ -1804,52 +1843,60 @@
         const isOffDay = (weeklyOff && weekdayNames[dateObj.getDay()] === weeklyOff) || isHoliday;
         const dayShift = shiftMap[dateKey];
         const log = attendanceMap[dateKey];
+        const inT = (log && log['In-Time']) ? log['In-Time'] : null;
+        const outT = (log && log['Out-Time']) ? log['Out-Time'] : null;
 
-        const shiftStartMin = dayShift ? timeToMinutes(dayShift.start_time) : (defaultTmpl ? timeToMinutes(defaultTmpl.start_time) : null);
-        const shiftEndMin = dayShift ? timeToMinutes(dayShift.end_time) : (defaultTmpl ? timeToMinutes(defaultTmpl.end_time) : null);
+        const sS = dayShift ? timeToMinutes(dayShift.start_time) : (defaultTmpl ? timeToMinutes(defaultTmpl.start_time) : CAL_DEFAULT_SHIFT_START_MIN);
+        const sE = dayShift ? timeToMinutes(dayShift.end_time) : (defaultTmpl ? timeToMinutes(defaultTmpl.end_time) : CAL_DEFAULT_SHIFT_END_MIN);
 
-        let cls = 'cal-cell';
-        let statusLabel = '';
-        let statusKey = '';
+        let tone = 'future', cat = 'none', badge = '', mid = '', bottom = '', deduct = '', statusLabel = '';
 
         if (isHoliday) {
-          cls += ' cal-holiday';
-          statusLabel = 'Public Holiday';
-          statusKey = 'holiday';
-          if (!isFuture && log && log['In-Time']) cntPresent++;
+          tone = 'ph'; cat = 'off'; badge = 'PH'; mid = holidayName; bottom = 'Public Holiday'; statusLabel = 'Public Holiday';
+          if (!isFuture && inT) cntPresent++;
         } else if (isFuture) {
-          cls += isOffDay ? ' cal-off' : ' cal-future';
+          if (isOffDay) { tone = 'wo'; cat = 'off'; badge = 'WO'; bottom = 'Weekly Off'; }
         } else if (leaveDatesSet.has(dateKey)) {
-          cls += ' cal-leave';
-          statusLabel = 'Approved Leave';
-          statusKey = 'leave';
+          tone = 'al'; cat = 'off'; badge = 'AL'; mid = leaveTypeMap[dateKey] || 'Leave'; bottom = 'Approved Leave'; statusLabel = 'Approved Leave';
         } else {
-          const status = calDayStatus(log, isOffDay, isFuture, isToday,
-            shiftStartMin !== null ? shiftStartMin : CAL_DEFAULT_SHIFT_START_MIN,
-            shiftEndMin !== null ? shiftEndMin : CAL_DEFAULT_SHIFT_END_MIN);
-          if (status === 'present') { cls += ' cal-present'; statusLabel = 'Present'; statusKey = 'present'; cntPresent++; }
-          else if (status === 'irregular') { cls += ' cal-irregular'; statusLabel = 'Irregular Timing'; statusKey = 'irregular'; cntIrregular++; }
-          else if (status === 'halfday') { cls += ' cal-half'; statusLabel = 'Half Day'; statusKey = 'halfday'; cntHalf++; }
-          else if (status === 'absent') { cls += ' cal-absent'; statusLabel = 'Absent'; statusKey = 'absent'; cntAbsent++; }
-          else if (isOffDay) { cls += ' cal-off'; statusLabel = 'Weekly Off'; statusKey = 'off'; }
+          const status = calDayStatus(log, isOffDay, isFuture, isToday, sS, sE);
+          const inMin = inT ? timeToMinutes(inT) : null;
+          const outMin = outT ? timeToMinutes(outT) : null;
+          const lateMin = (inMin !== null) ? Math.max(0, inMin - sS) : 0;
+          const earlyMin = (outMin !== null) ? Math.max(0, sE - outMin) : 0;
+          const lateFlag = lateMin > CAL_GRACE_MIN, earlyFlag = earlyMin > CAL_GRACE_MIN;
+
+          if (status === 'present') {
+            tone = 'p'; cat = 'ontime'; badge = 'P'; mid = clockHHMM(inT); bottom = 'Present'; statusLabel = 'Present'; cntPresent++;
+          } else if (status === 'halfday') {
+            tone = 'hd'; cat = 'flags'; badge = 'HD'; mid = clockHHMM(inT); deduct = '-0.5d'; bottom = deduct; statusLabel = 'Half Day'; cntHalf++;
+          } else if (status === 'irregular') {
+            cat = 'flags'; mid = clockHHMM(inT); cntIrregular++; statusLabel = 'Irregular Timing';
+            if (lateFlag) { tone = 'late'; badge = `Late +${lateMin}m`; bottom = earlyFlag ? 'Late In • Early Out' : 'Late In'; }
+            else if (earlyFlag) { tone = 'early'; badge = `Early -${earlyMin}m`; bottom = 'Early Out'; }
+            else { tone = 'early'; badge = 'No Out'; bottom = 'Missed Punch'; }
+            if (Math.max(lateFlag ? lateMin : 0, earlyFlag ? earlyMin : 0) > CAL_DEDUCT_AFTER_MIN) { deduct = '-0.25d'; bottom = deduct; }
+          } else if (status === 'absent') {
+            tone = 'ab'; cat = 'flags'; badge = 'AB • LOP'; deduct = '-1d'; bottom = deduct; statusLabel = 'Absent'; cntAbsent++;
+          } else if (isOffDay) {
+            tone = 'wo'; cat = 'off'; badge = 'WO'; bottom = 'Weekly Off'; statusLabel = 'Weekly Off';
+          } else if (isToday) {
+            bottom = 'Today';
+          }
         }
 
-        if (dayShift) cls += ' cal-hasshift';
+        let tip = `${dateKey}${statusLabel ? ' — ' + statusLabel : ''}`;
+        if (isHoliday) tip += `\n🎉 ${holidayName}`;
+        if (log) tip += `\nIN: ${inT ? formatTime12Hour(inT) : '—'}  OUT: ${outT ? formatTime12Hour(outT) : '—'}`;
+        if (dayShift) tip += `\nShift Override: ${dayShift.shift_name || ''} (${formatTime12Hour(dayShift.start_time)}–${formatTime12Hour(dayShift.end_time)})`;
 
-        let tipText = `${dateKey}${statusLabel ? ' — ' + statusLabel : ''}`;
-        if (isHoliday) tipText += `\n🎉 ${holidayName}`;
-        if (log) tipText += `\nIN: ${log['In-Time'] ? formatTime12Hour(log['In-Time']) : '—'}  OUT: ${log['Out-Time'] ? formatTime12Hour(log['Out-Time']) : '—'}`;
-        if (dayShift) tipText += `\nShift Override: ${dayShift.shift_name || ''} (${formatTime12Hour(dayShift.start_time)}–${formatTime12Hour(dayShift.end_time)})`;
-
-        const holidayNameHtml = holidayName ? `<span class="cal-holiday-name">${escapeHtml(holidayName)}</span>` : '';
-
-        const isClickable = !isFuture;
-        if (isClickable) {
-          cls += ' cal-clickable';
-          html += `<div class="${cls}" title="${tipText}" data-status="${statusKey}" onclick="calOpenDayModal('${dateKey}')"><span class="cal-day-num">${day}</span>${holidayNameHtml}</div>`;
-        } else {
-          html += `<div class="${cls}" title="${tipText}"><span class="cal-day-num">${day}</span>${holidayNameHtml}</div>`;
-        }
+        const clickable = !isFuture;
+        html += `<div class="cd-cell cd-${tone}${isToday ? ' cd-today' : ''}${clickable ? ' cd-clickable' : ''}" data-cat="${cat}" title="${escapeHtml(tip)}"${clickable ? ` onclick="calOpenDayModal('${dateKey}')"` : ''}>
+          <div class="cd-top"><span class="cd-num">${day}</span><span class="cd-dot"></span></div>
+          ${badge ? `<span class="cd-badge">${escapeHtml(badge)}</span>` : ''}
+          ${mid ? `<div class="cd-mid">${escapeHtml(mid)}</div>` : ''}
+          ${bottom ? `<div class="cd-bot${deduct ? ' cd-ded' : ''}">${escapeHtml(bottom)}</div>` : ''}
+        </div>`;
       }
 
       if (CAL_YEAR === _istNow.getFullYear() && CAL_MONTH === _istNow.getMonth()) {
@@ -1870,7 +1917,6 @@
       window._calHolidayNameMap = holidayNameMap;
 
       gridEl.innerHTML = html;
-      console.log('[CAL] Rendered cells:', daysInMonth, '| Holidays shown:', holidaySet.size);
     }
 
     function calOpenDayModal(dateKey) {
@@ -1916,7 +1962,7 @@
       else if (defaultTmpl) { shiftLabel.textContent = 'Standard Shift'; shiftEl.textContent = `${defaultTmpl.shift_name || 'Shift'} (${formatTime12Hour(defaultTmpl.start_time)} – ${formatTime12Hour(defaultTmpl.end_time)})`; }
       else { shiftLabel.textContent = 'Shift'; shiftEl.textContent = 'No shift assigned'; }
 
-      // NEW: us din ka checklist record dikhao
+      // us din ka checklist record dikhao
       renderCalDayChecklist(dateKey, !!isOffDay);
 
       document.getElementById('calDayModalOverlay').classList.add('open');
@@ -2445,44 +2491,6 @@ function renderTaskCard(t) {
     }
 
     // Calendar popup me us date ka checklist record dikhao
-    function renderCalDayChecklistold(dateKey, isOffDay) {
-      const sec = document.getElementById('calDayChecklistSection');
-      const list = document.getElementById('calDayChecklistList');
-      const cnt = document.getElementById('calDayChecklistCount');
-      if (!sec || !list || !cnt) return;
-
-      const day = chkHistLoad()[dateKey];
-      const done = (day && day.done) || {};
-      const tasks = (day && day.tasks) || [];
-
-      // Off day / holiday par agar kuch tick nahi hua to section hide
-      if (isOffDay && !Object.keys(done).length) { sec.style.display = 'none'; return; }
-      sec.style.display = 'block';
-
-      if (!tasks.length && !Object.keys(done).length) {
-        cnt.textContent = '';
-        list.innerHTML = '<div class="dt-empty">No checklist activity for this date.</div>';
-        return;
-      }
-
-      const fmt = iso => {
-        const d = new Date(iso);
-        return isNaN(d.getTime()) ? '' : d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
-      };
-      const known = new Set(tasks.map(t => t.id));
-      const extra = Object.keys(done).filter(id => !known.has(id)).map(id => ({ id: id, title: done[id].title }));
-      const all = tasks.concat(extra);
-      const doneCount = all.filter(t => done[t.id]).length;
-      cnt.textContent = `${doneCount}/${all.length} done`;
-
-      list.innerHTML = all.map(t => {
-        const d = done[t.id];
-        return `<div class="dt-item" style="display:flex; justify-content:space-between; gap:8px; align-items:center; padding:9px 12px;">
-        <div class="dt-item-title" style="${d ? '' : 'color:var(--text-dim);'}">${d ? '✓' : '○'} ${escapeHtml(t.title || '')}${d && d.value !== undefined ? ': <span style="color:var(--accent);">' + escapeHtml(String(d.value)) + '</span>' : ''}</div>
-        <span style="font-size:11.5px; white-space:nowrap; color:${d ? 'var(--text-dim)' : (dateKey < chkTodayKey() ? '#B91C1C' : '#92400E')};">${d ? fmt(d.at) : (dateKey < chkTodayKey() ? 'Not done' : 'Pending')}</span>
-        </div>`;
-      }).join('');
-    }
     async function renderCalDayChecklist(dateKey, isOffDay) {
       const sec = document.getElementById('calDayChecklistSection');
       const list = document.getElementById('calDayChecklistList');
@@ -2542,7 +2550,7 @@ function renderTaskCard(t) {
       if (!_chkTasks.length) { host.innerHTML = ''; return; }
 
       const state = chkLoad();
-      chkHistSync(state);   // NEW: har render par aaj ka record history me save
+      chkHistSync(state);   // har render par aaj ka record history me save
             if (!window._chkInitialPushed) { window._chkInitialPushed = true; chkPushBackend(state); }
       const total = _chkTasks.length;
       const done = _chkTasks.filter(t => state[String(t.task_id)]).length;
