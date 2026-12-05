@@ -2,7 +2,7 @@
 // Load AFTER the attendance page script. app.js must be in the same folder.
 (function () {
   const originalPunch = window.doPunch;
-  let me, token, checklist = [], tasks = [], busy = false;
+  let me, token, checklist = [], tasks = [], busy = false, step = 'tasks', acted = false;
 
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const today = () => istDateStr();
@@ -45,8 +45,32 @@
   const close = () => { overlay.style.display = 'none'; };
   const finish = () => { close(); originalPunch('out'); };
   overlay.querySelector('#ptClose').onclick = close;
-  overlay.querySelector('#ptSkip').onclick = finish;
-  doneBtn.onclick = finish;
+  const skipBtn = overlay.querySelector('#ptSkip');
+  // Step 1 (tasks) moves on to the checklist; the last step punches out
+  const moreSteps = () => step === 'tasks' && checklist.length > 0;
+  const forward = () => {
+    if (busy) return;
+    if (!moreSteps()) return finish();
+    step = 'checklist';
+    render();
+    body.scrollTop = 0;
+  };
+  skipBtn.onclick = forward;
+  doneBtn.onclick = forward;
+
+  function footer() {
+    overlay.querySelector('.pt-head span').textContent = step === 'tasks' ? 'Your Pending Tasks' : 'Daily Checklist';
+    if (moreSteps()) {
+      doneBtn.textContent = 'Next: Checklist';
+      skipBtn.textContent = 'Skip';
+      doneBtn.style.display = acted ? '' : 'none';
+      skipBtn.style.display = acted ? 'none' : '';
+    } else {
+      doneBtn.textContent = 'Done & Punch OUT';
+      skipBtn.textContent = 'Skip & Punch OUT';
+      doneBtn.style.display = skipBtn.style.display = '';
+    }
+  }
 
   // Run app.js in a separate hidden frame so it cannot clash with this page's variables
   function sessionToken() {
@@ -101,14 +125,14 @@
   function render() {
     const state = read(stateKey());
     let html = '';
-    if (checklist.length) {
+    if (step === 'checklist') {
       html += '<div class="pt-label">Daily Checklist</div>' + checklist.map((t, i) => {
         const val = state['val_' + t.task_id];
         return `<label class="pt-row"><input type="checkbox" data-check="${i}" ${state[t.task_id] ? 'checked' : ''}>
           <span>${esc(title(t))}${val !== undefined ? ': ' + esc(val) : ''}</span></label>`;
       }).join('');
     }
-    [['assigned', 'Assigned'], ['progress', 'In Progress'], ['review', 'Review']].forEach(([key, label]) => {
+    if (step === 'tasks') [['assigned', 'Assigned'], ['progress', 'In Progress'], ['review', 'Review']].forEach(([key, label]) => {
       const list = tasks.map((t, i) => [t, i]).filter(([t]) => column(t) === key);
       if (!list.length) return;
       html += `<div class="pt-label">${label}</div>` + list.map(([t, i]) => `
@@ -130,6 +154,7 @@
         </div>`).join('');
     });
     body.innerHTML = html;
+    footer();
   }
 
   async function saveCheck(i, checked) {
@@ -185,6 +210,7 @@
       const started = read('started_tasks_' + me);
       started[id] = new Date().toISOString();
       write('started_tasks_' + me, started);
+      acted = true;
       await load(); render();
     });
     if (submit !== undefined) run(async () => {
@@ -196,6 +222,7 @@
       if (t.status === 'in_review' && link === (t.submission_link || '') && note === (t.submission_note || '')) { render(); return; }
       await post({ action: 'submitTask', task_id: t.task_id, submission_link: link, submission_note: note });
       alert(t.status === 'in_review' ? 'Submission updated.' : 'Work submitted successfully.');
+      acted = true;
       await load(); render();
     });
   });
@@ -205,6 +232,9 @@
     me = empInfo.emp_id;
     overlay.style.display = 'flex';
     doneBtn.style.display = 'none';
+    skipBtn.style.display = '';
+    skipBtn.textContent = 'Skip & Punch OUT';
+    overlay.querySelector('.pt-head span').textContent = 'Before you Punch OUT';
     body.innerHTML = '<p>Loading…</p>';
     token = await sessionToken();
     if (!token) {
@@ -214,8 +244,9 @@
     try {
       await load();
       if (!checklist.length && !tasks.length) return finish();
+      step = tasks.length ? 'tasks' : 'checklist';
+      acted = false;
       render();
-      doneBtn.style.display = 'flex';
     } catch (e) {
       body.innerHTML = '<p>Could not load tasks: ' + esc(e.message) + '<br>Please log in again or tap Skip.</p>';
     }
