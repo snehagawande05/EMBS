@@ -1,4 +1,4 @@
-// Daily Checklist + Pending Tasks popup shown before Punch OUT
+ // Daily Checklist + Pending Tasks popup shown before Punch OUT
 // Load AFTER the attendance page script. app.js must be in the same folder.
 (function () {
   const originalPunch = window.doPunch;
@@ -116,8 +116,17 @@
           <div class="pt-meta">${esc(t.description || '')} · Due: ${esc(t.due_date || '—')}</div>
           ${key === 'assigned'
             ? `<button type="button" class="pt-act" data-start="${i}">▶ Start</button>`
-            : `<input type="url" id="ptLink${i}" placeholder="Google Drive link" value="${esc(t.submission_link || '')}">
-               <button type="button" class="pt-act" data-submit="${i}">${key === 'review' ? '✏️ Edit Submission' : '📤 Submit Work'}</button>`}
+            : key === 'progress'
+              ? `<input type="url" id="ptLink${i}" placeholder="Google Drive link" value="${esc(t.submission_link || '')}">
+                 <button type="button" class="pt-act" data-submit="${i}">📤 Submit Work</button>`
+              : `${/^https?:\/\//i.test(t.submission_link || '') ? `<p><a href="${esc(t.submission_link)}" target="_blank" rel="noopener">🔗 View submission</a></p>` : ''}
+                 <button type="button" class="pt-act" data-edit="${i}">✏️ Edit Submission</button>
+                 <div id="ptEdit${i}" hidden>
+                   <input type="url" id="ptLink${i}" placeholder="Google Drive link" value="${esc(t.submission_link || '')}">
+                   <input type="text" id="ptNote${i}" placeholder="Note (optional)" value="${esc(t.submission_note || '')}">
+                   <button type="button" class="pt-act" data-submit="${i}">💾 Save Changes</button>
+                   <button type="button" class="pt-act" data-cancel="1">Cancel</button>
+                 </div>`}
         </div>`).join('');
     });
     body.innerHTML = html;
@@ -163,7 +172,13 @@
   });
 
   body.addEventListener('click', e => {
-    const { start, submit } = e.target.dataset;
+    const { start, submit, edit, cancel } = e.target.dataset;
+    if (edit !== undefined) { // only open the fields; nothing is sent until Save Changes
+      document.getElementById('ptEdit' + edit).hidden = false;
+      e.target.hidden = true;
+      document.getElementById('ptLink' + edit).focus();
+    }
+    if (cancel !== undefined) render();
     if (start !== undefined) run(async () => {
       const id = String(tasks[start].task_id);
       await post({ action: 'startTask', task_id: id });
@@ -175,8 +190,12 @@
     if (submit !== undefined) run(async () => {
       const link = document.getElementById('ptLink' + submit).value.trim();
       if (!link) { alert('Please enter the Google Drive link.'); return; }
-      await post({ action: 'submitTask', task_id: tasks[submit].task_id, submission_link: link, submission_note: tasks[submit].submission_note || '' });
-      alert('Work submitted successfully.');
+      const t = tasks[submit];
+      const noteInput = document.getElementById('ptNote' + submit);
+      const note = noteInput ? noteInput.value.trim() : (t.submission_note || '');
+      if (t.status === 'in_review' && link === (t.submission_link || '') && note === (t.submission_note || '')) { render(); return; }
+      await post({ action: 'submitTask', task_id: t.task_id, submission_link: link, submission_note: note });
+      alert(t.status === 'in_review' ? 'Submission updated.' : 'Work submitted successfully.');
       await load(); render();
     });
   });
