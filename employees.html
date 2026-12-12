@@ -2124,8 +2124,7 @@ const showWeeklyOffSetter = isOwnProfile && weeklyOffUnset;
 
 document.getElementById('pdBody').innerHTML = `
                <div class="pd-hero">
-                    <div class="pd-avatar">${node.photo_url ? `<img src="${node.photo_url}" alt="${node.name}" />` : initials || '?'}</div>
-                    <div class="pd-avatar">${driveImageSrc(node.photo_url) ? `<img src="${driveImageSrc(node.photo_url)}" alt="${node.name}" referrerpolicy="no-referrer" />` : initials || '?'}</div>
+                     <div class="pd-avatar">${driveImageSrc(node.photo_url) ? `<img src="${driveImageSrc(node.photo_url)}" alt="${node.name}" referrerpolicy="no-referrer" />` : initials || '?'}</div>
                    <div class="pd-hero-info">
                        <h2>${node.name || '—'}</h2>
                        <div class="pd-hero-meta">
