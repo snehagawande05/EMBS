@@ -20,26 +20,17 @@
 
     :root {
       --bg-base: #F3F4F6;
-      --bg-layer2: #FFFFFF;
-      --bg-layer3: #F3F4F6;
       --glass: #FFFFFF;
       --glass-strong: #F9FAFB;
       --glass-border: #E5E7EB;
       --glass-border-hi: #D1D5DB;
-      --glass-bg: #FFFFFF;
-      --glass-hover: #F9FAFB;
       --border: #E5E7EB;
       --text-primary: #111827;
       --text-muted: #6B7280;
       --text-dim: #9CA3AF;
       --accent: #7C3AED;
-      --accent-hi: #6D28D9;
-      --accent-glow: #6D28D9;
       --success: #10B981;
-      --success-dim: #D1FAE5;
-      --warning: #D97706;
       --danger: #EF4444;
-      --danger-dim: #FEF2F2;
       --radius: 12px;
       --radius-sm: 8px;
       --radius-xs: 6px;
@@ -49,54 +40,41 @@
       font-family: 'Inter', sans-serif;
       background: var(--bg-base);
       color: var(--text-primary);
-      min-height: 100vh;
-      display: flex;
     }
 
-    .sidebar-spacer {
-      width: 240px;
-      flex-shrink: 0;
-    }
-
-    @media (max-width: 768px) {
-      .sidebar-spacer {
-        display: none;
-      }
-    }
-
+    /* Poori screen fit: table bachi hui height le leta hai */
     .main-workspace {
-      flex: 1;
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
-      padding: 24px;
-      overflow-x: hidden;
-    }
-
-    @media (max-width: 600px) {
-      .main-workspace {
-        padding: 16px;
-      }
+      height: 100vh;
+      height: 100dvh;
+      padding: 16px;
     }
 
     .mobile-nav-bar {
       display: none;
-      height: 50px;
+      height: 44px;
+      flex-shrink: 0;
       background: var(--glass);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
       align-items: center;
       padding: 0 16px;
-      font-size: 20px;
+      font-size: 18px;
       color: var(--text-muted);
       cursor: pointer;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      margin-bottom: 12px;
     }
 
     @media (max-width: 768px) {
       .mobile-nav-bar {
         display: flex;
+      }
+
+      .main-workspace {
+        height: auto;
+        min-height: 100vh;
+        padding: 12px;
       }
     }
 
@@ -104,21 +82,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 24px;
-      gap: 16px;
+      margin-bottom: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .title-area h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 700;
     }
 
     .title-area p {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .btn-action {
@@ -126,8 +104,8 @@
       border: 1px solid var(--glass-border);
       color: var(--text-primary);
       border-radius: var(--radius-sm);
-      padding: 10px 18px;
-      font-size: 14px;
+      padding: 8px 16px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -141,7 +119,7 @@
 
     .btn-action:hover {
       background: var(--glass-strong);
-      border-color: #D1D5DB;
+      border-color: var(--glass-border-hi);
       transform: translateY(-1px);
     }
 
@@ -152,41 +130,25 @@
     }
 
     .filter-deck {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
       display: flex;
-      gap: 12px;
-      align-items: center;
-      flex-wrap: wrap;
-      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .search-input-box {
-      background: #F9FAFB;
+      background: var(--glass);
       border: 1px solid var(--glass-border);
       color: var(--text-primary);
-      padding: 9px 14px;
+      padding: 10px 14px;
       border-radius: var(--radius-sm);
       font-size: 13.5px;
       outline: none;
-      min-width: 240px;
-      flex: 1;
-      transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+      width: 100%;
+      transition: border-color 0.18s, box-shadow 0.18s;
     }
 
     .search-input-box:focus {
       border-color: var(--accent);
-      background: #FFFFFF;
       box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
-    }
-
-    @media (max-width: 600px) {
-      .search-input-box {
-        min-width: 100%;
-      }
     }
 
     /* ── Hire Modal ── */
@@ -279,11 +241,6 @@
       box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
     }
 
-    .form-group select option {
-      background: #FFFFFF;
-      color: var(--text-primary);
-    }
-
     @media (max-width: 900px) {
       .form-group input,
       .form-group select {
@@ -291,19 +248,19 @@
       }
     }
 
-    /* ── Stats Bar ── */
+    /* ── Stats Bar (poori width me barabar) ── */
     .rec-stats-bar {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .rec-stat-chip {
       background: var(--glass);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
-      padding: 10px 18px;
+      padding: 8px 14px;
       box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
@@ -317,7 +274,6 @@
     .rec-stat-lbl {
       font-size: 11.5px;
       color: var(--text-muted);
-      margin-top: 2px;
     }
 
     .rec-loading {
@@ -330,7 +286,6 @@
       gap: 10px;
     }
 
-    /* ── Top progress bar (shown during stage-update requests) ── */
     .top-loading-bar {
       position: fixed;
       top: 0;
@@ -353,7 +308,6 @@
       opacity: 0;
     }
 
-    /* ── Spinner ring (drawer / inline loading) ── */
     .spinner-ring {
       width: 15px;
       height: 15px;
@@ -375,7 +329,6 @@
       }
     }
 
-    /* ── Skeleton shimmer (stats + kanban placeholders) ── */
     @keyframes shimmer {
       0% {
         background-position: 200% 0;
@@ -387,7 +340,7 @@
     }
 
     .rec-stat-num.skeleton {
-      color: transparent;
+      color: transparent !important;
       min-width: 26px;
       display: inline-block;
       border-radius: 4px;
@@ -405,16 +358,14 @@
       animation: shimmer 1.3s infinite;
     }
 
-    .skeleton-row td {
-      padding: 14px 16px;
-    }
-
     /* ── Candidates Table ── */
     .candidates-table-wrap {
+      flex: 1;
+      min-height: 200px;
       background: var(--glass);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
-      overflow-x: auto;
+      overflow: auto;
       box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
@@ -425,33 +376,38 @@
     }
 
     .candidates-table thead th {
+      position: sticky;
+      top: 0;
+      background: var(--glass);
+      z-index: 1;
       text-align: left;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.5px;
       text-transform: uppercase;
       color: var(--text-muted);
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      box-shadow: 0 1px 0 var(--border);
       white-space: nowrap;
     }
 
-    .candidates-table tbody .cand-row {
+    .candidates-table td {
+      padding: 9px 16px;
+      vertical-align: middle;
       border-bottom: 1px solid var(--border);
-      transition: background 0.15s;
     }
 
-    .candidates-table tbody .cand-row:last-child {
-      border-bottom: none;
+    /* Name, Details, Stage sirf zaroorat jitni jagah lenge */
+    .candidates-table th:nth-child(-n+3),
+    .candidates-table .cand-row td:nth-child(-n+3),
+    .candidates-table .skeleton-row td:nth-child(-n+3) {
+      width: 1%;
+      white-space: nowrap;
+      padding-right: 40px;
     }
 
     .candidates-table tbody .cand-row:hover {
       background: #F9FAFB;
-    }
-
-    .candidates-table td {
-      padding: 12px 16px;
-      vertical-align: middle;
     }
 
     .table-empty-hint {
@@ -465,12 +421,12 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 190px;
     }
 
     .row-actions {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
       align-items: center;
     }
 
@@ -483,27 +439,25 @@
       margin-bottom: 0;
     }
 
-    .c-avatar {
-      width: 34px;
-      height: 34px;
+    .c-avatar,
+    .c-avatar-placeholder {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      object-fit: cover;
       border: 1px solid var(--glass-border);
       flex-shrink: 0;
       background: #F3F4F6;
     }
 
+    .c-avatar {
+      object-fit: cover;
+    }
+
     .c-avatar-placeholder {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #F3F4F6;
-      border: 1px solid var(--glass-border);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 14px;
-      flex-shrink: 0;
     }
 
     .c-name {
@@ -518,7 +472,6 @@
       margin-top: 1px;
     }
 
-    /* ── Table action buttons (Details / next-stage / hold / reject) ── */
     .btn-view,
     .btn-move {
       display: inline-flex;
@@ -528,7 +481,7 @@
       font-size: 12px;
       font-weight: 600;
       letter-spacing: 0.2px;
-      padding: 8px 16px;
+      padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
       border: 1px solid transparent;
@@ -542,12 +495,6 @@
       transform: translateY(-1.5px);
     }
 
-    .btn-view:active,
-    .btn-move:active {
-      transform: translateY(0);
-    }
-
-    /* Details — ghost / outline button */
     .btn-view {
       background: transparent;
       border-color: var(--glass-border-hi);
@@ -560,7 +507,6 @@
       color: var(--accent);
     }
 
-    /* Next-stage — solid gradient, the PRIMARY action in the row */
     .btn-move.btn-primary {
       background: var(--accent);
       color: #fff;
@@ -572,12 +518,10 @@
       box-shadow: 0 5px 16px rgba(124, 58, 237, 0.45);
     }
 
-    /* Reject — quiet danger, secondary weight */
     .btn-move.btn-reject {
       background: transparent;
       border-color: #FECACA;
       color: #991B1B;
-      box-shadow: none;
     }
 
     .btn-move.btn-reject:hover {
@@ -585,12 +529,10 @@
       border-color: #FCA5A5;
     }
 
-    /* Hold — quiet warning, secondary weight */
     .btn-move.btn-hold {
       background: transparent;
       border-color: #FDE68A;
       color: #92400E;
-      box-shadow: none;
     }
 
     .btn-move.btn-hold:hover {
@@ -647,7 +589,6 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: 16px;
       font-weight: 700;
-      color: var(--text-primary);
     }
 
     .drawer-close {
@@ -677,34 +618,31 @@
       margin-bottom: 20px;
     }
 
-    .drawer-photo {
+    .drawer-photo,
+    .drawer-photo-placeholder {
       width: 72px;
       height: 72px;
       border-radius: 50%;
-      object-fit: cover;
       border: 2px solid var(--glass-border);
       flex-shrink: 0;
       background: #F3F4F6;
     }
 
+    .drawer-photo {
+      object-fit: cover;
+    }
+
     .drawer-photo-placeholder {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: #F3F4F6;
-      border: 2px solid var(--glass-border);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 28px;
-      flex-shrink: 0;
     }
 
     .drawer-name {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 18px;
       font-weight: 700;
-      color: var(--text-primary);
     }
 
     .drawer-sub {
@@ -744,7 +682,6 @@
 
     .d-value {
       font-size: 12.5px;
-      color: var(--text-primary);
       text-align: right;
       word-break: break-word;
     }
@@ -806,7 +743,6 @@
     }
 
     .btn-stage-action.btn-reject-drawer {
-      background: transparent;
       border-color: #FECACA;
       color: #991B1B;
     }
@@ -817,7 +753,6 @@
     }
 
     .btn-stage-action.btn-hold-drawer {
-      background: transparent;
       border-color: #FDE68A;
       color: #92400E;
     }
@@ -831,7 +766,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 20px;
       font-size: 11.5px;
       font-weight: 700;
@@ -844,7 +779,8 @@
       border: 1px solid #BFDBFE;
     }
 
-    .badge-screening {
+    .badge-screening,
+    .badge-hold {
       background: #FFFBEB;
       color: #92400E;
       border: 1px solid #FDE68A;
@@ -856,12 +792,7 @@
       border: 1px solid #FDE68A;
     }
 
-    .badge-interview {
-      background: #F5F3FF;
-      color: #6D28D9;
-      border: 1px solid #DDD6FE;
-    }
-
+    .badge-interview,
     .badge-round1,
     .badge-round2 {
       background: #F5F3FF;
@@ -869,18 +800,7 @@
       border: 1px solid #DDD6FE;
     }
 
-    .badge-offered {
-      background: #D1FAE5;
-      color: #065F46;
-      border: 1px solid #A7F3D0;
-    }
-
-    .badge-hold {
-      background: #FFFBEB;
-      color: #92400E;
-      border: 1px solid #FDE68A;
-    }
-
+    .badge-offered,
     .badge-hired {
       background: #D1FAE5;
       color: #065F46;
@@ -901,20 +821,13 @@
       margin-top: 6px;
       background: #F9FAFB;
     }
-
-    @media (max-width: 768px) {
-      .main-workspace {
-        margin-left: 0 !important;
-      }
-    }
   </style>
 </head>
 
 <body>
   <div class="top-loading-bar" id="topLoadingBar"></div>
-  <div class="sidebar-spacer"></div>
 
-  <div class="main-workspace" style="margin-left: 248px;">
+  <div class="main-workspace">
     <div class="mobile-nav-bar" onclick="openSidebar()">
       ☰ <span>Menu</span>
     </div>
@@ -986,9 +899,7 @@
             <th>Action</th>
           </tr>
         </thead>
-        <tbody id="candidatesTableBody">
-          <!-- filled by renderSkeletonBoard() / renderPipeline() -->
-        </tbody>
+        <tbody id="candidatesTableBody"></tbody>
       </table>
     </div>
   </div>
@@ -1005,7 +916,7 @@
     </div>
   </div>
 
-  <!-- Hire Candidate Modal — asks Branch / Department / Joining Date / Reporting Manager / Shift -->
+  <!-- Hire Candidate Modal -->
   <div class="modal-overlay" id="hireModal">
     <div class="modal-card">
       <div class="modal-header">
@@ -1077,10 +988,9 @@
     const USER = AppSession.getUser();
     const IS_ADMIN = USER && (USER.role === 'super_admin' || USER.role === 'hr');
 
-    // ── Full pipeline order ──
     // applied -> screening -> hr_calling -> interview -> round1 -> round2 -> offered -> hired
-    // 'hold' branches off 'offered' (put candidate on hold) and resumes back to 'offered'.
-    // 'rejected' can happen from any non-final stage (see renderCard/renderDrawer reject button).
+    // 'hold' branches off 'offered' and resumes back to 'offered'.
+    // 'rejected' can happen from any non-final stage.
     const STAGE_LABELS = {
       applied: 'Applied', screening: 'Screening',
       hr_calling: 'HR Calling', interview: 'Interview',
@@ -1100,8 +1010,6 @@
       round1: '→ Round 2', round2: '→ Offered',
       offered: '✓ Hire', hold: '↩ Resume'
     };
-    // Stage(s) that get an extra secondary action button besides the
-    // default "next stage" + "reject" pair.
     const EXTRA_ACTION = {
       offered: { stage: 'hold', label: '⏸ Hold' }
     };
@@ -1109,8 +1017,6 @@
     let allCandidates = [];
     let activeCandidateId = null;
 
-    // Order in which candidates are listed in the table (pipeline order,
-    // final stages at the bottom).
     const STAGE_ORDER = [
       'applied', 'screening', 'hr_calling', 'interview',
       'round1', 'round2', 'offered', 'hold', 'hired', 'rejected'
@@ -1195,7 +1101,7 @@
       const filtered = q
         ? allCandidates.filter(c =>
           (c.name || '').toLowerCase().includes(q) ||
-          (c.mobile || '').toLowerCase().includes(q) ||
+          String(c.mobile || '').toLowerCase().includes(q) ||
           (c.role || '').toLowerCase().includes(q) ||
           (c.email || '').toLowerCase().includes(q) ||
           (c.department || '').toLowerCase().includes(q)
@@ -1269,8 +1175,6 @@
       document.getElementById('candidateDrawer').classList.add('open');
       document.getElementById('drawerBody').innerHTML =
         '<div class="rec-loading"><span class="spinner-ring"></span> Loading…</div>';
-      // Tiny delay lets the open animation start before we swap in content —
-      // drawer feels responsive instead of content just appearing instantly.
       requestAnimationFrame(() => renderDrawer(c));
     }
 
@@ -1290,7 +1194,7 @@
         : '—';
       const dobFormatted = c.dob
         ? new Date(c.dob).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
-        : (c.dob || '—');
+        : '—';
       let stageActionsHtml = '';
       if (IS_ADMIN && !isFinal) {
         const ns = NEXT_STAGE[c.stage];
@@ -1392,7 +1296,7 @@
           if (idx !== -1) allCandidates[idx].stage = newStage;
           updateStats();
           filterAndRender();
-          if (activeCandidateId === candidateId) renderDrawer(allCandidates[idx]);
+          if (idx !== -1 && activeCandidateId === candidateId) renderDrawer(allCandidates[idx]);
           return true;
         } else {
           showToast(out.message || 'Error occurred.');
@@ -1401,11 +1305,7 @@
       } catch (e) { showToast('Network error.'); return false; } finally { hideTopBar(); }
     }
 
-    // ============================================================
-    // HIRE MODAL — Branch / Department / Designation / Joining Date /
-    // Reporting Manager / Shift, collected before candidate becomes
-    // an employee (updateCandidateStage → 'hired').
-    // ============================================================
+    // ── Hire Modal ──
     let hireLookupsLoaded = false;
     let hireLookupsLoading = null;
     let hireBranches = [];
@@ -1416,12 +1316,7 @@
     let hireAdmins = [];
     let hireCandidateId = null;
 
-    // Fetches one lookup action and safely returns its `.data` array.
-    // Any failure (network error, non-JSON response, status !== 'success',
-    // permission error on a restricted action, etc.) is swallowed here and
-    // resolves to [] instead of throwing — so ONE bad lookup (e.g. an HR
-    // user without permission for getAdminUsers) can no longer blank out
-    // every other dropdown in the Hire modal.
+    // Ek lookup fail ho to baaki dropdowns phir bhi load hote hain
     async function fetchHireLookup(action, extraParams) {
       try {
         const res = await fetch(`${API_URL}?action=${action}&token=${TOKEN}${extraParams || ''}`);
@@ -1445,12 +1340,6 @@
           fetchHireLookup('getDesignations'),
           fetchHireLookup('getShifts'),
           fetchHireLookup('getEmployees', '&limit=1000&status=active'),
-          // Admin/HR/Branch Manager users — so Reporting Manager dropdown
-          // can also point to an admin, not just an already-hired employee.
-          // Needs the new 'getAdminUsers' GET action (super_admin/hr
-          // only) — see appscript_auth.gs. If the logged-in user lacks
-          // permission for this one, it just resolves to [] and every
-          // other dropdown still loads fine.
           fetchHireLookup('getAdminUsers')
         ]);
         hireBranches = branchData.filter(b => b.status === 'active');
@@ -1500,7 +1389,7 @@
       fillSelect(document.getElementById('hireDesignation'), hireDesignations, 'desig_id',
         d => d.desig_name || d.desig_id, 'Select designation…');
 
-      onHireBranchChange(); // populates shift + manager lists scoped to (initially empty) branch
+      onHireBranchChange();
 
       submitBtn.disabled = false;
       submitBtn.textContent = '✓ Confirm Hire';
@@ -1515,9 +1404,6 @@
       fillSelect(document.getElementById('hireShift'), scopedShifts, 'shift_id',
         s => `${s.shift_name} (${s.start_time || ''}–${s.end_time || ''})`, 'Select shift…');
 
-      // Reporting Manager list = admins/HR/branch managers (always shown,
-      // since they oversee staff regardless of branch) + employees already
-      // hired in the selected branch.
       const scopedEmployees = branchId
         ? hireEmployees.filter(e => e.branch_id === branchId)
         : hireEmployees;
