@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -19,29 +19,26 @@
     }
 
     :root {
-      --bg-base: #0A0A0B;
-      --glass: rgba(255, 255, 255, 0.045);
-      --glass-strong: rgba(255, 255, 255, 0.08);
-      --glass-border: rgba(255, 255, 255, 0.09);
-      --glass-blur: 20px;
-      --text-primary: #F4F4F5;
-      --text-muted: #A1A1AA;
-      --text-dim: #6B7280;
-      --accent-glow: #D4D9E6;
-      --success: #34D399;
-      --warning: #FBBF24;
-      --danger: #F87171;
-      --radius: 16px;
-      --radius-sm: 10px;
+      --bg-base: #F3F4F6;
+      --glass: #FFFFFF;
+      --glass-strong: #F9FAFB;
+      --glass-border: #E5E7EB;
+      --glass-blur: 0px;
+      --text-primary: #111827;
+      --text-muted: #6B7280;
+      --text-dim: #9CA3AF;
+      --accent: #7C3AED;
+      --accent-glow: #6D28D9;
+      --success: #10B981;
+      --warning: #D97706;
+      --danger: #EF4444;
+      --radius: 12px;
+      --radius-sm: 8px;
     }
 
     body {
       font-family: 'Inter', sans-serif;
       background: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% -10%, rgba(255, 255, 255, 0.05), transparent 45%),
-        radial-gradient(circle at 90% 0%, rgba(255, 255, 255, 0.03), transparent 40%);
-      background-attachment: fixed;
       color: var(--text-primary);
       min-height: 100vh;
       display: flex;
@@ -78,7 +75,6 @@
       height: 50px;
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur));
       border-radius: var(--radius-sm);
       align-items: center;
       padding: 0 16px;
@@ -86,6 +82,7 @@
       color: var(--text-muted);
       cursor: pointer;
       margin-bottom: 16px;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     @media (max-width: 768px) {
@@ -116,9 +113,9 @@
     }
 
     .btn-action {
-      background: var(--glass-strong);
+      background: var(--glass);
       border: 1px solid var(--glass-border);
-      color: #fff;
+      color: var(--text-primary);
       border-radius: var(--radius-sm);
       padding: 10px 18px;
       font-size: 14px;
@@ -127,14 +124,14 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      backdrop-filter: blur(var(--glass-blur));
       transition: background 0.18s, border-color 0.18s, transform 0.18s;
       white-space: nowrap;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     .btn-action:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.18);
+      background: var(--glass-strong);
+      border-color: #D1D5DB;
       transform: translateY(-1px);
     }
 
@@ -151,14 +148,15 @@
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
       padding: 16px 18px;
-      backdrop-filter: blur(var(--glass-blur));
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .stat-label {
       font-size: 11px;
-      color: var(--text-dim);
+      color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.6px;
+      font-weight: 600;
     }
 
     .stat-value {
@@ -170,7 +168,7 @@
 
     .stat-sub {
       font-size: 11.5px;
-      color: var(--text-muted);
+      color: var(--text-dim);
       margin-top: 3px;
     }
 
@@ -194,15 +192,14 @@
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
       padding: 24px;
-      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .form-panel-title {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 15px;
       font-weight: 700;
-      color: var(--accent-glow);
+      color: var(--accent);
       margin-bottom: 20px;
       display: flex;
       align-items: center;
@@ -226,32 +223,33 @@
 
     .form-group input,
     .form-group select {
-      background: rgba(255, 255, 255, 0.04);
+      background: #F9FAFB;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
-      color: #fff;
+      color: var(--text-primary);
       font-size: 14px;
       font-family: 'Inter', sans-serif;
       outline: none;
       width: 100%;
-      transition: border-color 0.18s, background 0.18s;
+      transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
     }
 
     .form-group select {
-      background-color: #1a1a1e;
-      color-scheme: dark;
+      background-color: #FFFFFF;
+      color-scheme: light;
     }
 
     .form-group select option {
-      background: #1a1a1e;
-      color: #F4F4F5;
+      background: #FFFFFF;
+      color: var(--text-primary);
     }
 
     .form-group input:focus,
     .form-group select:focus {
-      border-color: rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
     }
 
     @media (max-width: 900px) {
@@ -263,7 +261,7 @@
 
     /* Salary preview box */
     .salary-preview {
-      background: rgba(255, 255, 255, 0.025);
+      background: #F9FAFB;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
       padding: 14px 16px;
@@ -276,7 +274,7 @@
       align-items: center;
       padding: 5px 0;
       font-size: 13px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--glass-border);
     }
 
     .preview-row:last-child {
@@ -300,9 +298,9 @@
     .btn-submit {
       width: 100%;
       padding: 12px;
-      background: var(--glass-strong);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
+      background: var(--accent);
+      border: 1px solid transparent;
+      color: #FFFFFF;
       border-radius: var(--radius-sm);
       font-size: 14px;
       font-weight: 600;
@@ -312,7 +310,7 @@
     }
 
     .btn-submit:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: var(--accent-glow);
       transform: translateY(-1px);
     }
 
@@ -320,6 +318,7 @@
       opacity: 0.5;
       cursor: not-allowed;
       transform: none;
+      background: var(--accent);
     }
 
     /* Table panel */
@@ -328,8 +327,7 @@
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
       overflow-x: auto;
-      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .data-table {
@@ -341,16 +339,17 @@
     }
 
     .data-table th {
-      background: rgba(255, 255, 255, 0.06);
+      background: #F9FAFB;
       color: var(--text-primary);
       padding: 14px 16px;
       font-weight: 600;
       white-space: nowrap;
+      border-bottom: 1px solid var(--glass-border);
     }
 
     .data-table td {
       padding: 12px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--glass-border);
       vertical-align: middle;
     }
 
@@ -359,11 +358,11 @@
     }
 
     .data-table tr:hover td {
-      background: rgba(255, 255, 255, 0.025);
+      background: #F9FAFB;
     }
 
     .data-table tr:nth-child(even) td {
-      background: rgba(255, 255, 255, 0.015);
+      background: #F9FAFB;
     }
 
     .emp-type-badge {
@@ -375,22 +374,22 @@
     }
 
     .type-full {
-      background: rgba(52, 211, 153, 0.12);
-      color: #34D399;
+      background: #D1FAE5;
+      color: #065F46;
     }
 
     .type-part {
-      background: rgba(251, 191, 36, 0.12);
-      color: #FBBF24;
+      background: #FEF3C7;
+      color: #92400E;
     }
 
     .type-contract {
-      background: rgba(212, 217, 230, 0.10);
-      color: #D4D9E6;
+      background: #F3F4F6;
+      color: #4B5563;
     }
 
     .btn-edit-row {
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--glass-strong);
       border: 1px solid var(--glass-border);
       color: var(--text-muted);
       border-radius: 6px;
@@ -402,15 +401,15 @@
     }
 
     .btn-edit-row:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
+      background: #E5E7EB;
+      color: var(--text-primary);
     }
 
     /* Generate slip button */
     .btn-gen-slip {
-      background: rgba(52, 211, 153, 0.1);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-      color: #34D399;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
       border-radius: 6px;
       padding: 6px 12px;
       font-size: 12px;
@@ -420,13 +419,13 @@
     }
 
     .btn-gen-slip:hover {
-      background: rgba(52, 211, 153, 0.2);
+      background: #D1FAE5;
     }
 
     .empty-state {
       padding: 48px 24px;
       text-align: center;
-      color: var(--text-dim);
+      color: var(--text-muted);
     }
 
     .empty-icon {
@@ -438,9 +437,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.4);
       z-index: 1000;
       display: none;
       align-items: center;
@@ -449,14 +446,12 @@
     }
 
     .modal-card {
-      background: rgba(18, 18, 20, 0.88);
+      background: #FFFFFF;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
       max-width: 420px;
       width: 100%;
-      backdrop-filter: blur(28px) saturate(160%);
-      -webkit-backdrop-filter: blur(28px) saturate(160%);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
     }
 
     .modal-header {
@@ -515,7 +510,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Avg. Basic Salary</div>
-        <div class="stat-value" id="statAvg" style="color:var(--accent-glow);">—</div>
+        <div class="stat-value" id="statAvg" style="color:var(--accent);">—</div>
         <div class="stat-sub">Across all staff</div>
       </div>
       <div class="stat-card">
@@ -569,7 +564,7 @@
           <!-- Live Preview -->
           <div class="salary-preview" id="salaryPreviewBox" style="display:none;">
             <div
-              style="font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px;">
+              style="font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:10px; font-weight:600;">
               Live Preview</div>
             <div class="preview-row">
               <span class="key">Basic Salary</span>
@@ -638,12 +633,15 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3>🧾 Generate Salary Slip</h3>
-        <button style="background:none;border:none;color:var(--text-muted);font-size:24px;cursor:pointer;line-height:1;padding:10px;margin:-10px;border-radius:8px;"
+        <button
+          style="background:none;border:none;color:var(--text-muted);font-size:24px;cursor:pointer;line-height:1;padding:10px;margin:-10px;border-radius:8px;transition: background 0.15s;"
+          onmouseover="this.style.background='#F3F4F6'; this.style.color='#111827'"
+          onmouseout="this.style.background='none'; this.style.color='var(--text-muted)'"
           onclick="toggleGenModal(false)">×</button>
       </div>
       <div class="modal-body">
         <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Employee: <strong id="genSlipEmpId"
-            style="color:var(--accent-glow);">—</strong></p>
+            style="color:var(--accent);">—</strong></p>
         <div class="month-year-row">
           <div class="form-group">
             <label>Month *</label>
@@ -833,7 +831,7 @@
 
         return `
         <tr>
-          <td><strong style="color:var(--accent-glow);">${r.emp_id}</strong>${cycleLabel(r.joining_date)}</td>
+          <td><strong style="color:var(--accent);">${r.emp_id}</strong>${cycleLabel(r.joining_date)}</td>
           <td><span class="emp-type-badge ${typeClass}">${r.employment_type || '—'}</span></td>
           <td>₹${basic.toLocaleString('en-IN')}</td>
           <td>₹${hra.toLocaleString('en-IN')}</td>

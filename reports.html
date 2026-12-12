@@ -19,30 +19,27 @@
     }
 
     :root {
-      --bg-base: #0A0A0B;
-      --glass: rgba(255, 255, 255, 0.045);
-      --glass-strong: rgba(255, 255, 255, 0.08);
-      --glass-border: rgba(255, 255, 255, 0.09);
-      --glass-blur: 20px;
-      --text-primary: #F4F4F5;
-      --text-muted: #A1A1AA;
-      --text-dim: #6B7280;
-      --accent-glow: #D4D9E6;
-      --success: #34D399;
-      --warning: #FBBF24;
-      --danger: #F87171;
-      --info: #8FAEFF;
-      --radius: 16px;
-      --radius-sm: 10px;
+      --bg-base: #F3F4F6;
+      --glass: #FFFFFF;
+      --glass-strong: #F9FAFB;
+      --glass-border: #E5E7EB;
+      --glass-blur: 0px;
+      --text-primary: #111827;
+      --text-muted: #6B7280;
+      --text-dim: #9CA3AF;
+      --accent: #7C3AED;
+      --accent-glow: #6D28D9;
+      --success: #10B981;
+      --warning: #D97706;
+      --danger: #EF4444;
+      --info: #7C3AED;
+      --radius: 12px;
+      --radius-sm: 8px;
     }
 
     body {
       font-family: 'Inter', sans-serif;
       background: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% -10%, rgba(255, 255, 255, 0.05), transparent 45%),
-        radial-gradient(circle at 90% 0%, rgba(255, 255, 255, 0.03), transparent 40%);
-      background-attachment: fixed;
       color: var(--text-primary);
       min-height: 100vh;
       display: flex;
@@ -79,7 +76,6 @@
       height: 50px;
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur));
       border-radius: var(--radius-sm);
       align-items: center;
       padding: 0 16px;
@@ -87,6 +83,7 @@
       color: var(--text-muted);
       cursor: pointer;
       margin-bottom: 16px;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     @media (max-width: 768px) {
@@ -124,17 +121,18 @@
     .btn-secondary {
       background: var(--glass-strong);
       border: 1px solid var(--glass-border);
-      color: #fff;
+      color: var(--text-primary);
       border-radius: var(--radius-sm);
       padding: 10px 16px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       font-family: 'Inter', sans-serif;
+      transition: background 0.15s;
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: #E5E7EB;
     }
 
     .btn-secondary:disabled {
@@ -152,12 +150,12 @@
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
       padding: 16px;
-      backdrop-filter: blur(var(--glass-blur));
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .filter-bar select,
     .filter-bar input {
-      background: rgba(255, 255, 255, 0.05);
+      background: #F9FAFB;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
       color: var(--text-primary);
@@ -165,30 +163,40 @@
       font-size: 13px;
       font-family: 'Inter', sans-serif;
       outline: none;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
 
     .filter-bar select {
       cursor: pointer;
     }
 
+    .filter-bar select:focus,
+    .filter-bar input:focus {
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+    }
+
     .filter-bar select option {
-      background: #1a1a1e;
+      background: #FFFFFF;
+      color: var(--text-primary);
     }
 
     .filter-bar .btn-generate {
-      background: var(--info);
+      background: var(--accent);
       border: none;
-      color: #0A0A0B;
+      color: #FFFFFF;
       border-radius: var(--radius-sm);
       padding: 9px 18px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       font-family: 'Inter', sans-serif;
+      transition: background 0.15s;
     }
 
     .filter-bar .btn-generate:hover {
-      filter: brightness(1.1);
+      background: var(--accent-glow);
     }
 
     @media (max-width: 900px) {
@@ -211,14 +219,15 @@
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
       padding: 14px 16px;
-      backdrop-filter: blur(var(--glass-blur));
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .summary-card .s-label {
       font-size: 10.5px;
-      color: var(--text-dim);
+      color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.6px;
+      font-weight: 600;
     }
 
     .summary-card .s-value {
@@ -226,6 +235,7 @@
       font-size: 21px;
       font-weight: 700;
       margin-top: 3px;
+      color: var(--text-primary);
     }
 
     .table-container {
@@ -234,8 +244,7 @@
       border-radius: var(--radius);
       overflow-x: auto;
       width: 100%;
-      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .data-table {
@@ -247,16 +256,17 @@
     }
 
     .data-table th {
-      background: rgba(255, 255, 255, 0.06);
+      background: #F9FAFB;
       color: var(--text-primary);
       padding: 12px 14px;
       font-weight: 600;
       white-space: nowrap;
+      border-bottom: 1px solid var(--glass-border);
     }
 
     .data-table td {
       padding: 10px 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--glass-border);
       vertical-align: middle;
       white-space: nowrap;
     }
@@ -266,17 +276,17 @@
     }
 
     .data-table tr:hover td {
-      background: rgba(255, 255, 255, 0.025);
+      background: #F9FAFB;
     }
 
     .data-table tr:nth-child(even) td {
-      background: rgba(255, 255, 255, 0.015);
+      background: #F9FAFB;
     }
 
     .empty-state {
       padding: 48px 24px;
       text-align: center;
-      color: var(--text-dim);
+      color: var(--text-muted);
     }
 
     .empty-state .empty-icon {
@@ -291,8 +301,7 @@
     .hr-standalone-topbar {
       padding: 14px 24px;
       border-bottom: 1px solid var(--glass-border);
-      background: var(--glass);
-      backdrop-filter: blur(var(--glass-blur));
+      background: #FFFFFF;
     }
 
     .hr-back-link {
@@ -326,6 +335,10 @@
       min-height: calc(100vh - 49px);
     }
 
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
     @media print {
 
       .sidebar-spacer,
@@ -354,7 +367,7 @@
       .table-container {
         border: 1px solid #ccc;
         background: #fff;
-        backdrop-filter: none;
+        box-shadow: none;
       }
     }
   </style>

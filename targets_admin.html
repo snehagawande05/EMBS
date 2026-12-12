@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -19,31 +19,28 @@
     }
 
     :root {
-      --bg-base: #0A0A0B;
-      --glass: rgba(255, 255, 255, 0.045);
-      --glass-strong: rgba(255, 255, 255, 0.08);
-      --glass-border: rgba(255, 255, 255, 0.09);
-      --glass-border-hi: rgba(255, 255, 255, 0.16);
-      --glass-blur: 20px;
-      --text-primary: #F4F4F5;
-      --text-muted: #A1A1AA;
-      --text-dim: #6B7280;
-      --accent-glow: #D4D9E6;
-      --success: #34D399;
-      --warning: #FBBF24;
-      --danger: #F87171;
-      --info: #8FAEFF;
-      --radius: 16px;
-      --radius-sm: 10px;
+      --bg-base: #F3F4F6;
+      --glass: #FFFFFF;
+      --glass-strong: #F9FAFB;
+      --glass-border: #E5E7EB;
+      --glass-border-hi: #D1D5DB;
+      --glass-blur: 0px;
+      --text-primary: #111827;
+      --text-muted: #6B7280;
+      --text-dim: #9CA3AF;
+      --accent: #7C3AED;
+      --accent-glow: #6D28D9;
+      --success: #10B981;
+      --warning: #D97706;
+      --danger: #EF4444;
+      --info: #6D28D9;
+      --radius: 12px;
+      --radius-sm: 8px;
     }
 
     body {
       font-family: 'Inter', sans-serif;
       background: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% -10%, rgba(255, 255, 255, 0.05), transparent 45%),
-        radial-gradient(circle at 90% 0%, rgba(255, 255, 255, 0.03), transparent 40%);
-      background-attachment: fixed;
       color: var(--text-primary);
       min-height: 100vh;
       display: flex;
@@ -80,7 +77,6 @@
       height: 50px;
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur));
       border-radius: var(--radius-sm);
       align-items: center;
       padding: 0 16px;
@@ -88,6 +84,7 @@
       color: var(--text-muted);
       cursor: pointer;
       margin-bottom: 16px;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     @media (max-width: 768px) {
@@ -118,8 +115,8 @@
     }
 
     .btn-primary {
-      background: var(--info);
-      color: #0A0A0B;
+      background: var(--accent);
+      color: #FFFFFF;
       border: none;
       border-radius: var(--radius-sm);
       padding: 11px 18px;
@@ -130,17 +127,17 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: filter 0.15s;
+      transition: background 0.15s;
     }
 
     .btn-primary:hover {
-      filter: brightness(1.1);
+      background: var(--accent-glow);
     }
 
     .btn-primary:disabled {
       opacity: 0.5;
       cursor: not-allowed;
-      filter: none;
+      background: var(--accent);
     }
 
     .stats-row {
@@ -155,14 +152,15 @@
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
       padding: 16px;
-      backdrop-filter: blur(var(--glass-blur));
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .stat-card .stat-label {
       font-size: 11px;
-      color: var(--text-dim);
+      color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.6px;
+      font-weight: 600;
     }
 
     .stat-card .stat-value {
@@ -196,31 +194,36 @@
       font-family: 'Inter', sans-serif;
       outline: none;
       cursor: pointer;
-      backdrop-filter: blur(var(--glass-blur));
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
      .filter-bar select,
 .form-group select {
-  background-color: #1a1a1e;
-  color: #F4F4F5;
-  color-scheme: dark;
+  background-color: #FFFFFF;
+  color: var(--text-primary);
+  color-scheme: light;
 }
 
 .filter-bar select option,
 .form-group select option {
-  background: #1a1a1e;
-  color: #F4F4F5;
+  background: #FFFFFF;
+  color: var(--text-primary);
 }
 
     .filter-bar .btn-refresh {
       background: var(--glass-strong);
       border: 1px solid var(--glass-border);
-      color: #fff;
+      color: var(--text-primary);
       border-radius: var(--radius-sm);
       padding: 8px 14px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .filter-bar .btn-refresh:hover {
+      background: #E5E7EB;
     }
 
     @media (max-width: 900px) {
@@ -235,8 +238,7 @@
       border-radius: var(--radius);
       overflow-x: auto;
       width: 100%;
-      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .data-table {
@@ -248,16 +250,17 @@
     }
 
     .data-table th {
-      background: rgba(255, 255, 255, 0.06);
+      background: #F9FAFB;
       color: var(--text-primary);
       padding: 14px 16px;
       font-weight: 600;
       white-space: nowrap;
+      border-bottom: 1px solid var(--glass-border);
     }
 
     .data-table td {
       padding: 12px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--glass-border);
       vertical-align: middle;
     }
 
@@ -266,11 +269,11 @@
     }
 
     .data-table tr:hover td {
-      background: rgba(255, 255, 255, 0.025);
+      background: #F9FAFB;
     }
 
     .data-table tr:nth-child(even) td {
-      background: rgba(255, 255, 255, 0.015);
+      background: #F9FAFB;
     }
 
     .badge {
@@ -283,13 +286,13 @@
     }
 
     .badge-active {
-      background: rgba(52, 211, 153, 0.12);
-      color: #34D399;
+      background: #D1FAE5;
+      color: #065F46;
     }
 
     .badge-inactive {
-      background: rgba(107, 114, 128, 0.16);
-      color: #A1A1AA;
+      background: #F3F4F6;
+      color: #6B7280;
     }
 
     .progress-wrap {
@@ -303,14 +306,14 @@
       flex: 1;
       height: 7px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.08);
+      background: #E5E7EB;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
       border-radius: 6px;
-      background: linear-gradient(90deg, #8FAEFF, #34D399);
+      background: linear-gradient(90deg, #7C3AED, #10B981);
       transition: width 0.3s ease;
     }
 
@@ -325,7 +328,7 @@
     .btn-edit {
       background: var(--glass-strong);
       border: 1px solid var(--glass-border);
-      color: #fff;
+      color: var(--text-primary);
       border-radius: 6px;
       padding: 6px 12px;
       font-size: 12px;
@@ -335,15 +338,13 @@
     }
 
     .btn-edit:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: #E5E7EB;
     }
 
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.4);
       z-index: 1000;
       display: none;
       align-items: center;
@@ -356,14 +357,12 @@
     }
 
     .modal-card {
-      background: rgba(18, 18, 20, 0.92);
+      background: #FFFFFF;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
       max-width: 480px;
       width: 100%;
-      backdrop-filter: blur(28px) saturate(160%);
-      -webkit-backdrop-filter: blur(28px) saturate(160%);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
       max-height: 88vh;
       overflow-y: auto;
     }
@@ -376,7 +375,7 @@
       align-items: center;
       position: sticky;
       top: 0;
-      background: rgba(18, 18, 20, 0.95);
+      background: #FFFFFF;
       z-index: 2;
     }
 
@@ -395,6 +394,12 @@
       padding: 10px;
       margin: -10px;
       border-radius: 8px;
+      transition: background 0.15s;
+    }
+
+    .modal-close-btn:hover {
+      background: #F3F4F6;
+      color: var(--text-primary);
     }
 
     .modal-body {
@@ -410,7 +415,7 @@
 
     .form-group label {
       font-size: 11px;
-      color: var(--text-dim);
+      color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
       font-weight: 600;
@@ -418,27 +423,28 @@
 
     .form-group select,
     .form-group input {
-      background: rgba(255, 255, 255, 0.04);
+      background: #F9FAFB;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
-      color: #fff;
+      color: var(--text-primary);
       font-size: 14px;
       font-family: 'Inter', sans-serif;
       outline: none;
       width: 100%;
-      transition: border-color 0.18s, background 0.18s;
+      transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
     }
 
     .form-group select:focus,
     .form-group input:focus {
-      border-color: rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
     }
 
     .form-hint {
       font-size: 11.5px;
-      color: var(--text-dim);
+      color: var(--text-muted);
       margin-top: -2px;
     }
 
@@ -465,25 +471,30 @@
     }
 
     .btn-save {
-      background: rgba(52, 211, 153, 0.12);
-      border-color: rgba(52, 211, 153, 0.3);
-      color: #34D399;
+      background: #D1FAE5;
+      border-color: #A7F3D0;
+      color: #065F46;
     }
 
     .btn-save:hover {
-      background: rgba(52, 211, 153, 0.22);
+      background: #A7F3D0;
     }
 
     .btn-cancel {
-      background: var(--glass);
+      background: var(--glass-strong);
       border-color: var(--glass-border);
       color: var(--text-muted);
+    }
+
+    .btn-cancel:hover {
+      background: #E5E7EB;
+      color: var(--text-primary);
     }
 
     .empty-state {
       padding: 48px 24px;
       text-align: center;
-      color: var(--text-dim);
+      color: var(--text-muted);
     }
 
     .empty-state .empty-icon {
@@ -496,27 +507,26 @@
     }
 
     .banner-note {
-      background: rgba(251, 191, 36, 0.08);
-      border: 1px solid rgba(251, 191, 36, 0.22);
+      background: #FEF3C7;
+      border: 1px solid #FDE68A;
       border-radius: var(--radius-sm);
       padding: 12px 16px;
       font-size: 12.5px;
-      color: #FBBF24;
+      color: #92400E;
       margin-bottom: 18px;
       display: none;
     }
 
-    .tab-bar { display:flex; gap:6px; margin-bottom:20px; background:var(--glass); border:1px solid var(--glass-border); border-radius:12px; padding:4px; width:fit-content; max-width:100%; }
+    .tab-bar { display:flex; gap:6px; margin-bottom:20px; background:var(--glass); border:1px solid var(--glass-border); border-radius:12px; padding:4px; width:fit-content; max-width:100%; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); }
     .tab-btn { background:none; border:none; color:var(--text-muted); font-family:'Inter',sans-serif; font-size:13.5px; font-weight:600; padding:9px 18px; border-radius:9px; cursor:pointer; transition:background .15s,color .15s; }
-    .tab-btn.active { background:var(--glass-strong); color:var(--text-primary); }
+    .tab-btn.active { background:#F3F4F6; color:var(--text-primary); }
     .count-pill { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; }
-    .count-pill small { color:var(--text-dim); font-weight:600; font-size:12px; }
+    .count-pill small { color:var(--text-muted); font-weight:600; font-size:12px; }
 
     .hr-standalone-topbar {
       padding: 14px 24px;
       border-bottom: 1px solid var(--glass-border);
-      background: var(--glass);
-      backdrop-filter: blur(var(--glass-blur));
+      background: #FFFFFF;
     }
 
     .hr-back-link {
@@ -548,6 +558,10 @@
 
     html.hr-standalone-mode .main-workspace {
       min-height: calc(100vh - 49px);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
     }
   </style>
 </head>
@@ -951,7 +965,7 @@
         <tr>
           <td>
             <div style="font-weight:600; color:var(--text-primary); font-size:13.5px;">${escHtml(name)}</div>
-            <div style="font-size:11px; color:var(--text-dim); margin-top:2px;">${escHtml(t.emp_id)}</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${escHtml(t.emp_id)}</div>
           </td>
           <td style="font-size:13px;">${MONTH_NAMES[(parseInt(t.target_month, 10) || 1) - 1]} ${escHtml(t.target_year)}</td>
           <td><span class="count-pill" style="color:var(--success);">${done}<small> / ${assigned}</small></span></td>
@@ -1164,7 +1178,7 @@
         <tr>
           <td>
             <div style="font-weight:600; color:var(--text-primary); font-size:13.5px;">${hrDisplayName}</div>
-            <div style="font-size:11px; color:var(--text-dim); margin-top:2px;">${t.hr_id}</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${t.hr_id}</div>
           </td>
           <td style="font-size:13px;">${MONTH_NAMES[(parseInt(t.target_month, 10) || 1) - 1]} ${t.target_year}</td>
           <td style="font-family:'Space Grotesk', sans-serif; font-weight:600;">${t.assigned_target}</td>

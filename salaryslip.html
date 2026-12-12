@@ -19,29 +19,26 @@
     }
 
     :root {
-      --bg-base: #0A0A0B;
-      --glass: rgba(255, 255, 255, 0.045);
-      --glass-strong: rgba(255, 255, 255, 0.08);
-      --glass-border: rgba(255, 255, 255, 0.09);
-      --glass-blur: 20px;
-      --text-primary: #F4F4F5;
-      --text-muted: #A1A1AA;
-      --text-dim: #6B7280;
-      --accent-glow: #D4D9E6;
-      --success: #34D399;
-      --danger: #F87171;
-      --warning: #FBBF24;
-      --radius: 16px;
-      --radius-sm: 10px;
+      --bg-base: #F3F4F6;
+      --glass: #FFFFFF;
+      --glass-strong: #F9FAFB;
+      --glass-border: #E5E7EB;
+      --glass-blur: 0px;
+      --text-primary: #111827;
+      --text-muted: #6B7280;
+      --text-dim: #9CA3AF;
+      --accent: #7C3AED;
+      --accent-glow: #6D28D9;
+      --success: #10B981;
+      --danger: #EF4444;
+      --warning: #D97706;
+      --radius: 12px;
+      --radius-sm: 8px;
     }
 
     body {
       font-family: 'Inter', sans-serif;
       background: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% -10%, rgba(255, 255, 255, 0.05), transparent 45%),
-        radial-gradient(circle at 90% 0%, rgba(255, 255, 255, 0.03), transparent 40%);
-      background-attachment: fixed;
       color: var(--text-primary);
       min-height: 100vh;
       display: flex;
@@ -78,7 +75,6 @@
       height: 50px;
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur));
       border-radius: var(--radius-sm);
       align-items: center;
       padding: 0 16px;
@@ -86,6 +82,7 @@
       color: var(--text-muted);
       cursor: pointer;
       margin-bottom: 16px;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     @media (max-width: 768px) {
@@ -128,14 +125,15 @@
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
       padding: 16px 18px;
-      backdrop-filter: blur(var(--glass-blur));
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .stat-label {
       font-size: 11px;
-      color: var(--text-dim);
+      color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.6px;
+      font-weight: 600;
     }
 
     .stat-value {
@@ -147,7 +145,7 @@
 
     .stat-sub {
       font-size: 11.5px;
-      color: var(--text-muted);
+      color: var(--text-dim);
       margin-top: 3px;
     }
 
@@ -170,11 +168,12 @@
       font-family: 'Inter', sans-serif;
       outline: none;
       cursor: pointer;
-      backdrop-filter: blur(var(--glass-blur));
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     .filter-bar select option {
-      background: #1a1a1e;
+      background: #FFFFFF;
+      color: var(--text-primary);
     }
 
     @media (max-width: 900px) {
@@ -190,8 +189,7 @@
       border-radius: var(--radius);
       overflow-x: auto;
       width: 100%;
-      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .data-table {
@@ -203,16 +201,17 @@
     }
 
     .data-table th {
-      background: rgba(255, 255, 255, 0.06);
+      background: #F9FAFB;
       color: var(--text-primary);
       padding: 14px 16px;
       font-weight: 600;
       white-space: nowrap;
+      border-bottom: 1px solid var(--glass-border);
     }
 
     .data-table td {
       padding: 12px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--glass-border);
       vertical-align: middle;
     }
 
@@ -221,11 +220,11 @@
     }
 
     .data-table tr:hover td {
-      background: rgba(255, 255, 255, 0.025);
+      background: #F9FAFB;
     }
 
     .data-table tr:nth-child(even) td {
-      background: rgba(255, 255, 255, 0.015);
+      background: #F9FAFB;
     }
 
     .btn-view {
@@ -234,7 +233,7 @@
       gap: 6px;
       background: var(--glass-strong);
       border: 1px solid var(--glass-border);
-      color: var(--accent-glow);
+      color: var(--accent);
       border-radius: 7px;
       padding: 6px 12px;
       font-size: 12px;
@@ -246,14 +245,14 @@
     }
 
     .btn-view:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.18);
+      background: #E5E7EB;
+      border-color: #D1D5DB;
     }
 
     .empty-state {
       padding: 48px 24px;
       text-align: center;
-      color: var(--text-dim);
+      color: var(--text-muted);
     }
 
     .empty-icon {
@@ -268,9 +267,7 @@
     .slip-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.5);
       z-index: 2000;
       display: none;
       flex-direction: column;
@@ -291,9 +288,9 @@
     }
 
     .btn-print {
-      background: var(--glass-strong);
-      border: 1px solid var(--glass-border);
-      color: #fff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: #FFFFFF;
       border-radius: var(--radius-sm);
       padding: 9px 18px;
       font-size: 13px;
@@ -307,13 +304,13 @@
     }
 
     .btn-print:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: var(--accent-glow);
     }
 
     .btn-close-slip {
-      background: rgba(248, 113, 113, 0.1);
-      border: 1px solid rgba(248, 113, 113, 0.22);
-      color: #F87171;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
       border-radius: var(--radius-sm);
       padding: 9px 18px;
       font-size: 13px;
@@ -324,7 +321,7 @@
     }
 
     .btn-close-slip:hover {
-      background: rgba(248, 113, 113, 0.18);
+      background: #FEE2E2;
     }
 
     /* White printable slip card */
@@ -335,7 +332,7 @@
       max-width: 680px;
       width: 100%;
       padding: 40px 44px;
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
     }
 
     /* Slip internals */
@@ -359,7 +356,7 @@
     }
 
     .slip-brand-name span {
-      color: #3B82F6;
+      color: #7C3AED;
     }
 
     .slip-brand-sub {
@@ -378,7 +375,7 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: 18px;
       font-weight: 700;
-      color: #1E40AF;
+      color: #6D28D9;
       text-transform: uppercase;
       letter-spacing: 1px;
     }
@@ -462,8 +459,8 @@
     }
 
     .net-pay-box {
-      background: #EFF6FF;
-      border: 1.5px dashed #93C5FD;
+      background: #F5F3FF;
+      border: 1.5px dashed #C4B5FD;
       border-radius: 10px;
       padding: 16px 20px;
       display: flex;
@@ -482,7 +479,7 @@
       font-family: 'Space Grotesk', sans-serif;
       font-size: 22px;
       font-weight: 700;
-      color: #1E40AF;
+      color: #6D28D9;
     }
 
     .slip-signatures {
@@ -568,7 +565,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Total Gross</div>
-        <div class="stat-value" id="statGross" style="color:var(--accent-glow);">—</div>
+        <div class="stat-value" id="statGross" style="color:var(--accent);">—</div>
         <div class="stat-sub">Cumulative</div>
       </div>
       <div class="stat-card">
@@ -813,8 +810,8 @@
 
         return `
         <tr>
-          <td><code style="font-size:12px; color:var(--text-dim);">${s.slip_id}</code></td>
-          <td><strong style="color:var(--accent-glow);">${s.emp_id}</strong></td>
+          <td><code style="font-size:12px; color:var(--text-muted);">${s.slip_id}</code></td>
+          <td><strong style="color:var(--accent);">${s.emp_id}</strong></td>
           <td style="font-size:13px; color:var(--text-muted);">📅 ${period}</td>
           <td style="font-weight:600;">${s.present_days ?? '—'} days</td>
           <td style="color:var(--danger);">${s.absent_days ?? '0'} days</td>

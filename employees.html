@@ -19,29 +19,25 @@ padding: 0;
 }
 
 :root {
---bg-base: #0A0A0B;
---glass: rgba(255, 255, 255, 0.045);
---glass-strong: rgba(255, 255, 255, 0.08);
---glass-border: rgba(255, 255, 255, 0.09);
---glass-blur: 20px;
---text-primary: #F4F4F5;
---text-muted: #A1A1AA;
---text-dim: #6B7280;
---accent: #A8AFC4;
---accent-glow: #D4D9E6;
---success: #34D399;
---error: #F87171;
---radius: 16px;
---radius-sm: 10px;
+--bg-base: #F3F4F6;
+--glass: #FFFFFF;
+--glass-strong: #F9FAFB;
+--glass-border: #E5E7EB;
+--glass-blur: 0px;
+--text-primary: #111827;
+--text-muted: #6B7280;
+--text-dim: #9CA3AF;
+--accent: #7C3AED;
+--accent-glow: #6D28D9;
+--success: #10B981;
+--error: #EF4444;
+--radius: 12px;
+--radius-sm: 8px;
 }
 
 body {
 font-family: 'Inter', sans-serif;
 background: var(--bg-base);
-background-image:
-radial-gradient(circle at 12% -10%, rgba(255, 255, 255, 0.05), transparent 45%),
-radial-gradient(circle at 90% 0%, rgba(255, 255, 255, 0.03), transparent 40%);
-background-attachment: fixed;
 color: var(--text-primary);
 min-height: 100vh;
 display: flex;
@@ -79,7 +75,6 @@ display: none;
 height: 50px;
 background: var(--glass);
 border: 1px solid var(--glass-border);
-backdrop-filter: blur(var(--glass-blur));
 border-radius: var(--radius-sm);
 align-items: center;
 padding: 0 16px;
@@ -87,6 +82,7 @@ font-size: 20px;
 cursor: pointer;
 color: var(--text-muted);
 margin-bottom: 16px;
+box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
 
 @media (max-width: 768px) {
@@ -117,10 +113,9 @@ margin-top: 4px;
 }
 
 .btn-action {
-background: var(--glass-strong);
+background: var(--glass);
 border: 1px solid var(--glass-border);
-backdrop-filter: blur(var(--glass-blur));
-color: #fff;
+color: var(--text-primary);
 border-radius: var(--radius-sm);
 padding: 10px 18px;
 font-size: 14px;
@@ -130,11 +125,12 @@ display: inline-flex;
 align-items: center;
 gap: 8px;
 transition: background 0.18s, border-color 0.18s, transform 0.18s;
+box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
 
 .btn-action:hover {
-background: rgba(255, 255, 255, 0.12);
-border-color: rgba(255, 255, 255, 0.18);
+background: var(--glass-strong);
+border-color: #D1D5DB;
 transform: translateY(-1px);
 }
 
@@ -154,7 +150,6 @@ grid-template-columns: repeat(2, 1fr);
 .qa-btn {
 background: var(--glass);
 border: 1px solid var(--glass-border);
-backdrop-filter: blur(var(--glass-blur));
 border-radius: var(--radius);
 padding: 14px 12px;
 text-align: center;
@@ -162,13 +157,15 @@ cursor: pointer;
 transition: all 0.18s;
 text-decoration: none;
 display: block;
-color: inherit;
+color: var(--text-primary);
+box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
 }
 
 .qa-btn:hover {
-border-color: rgba(255, 255, 255, 0.18);
+border-color: #D1D5DB;
 background: var(--glass-strong);
 transform: translateY(-2px);
+box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
 .qa-icon {
@@ -185,8 +182,6 @@ font-weight: 500;
 .filter-deck {
 background: var(--glass);
 border: 1px solid var(--glass-border);
-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
--webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
 border-radius: var(--radius);
 padding: 16px;
 margin-bottom: 20px;
@@ -194,30 +189,32 @@ display: flex;
 gap: 12px;
 align-items: center;
 flex-wrap: wrap;
+box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
 }
 
 .search-input-box {
-background: rgba(255, 255, 255, 0.04);
+background: #F9FAFB;
 border: 1px solid var(--glass-border);
-color: #fff;
+color: var(--text-primary);
 padding: 9px 14px;
 border-radius: var(--radius-sm);
 font-size: 13.5px;
 outline: none;
 min-width: 240px;
 flex: 1;
-transition: border-color 0.18s, background 0.18s;
+transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
 }
 
 .search-input-box:focus {
-border-color: rgba(255, 255, 255, 0.25);
-background: rgba(255, 255, 255, 0.07);
+border-color: var(--accent);
+background: #FFFFFF;
+box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
 }
 
 .dropdown-select {
-background: rgba(255, 255, 255, 0.04);
+background: #F9FAFB;
 border: 1px solid var(--glass-border);
-color: #fff;
+color: var(--text-primary);
 padding: 9px 12px;
 border-radius: var(--radius-sm);
 font-size: 13.5px;
@@ -245,11 +242,10 @@ font-size: 16px;
 .table-container {
 background: var(--glass);
 border: 1px solid var(--glass-border);
-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
--webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
 border-radius: var(--radius);
 overflow-x: auto;
 width: 100%;
+box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
 }
 
 .data-table {
@@ -261,16 +257,17 @@ min-width: 800px;
 }
 
 .data-table th {
-background: rgba(255, 255, 255, 0.06);
+background: #F9FAFB;
 color: var(--text-primary);
 padding: 14px 16px;
 font-weight: 600;
 white-space: nowrap;
+border-bottom: 1px solid var(--glass-border);
 }
 
 .data-table td {
 padding: 12px 16px;
-border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+border-bottom: 1px solid var(--glass-border);
 }
 
 .data-table tr:last-child td {
@@ -278,11 +275,11 @@ border-bottom: none;
 }
 
 .data-table tr:hover td {
-background: rgba(255, 255, 255, 0.025);
+background: #F9FAFB;
 }
 
 .data-table tr:nth-child(even) td {
-background: rgba(255, 255, 255, 0.015);
+background: #F9FAFB;
 }
 
 .identity-badge {
@@ -294,14 +291,14 @@ gap: 12px;
 .avatar-placeholder {
 width: 36px;
 height: 36px;
-background: var(--glass-strong);
+background: #F3F4F6;
 border: 1.5px solid var(--glass-border);
 border-radius: 50%;
 display: flex;
 align-items: center;
 justify-content: center;
 font-weight: 600;
-color: var(--accent-glow);
+color: var(--accent);
 flex-shrink: 0;
 }
 
@@ -314,19 +311,19 @@ display: inline-block;
 }
 
 .pill-active {
-background: rgba(52, 211, 153, 0.12);
-color: #6EE7B7;
-border: 1px solid rgba(52, 211, 153, 0.2);
+background: #D1FAE5;
+color: #065F46;
+border: 1px solid #A7F3D0;
 }
 
 .pill-inactive {
-background: rgba(248, 113, 113, 0.12);
-color: #FCA5A5;
-border: 1px solid rgba(248, 113, 113, 0.2);
+background: #FEF2F2;
+color: #991B1B;
+border: 1px solid #FECACA;
 }
 
 .link-profile {
-color: var(--accent-glow);
+color: var(--accent);
 text-decoration: none;
 font-weight: 500;
 }
@@ -348,12 +345,11 @@ flex-wrap: wrap;
 
 .btn-nav {
 background: var(--glass);
-color: #fff;
+color: var(--text-primary);
 border: 1px solid var(--glass-border);
 border-radius: 6px;
 padding: 6px 12px;
 cursor: pointer;
-backdrop-filter: blur(var(--glass-blur));
 transition: background 0.18s;
 }
 
@@ -381,16 +377,15 @@ min-height: 20px;
 width: 18px;
 height: 18px;
 border: 2px solid var(--glass-border);
-border-top-color: var(--accent-glow);
+border-top-color: var(--accent);
 border-radius: 50%;
 animation: pd-spin 0.8s linear infinite;
 }
 
 .btn-secondary {
-background: var(--glass);
+background: #F3F4F6;
 border: 1px solid var(--glass-border);
-backdrop-filter: blur(var(--glass-blur));
-color: #fff;
+color: var(--text-primary);
 padding: 9px 16px;
 border-radius: var(--radius-sm);
 cursor: pointer;
@@ -400,14 +395,13 @@ transition: background 0.18s;
 }
 
 .btn-secondary:hover {
-background: var(--glass-strong);
+background: #E5E7EB;
 }
 
 .modal-overlay {
 position: fixed;
 inset: 0;
-background: rgba(0, 0, 0, 0.6);
-backdrop-filter: blur(6px);
+background: rgba(0, 0, 0, 0.4);
 z-index: 1000;
 display: none;
 align-items: center;
@@ -416,11 +410,9 @@ padding: 16px;
 }
 
 .modal-card {
-background: rgba(24, 24, 27, 0.75);
+background: #FFFFFF;
 border: 1px solid var(--glass-border);
-backdrop-filter: blur(28px) saturate(160%);
--webkit-backdrop-filter: blur(28px) saturate(160%);
-box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 border-radius: var(--radius);
 max-width: 600px;
 width: 100%;
@@ -464,29 +456,31 @@ font-size: 12.5px;
 color: var(--text-muted);
 text-transform: uppercase;
 letter-spacing: 0.4px;
+font-weight: 600;
 }
 
 .form-group input,
 .form-group select {
-background: rgba(255, 255, 255, 0.04);
+background: #F9FAFB;
 border: 1px solid var(--glass-border);
 border-radius: var(--radius-sm);
 padding: 10px 12px;
-color: #fff;
+color: var(--text-primary);
 font-size: 14px;
 outline: none;
-transition: border-color 0.18s, background 0.18s;
+transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
 }
 
 .form-group input:focus,
 .form-group select:focus {
-border-color: rgba(255, 255, 255, 0.25);
-background: rgba(255, 255, 255, 0.07);
+border-color: var(--accent);
+background: #FFFFFF;
+box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
 }
 
 .form-group select option {
-background: #18181B;
-color: #fff;
+background: #FFFFFF;
+color: var(--text-primary);
 }
 
 @media (max-width: 900px) {
@@ -503,8 +497,7 @@ font-size: 16px;
 .profile-drawer-overlay {
 position: fixed;
 inset: 0;
-background: rgba(0, 0, 0, 0.55);
-backdrop-filter: blur(4px);
+background: rgba(0, 0, 0, 0.4);
 z-index: 1200;
 display: none;
 opacity: 0;
@@ -524,12 +517,10 @@ width: 680px;
 max-width: calc(100% - 48px);
 height: 760px;
 max-height: 90vh;
-background: rgba(15, 15, 17, 0.95);
+background: #FFFFFF;
 border: 1px solid var(--glass-border);
 border-radius: 20px;
-backdrop-filter: blur(28px) saturate(160%);
--webkit-backdrop-filter: blur(28px) saturate(160%);
-box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 z-index: 1201;
 display: flex;
 flex-direction: column;
@@ -588,8 +579,8 @@ transition: background 0.15s, color 0.15s;
 }
 
 .pd-close-btn:hover {
-background: var(--glass-strong);
-color: #fff;
+background: #F3F4F6;
+color: var(--text-primary);
 }
 
 .pd-body {
@@ -603,7 +594,7 @@ width: 6px;
 }
 
 .pd-body::-webkit-scrollbar-thumb {
-background: rgba(255, 255, 255, 0.12);
+background: #E5E7EB;
 border-radius: 10px;
 }
 
@@ -622,7 +613,7 @@ gap: 12px;
 width: 26px;
 height: 26px;
 border: 2.5px solid var(--glass-border);
-border-top-color: var(--accent-glow);
+border-top-color: var(--accent);
 border-radius: 50%;
 animation: pd-spin 0.8s linear infinite;
 }
@@ -645,7 +636,7 @@ margin-bottom: 28px;
 width: 64px;
 height: 64px;
 border-radius: 18px;
-background: linear-gradient(135deg, rgba(168, 175, 196, 0.32), rgba(212, 217, 230, 0.12));
+background: linear-gradient(135deg, #EDE9FE, #F5F3FF);
 border: 1px solid var(--glass-border);
 display: flex;
 align-items: center;
@@ -653,7 +644,7 @@ justify-content: center;
 font-family: 'Space Grotesk', sans-serif;
 font-size: 22px;
 font-weight: 700;
-color: var(--accent-glow);
+color: var(--accent);
 overflow: hidden;
 flex-shrink: 0;
 }
@@ -681,9 +672,9 @@ flex-wrap: wrap;
 
 .pd-id-chip {
 font-size: 12px;
-color: var(--accent-glow);
+color: var(--accent);
 font-family: 'Space Grotesk', sans-serif;
-background: rgba(255, 255, 255, 0.05);
+background: #F3F4F6;
 border: 1px solid var(--glass-border);
 border-radius: 6px;
 padding: 2px 8px;
@@ -699,15 +690,15 @@ border-radius: 100px;
 }
 
 .pd-status-pill.active {
-background: rgba(52, 211, 153, 0.14);
-color: var(--success);
-border: 1px solid rgba(52, 211, 153, 0.3);
+background: #D1FAE5;
+color: #065F46;
+border: 1px solid #A7F3D0;
 }
 
 .pd-status-pill.inactive {
-background: rgba(244, 113, 113, 0.14);
-color: #F87171;
-border: 1px solid rgba(244, 113, 113, 0.3);
+background: #FEF2F2;
+color: #991B1B;
+border: 1px solid #FECACA;
 }
 
 /* --- Section cards --- */
@@ -719,7 +710,7 @@ margin-bottom: 22px;
 font-family: 'Space Grotesk', sans-serif;
 font-size: 12.5px;
 font-weight: 600;
-color: var(--text-dim);
+color: var(--text-muted);
 text-transform: uppercase;
 letter-spacing: 0.6px;
 margin-bottom: 12px;
@@ -733,7 +724,7 @@ text-transform: none;
 letter-spacing: 0;
 font-size: 12.5px;
 font-weight: 500;
-color: var(--accent-glow);
+color: var(--accent);
 cursor: pointer;
 background: none;
 border: none;
@@ -741,7 +732,7 @@ padding: 0;
 }
 
 .pd-card {
-background: var(--glass);
+background: #F9FAFB;
 border: 1px solid var(--glass-border);
 border-radius: var(--radius);
 padding: 18px 20px;
@@ -755,11 +746,12 @@ gap: 16px 20px;
 
 .pd-field label {
 font-size: 10.5px;
-color: var(--text-dim);
+color: var(--text-muted);
 text-transform: uppercase;
 letter-spacing: 0.4px;
 display: block;
 margin-bottom: 4px;
+font-weight: 600;
 }
 
 .pd-field .pd-value {
@@ -774,22 +766,22 @@ color: var(--text-muted);
 }
 
 .pd-field .pd-input {
-background: rgba(255, 255, 255, 0.04);
+background: #FFFFFF;
 border: 1px solid var(--glass-border);
 border-radius: 8px;
 padding: 7px 9px;
-color: #fff;
+color: var(--text-primary);
 font-size: 13.5px;
 width: 100%;
 display: none;
 outline: none;
 font-family: inherit;
-transition: border-color 0.18s, background 0.18s;
+transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
 }
 
 .pd-field .pd-input:focus {
-border-color: rgba(255, 255, 255, 0.25);
-background: rgba(255, 255, 255, 0.07);
+border-color: var(--accent);
+box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
 }
 
 .pd-field.full {
@@ -804,11 +796,11 @@ margin-top: 6px;
 }
 
 .pd-weekly-off-setter select {
-background: rgba(255, 255, 255, 0.04);
+background: #FFFFFF;
 border: 1px solid var(--glass-border);
 border-radius: 7px;
 padding: 6px 8px;
-color: #fff;
+color: var(--text-primary);
 font-size: 12.5px;
 outline: none;
 }
@@ -843,7 +835,7 @@ font-size: 13.5px;
 display: flex;
 gap: 6px;
 margin-bottom: 24px;
-background: rgba(255, 255, 255, 0.03);
+background: #F3F4F6;
 border: 1px solid var(--glass-border);
 border-radius: 12px;
 padding: 4px;
@@ -865,8 +857,9 @@ transition: background 0.15s, color 0.15s;
 }
 
 .pd-tab.active {
-background: var(--glass-strong);
+background: #FFFFFF;
 color: var(--text-primary);
+box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);
 }
 
 .pd-log-row {
@@ -875,7 +868,7 @@ align-items: center;
 justify-content: space-between;
 gap: 12px;
 padding: 12px 16px;
-border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+border-bottom: 1px solid var(--glass-border);
 }
 
 .pd-log-row:last-child {
@@ -890,7 +883,7 @@ color: var(--text-primary);
 
 .pd-log-sub {
 font-size: 11.5px;
-color: var(--text-dim);
+color: var(--text-muted);
 margin-top: 2px;
 }
 
@@ -917,13 +910,13 @@ font-size: 12.5px;
 .pd-attendance-table thead th {
 position: sticky;
 top: 0;
-background: #131826;
+background: #F9FAFB;
 text-align: left;
 font-size: 11px;
 font-weight: 700;
 letter-spacing: 0.03em;
 text-transform: uppercase;
-color: var(--text-dim);
+color: var(--text-muted);
 padding: 10px 16px;
 border-bottom: 1px solid var(--glass-border);
 white-space: nowrap;
@@ -932,7 +925,7 @@ z-index: 1;
 
 .pd-attendance-table tbody td {
 padding: 12px 16px;
-border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+border-bottom: 1px solid var(--glass-border);
 color: var(--text-primary);
 font-weight: 600;
 white-space: nowrap;
@@ -943,7 +936,7 @@ border-bottom: none;
 }
 
 .pd-attendance-table tbody tr:hover td {
-background: rgba(255, 255, 255, 0.02);
+background: #F9FAFB;
 }
 
 /* ============================================================
@@ -963,7 +956,7 @@ grid-template-columns: 1fr;
 }
 
 .pd-att-summary-card {
-background: var(--glass);
+background: #F9FAFB;
 border: 1px solid var(--glass-border);
 border-radius: var(--radius-sm);
 padding: 14px 16px;
@@ -976,7 +969,7 @@ font-size: 10.5px;
 font-weight: 700;
 letter-spacing: 0.05em;
 text-transform: uppercase;
-color: var(--text-dim);
+color: var(--text-muted);
 margin-bottom: 8px;
 }
 
@@ -989,12 +982,12 @@ color: var(--text-primary);
 
 .pd-att-summary-card .pd-att-summary-sub {
 font-size: 11px;
-color: var(--text-dim);
+color: var(--text-muted);
 margin-top: 4px;
 }
 
 .pd-cal-card {
-background: var(--glass);
+background: #F9FAFB;
 border: 1px solid var(--glass-border);
 border-radius: var(--radius-sm);
 padding: 16px;
@@ -1020,7 +1013,7 @@ gap: 8px;
 }
 
 .pd-cal-nav-btn {
-background: rgba(255, 255, 255, 0.05);
+background: #FFFFFF;
 border: 1px solid var(--glass-border);
 color: var(--text-primary);
 border-radius: 8px;
@@ -1031,7 +1024,7 @@ transition: background 0.15s;
 }
 
 .pd-cal-nav-btn:hover {
-background: rgba(255, 255, 255, 0.1);
+background: #F3F4F6;
 }
 
 .pd-cal-grid {
@@ -1045,7 +1038,7 @@ text-align: center;
 font-size: 10px;
 font-weight: 700;
 letter-spacing: 0.04em;
-color: var(--text-dim);
+color: var(--text-muted);
 padding-bottom: 4px;
 text-transform: uppercase;
 }
@@ -1059,59 +1052,65 @@ border-radius: 8px;
 font-size: 12.5px;
 font-weight: 700;
 cursor: default;
-color: var(--text-dim);
-background: rgba(255, 255, 255, 0.02);
+color: var(--text-muted);
+background: #FFFFFF;
+border: 1px solid var(--glass-border);
 position: relative;
 }
 
 .pd-cal-cell.pd-cal-empty {
 background: transparent;
+border: none;
 }
 
 .pd-cal-cell.pd-cal-present {
-background: rgba(52, 211, 153, 0.16);
-color: var(--success);
+background: #D1FAE5;
+color: #065F46;
+border-color: #A7F3D0;
 cursor: pointer;
 }
 
 .pd-cal-cell.pd-cal-present:hover {
-background: rgba(52, 211, 153, 0.3);
+background: #A7F3D0;
 }
 
 .pd-cal-cell.pd-cal-weeklyoff {
-background: rgba(168, 175, 196, 0.18);
-color: var(--accent-glow);
+background: #EDE9FE;
+color: var(--accent);
+border-color: #DDD6FE;
 }
 
 .pd-cal-cell.pd-cal-weeklyoff.pd-cal-present {
-background: linear-gradient(135deg, rgba(168, 175, 196, 0.25), rgba(52, 211, 153, 0.2));
-color: var(--accent-glow);
+background: linear-gradient(135deg, #EDE9FE, #D1FAE5);
+color: #065F46;
 }
 
 .pd-cal-cell.pd-cal-today {
-outline: 2px solid var(--accent-glow);
+outline: 2px solid var(--accent);
 outline-offset: -2px;
 }
 
 /* Present but didn't follow the shift timing (late in / early out) */
 .pd-cal-cell.pd-cal-irregular {
-background: rgba(168, 85, 247, 0.18);
-color: #C084FC;
+background: #F3E8FF;
+color: #7E22CE;
+border-color: #D8B4FE;
 cursor: pointer;
 }
 
 .pd-cal-cell.pd-cal-irregular:hover {
-background: rgba(168, 85, 247, 0.32);
+background: #E9D5FF;
 }
 
 .pd-cal-cell.pd-cal-irregular.pd-cal-weeklyoff {
-background: linear-gradient(135deg, rgba(168, 175, 196, 0.25), rgba(168, 85, 247, 0.22));
+background: linear-gradient(135deg, #EDE9FE, #F3E8FF);
 }
 
 /* No attendance record on a working day that has already passed */
 .pd-cal-cell.pd-cal-absent {
-background: rgba(248, 113, 113, 0.16);
-color: var(--error);
+background: #FEF2F2;
+color: #991B1B;
+border-color: #FECACA;
 }
 
 .pd-cal-legend {
@@ -1129,7 +1128,7 @@ align-items: center;
 gap: 6px;
 font-size: 11px;
 font-weight: 600;
-color: var(--text-dim);
+color: var(--text-muted);
 }
 
 .pd-cal-legend-dot {
@@ -1144,7 +1143,7 @@ background: var(--success);
 }
 
 .pd-cal-legend-dot.irregular {
-background: #C084FC;
+background: #7E22CE;
 }
 
 .pd-cal-legend-dot.absent {
@@ -1152,14 +1151,13 @@ background: var(--error);
 }
 
 .pd-cal-legend-dot.weeklyoff {
-background: var(--accent-glow);
+background: var(--accent);
 }
 
 .pd-day-modal-overlay {
 position: fixed;
 inset: 0;
-background: rgba(0, 0, 0, 0.6);
-backdrop-filter: blur(6px);
+background: rgba(0, 0, 0, 0.4);
 z-index: 1300;
 display: none;
 align-items: center;
@@ -1172,11 +1170,10 @@ display: flex;
 }
 
 .pd-day-modal-card {
-background: rgba(24, 24, 27, 0.9);
+background: #FFFFFF;
 border: 1px solid var(--glass-border);
-backdrop-filter: blur(28px) saturate(160%);
+box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 border-radius: var(--radius);
-box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
 width: 100%;
 max-width: 340px;
 padding: 20px;
@@ -1211,7 +1208,7 @@ justify-content: center;
 }
 
 .pd-day-modal-row {
-background: rgba(255, 255, 255, 0.04);
+background: #F9FAFB;
 border: 1px solid var(--glass-border);
 border-radius: var(--radius-sm);
 padding: 14px;
@@ -1229,7 +1226,7 @@ font-size: 10.5px;
 font-weight: 700;
 letter-spacing: 0.05em;
 text-transform: uppercase;
-color: var(--text-dim);
+color: var(--text-muted);
 margin-bottom: 6px;
 }
 
@@ -1240,15 +1237,15 @@ font-weight: 700;
 }
 
 .pd-day-modal-row.in-time .pd-day-modal-time {
-color: var(--success);
+color: #059669;
 }
 
 .pd-day-modal-row.out-time .pd-day-modal-time {
-color: #60A5FA;
+color: #2563EB;
 }
 
 .pd-day-modal-row.shift-time .pd-day-modal-time {
-color: var(--accent-glow);
+color: var(--accent);
 font-size: 16px;
 }
 
@@ -1260,7 +1257,7 @@ font-size: 9.5px;
 font-weight: 600;
 letter-spacing: 0;
 text-transform: none;
-color: var(--text-dim);
+color: var(--text-muted);
 cursor: default;
 }
 
@@ -1275,11 +1272,11 @@ right: 4px;
 width: 6px;
 height: 6px;
 border-radius: 50%;
-background: var(--accent-glow);
+background: var(--accent);
 }
 
 .pd-cal-legend-dot.hasshift {
-background: var(--accent-glow);
+background: var(--accent);
 }
             /* ── Employee photo: Add form upload row + table/profile avatars ── */
         .photo-upload-row {
@@ -1292,7 +1289,7 @@ background: var(--accent-glow);
             width: 56px;
             height: 56px;
             border-radius: 50%;
-            background: var(--glass-strong);
+            background: #F3F4F6;
             border: 1.5px solid var(--glass-border);
             display: flex;
             align-items: center;
@@ -1315,7 +1312,7 @@ background: var(--accent-glow);
 
         .photo-upload-hint {
             font-size: 11.5px;
-            color: var(--text-dim);
+            color: var(--text-muted);
             margin-top: 6px;
         }
 
@@ -1331,13 +1328,13 @@ background: var(--accent-glow);
     /* Dark dropdown lists for the profile drawer selects (Employment Type, Shift, Weekly Off) */
         .pd-field select.pd-input,
         .pd-weekly-off-setter select {
-            color-scheme: dark;
+            color-scheme: light;
         }
 
         .pd-field select.pd-input option,
         .pd-weekly-off-setter select option {
-            background: #18181B;
-            color: #fff;
+            background: #FFFFFF;
+            color: var(--text-primary);
         }
 </style>
 </head>
@@ -1406,7 +1403,7 @@ oninput="triggerSearch()" />
 </thead>
 <tbody id="employeeRowsContainer">
 <tr>
-<td colspan="7" style="padding: 32px; text-align: center; color: var(--text-dim);">Directory is
+<td colspan="7" style="padding: 32px; text-align: center; color: var(--text-muted);">Directory is
 loading... Please wait.</td>
 </tr>
 </tbody>
@@ -1428,7 +1425,9 @@ loading... Please wait.</td>
 <div class="modal-header">
 <h3>➕ Add New Employee</h3>
 <button
-style="background:none; border:none; color:#fff; font-size:24px; cursor:pointer; padding:10px; margin:-10px; border-radius:8px; line-height:1;"
+style="background:none; border:none; color:var(--text-muted); font-size:24px; cursor:pointer; padding:10px; margin:-10px; border-radius:8px; line-height:1; transition: background 0.15s;"
+onmouseover="this.style.background='#F3F4F6'; this.style.color='#111827'"
+onmouseout="this.style.background='none'; this.style.color='var(--text-muted)'"
 onclick="toggleModal(false)">×</button>
 </div>
 <div class="modal-body">
@@ -1515,7 +1514,9 @@ style="width: 100%; justify-content: center; margin-top:20px;">Save & Provision 
 <div class="modal-header" style="justify-content:space-between;">
 <h3>🔲 Employee QR Card</h3>
 <button
-style="background:none;border:none;color:#fff;font-size:24px;cursor:pointer;padding:10px;margin:-10px;border-radius:8px;line-height:1;"
+style="background:none;border:none;color:var(--text-muted);font-size:24px;cursor:pointer;padding:10px;margin:-10px;border-radius:8px;line-height:1;transition: background 0.15s;"
+onmouseover="this.style.background='#F3F4F6'; this.style.color='#111827'"
+onmouseout="this.style.background='none'; this.style.color='var(--text-muted)'"
 onclick="closeQrModal()">×</button>
 </div>
 <div style="padding:28px 24px;">
@@ -1529,9 +1530,9 @@ onclick="closeQrModal()">×</button>
 Yeh QR Attendance Console pe scan karo<br />Punch In / Punch Out automatically register hoga
 </div>
 <button onclick="downloadQrCard()"
-style="background:rgba(255,255,255,0.09);border:1px solid var(--glass-border);color:#fff;padding:9px 22px;border-radius:8px;cursor:pointer;font-size:13.5px;font-weight:600;font-family:'Inter',sans-serif;width:100%;transition:background 0.18s;"
-onmouseover="this.style.background='rgba(255,255,255,0.15)'"
-onmouseout="this.style.background='rgba(255,255,255,0.09)'">
+style="background:var(--accent);border:1px solid var(--accent);color:#fff;padding:9px 22px;border-radius:8px;cursor:pointer;font-size:13.5px;font-weight:600;font-family:'Inter',sans-serif;width:100%;transition:background 0.18s;"
+onmouseover="this.style.background='var(--accent-glow)'"
+onmouseout="this.style.background='var(--accent)'">
 ⬇️ QR Download Karo
 </button>
 </div>
@@ -1576,7 +1577,7 @@ Loading profile…
 <div class="pd-footer" id="pdFooter">
 <button type="button" class="btn-secondary" onclick="setProfileEditMode(false)">Cancel</button>
 <button type="button" class="btn-action" onclick="saveProfileChanges()"
-style="background: linear-gradient(135deg, #34D399 0%, #059669 100%); border: none;">Save
+style="background: var(--accent); border: none; color: #fff;">Save
 Changes</button>
 </div>
 </div>
@@ -1829,7 +1830,7 @@ IS_LOADING_PAGE = true;
 setSentinelState(append ? 'loading' : 'hidden');
 if (!append) {
 document.getElementById('employeeRowsContainer').innerHTML =
-`<tr><td colspan="7" style="padding: 32px; text-align: center; color: var(--text-dim);">Directory is loading... Please wait.</td></tr>`;
+`<tr><td colspan="7" style="padding: 32px; text-align: center; color: var(--text-muted);">Directory is loading... Please wait.</td></tr>`;
 }
 
 try {
@@ -1870,7 +1871,7 @@ function renderDataMatrixRows(recordsArray, append = false) {
 const container = document.getElementById('employeeRowsContainer');
 if (!recordsArray || recordsArray.length === 0) {
 if (!append) {
-container.innerHTML = `<tr><td colspan="7" style="padding: 24px; text-align: center; color: var(--text-dim);">No active matching logs found.</td></tr>`;
+container.innerHTML = `<tr><td colspan="7" style="padding: 24px; text-align: center; color: var(--text-muted);">No active matching logs found.</td></tr>`;
 }
 return;
 }
@@ -1885,14 +1886,14 @@ return `
              <div><div style="font-weight:600;">${emp.name}</div><div style="font-size:12px; color:var(--text-muted);">${emp.email}</div></div>
            </div>
          </td>
-         <td><code style="color:var(--accent-glow);">${emp.emp_id}</code></td>
+         <td><code style="color:var(--accent); font-weight: 600;">${emp.emp_id}</code></td>
          <td>${emp.branch_name || emp.branch_id || '—'}</td>
          <td>${emp.designation_name || emp.designation_id || 'Staff Regular'}</td>
          <td>${emp.mobile || '—'}</td>
          <td><span class="status-pill ${emp.status === 'active' ? 'pill-active' : 'pill-inactive'}">${emp.status === 'active' ? 'Active' : 'Inactive'}</span></td>
          <td><a class="link-profile" href="javascript:void(0)" onclick="openProfileDrawer('${emp.emp_id}')">View Profile →</a>
            &nbsp;
-           <button onclick="showQrModal('${emp.emp_id}','${emp.name.replace(/'/g, "\\'")}','${emp.branch_id || ''}')" style="background:rgba(52,211,153,0.10);border:1px solid rgba(52,211,153,0.22);color:#6EE7B7;padding:6px 12px;border-radius:7px;cursor:pointer;font-size:12px;font-family:'Inter',sans-serif;white-space:nowrap;">🔲 QR</button>
+           <button onclick="showQrModal('${emp.emp_id}','${emp.name.replace(/'/g, "\\'")}','${emp.branch_id || ''}')" style="background:#D1FAE5;border:1px solid #A7F3D0;color:#065F46;padding:6px 12px;border-radius:7px;cursor:pointer;font-size:12px;font-family:'Inter',sans-serif;white-space:nowrap;font-weight:500;">🔲 QR</button>
          </td>
        </tr>
      `;
@@ -2735,7 +2736,7 @@ body.innerHTML = `
                                    <span class="status-pill ${st.cls}" style="flex-shrink:0;">${st.label}</span>
                                </div>
                                <div class="pd-log-sub">${t.priority ? '🔺 ' + t.priority.charAt(0).toUpperCase() + t.priority.slice(1) + ' priority' : ''}${t.due_date ? ' · Due ' + t.due_date : ' · No due date'}</div>
-                               ${t.submission_link ? `<a href="${t.submission_link}" target="_blank" rel="noopener" style="font-size:12px; color:var(--accent-glow);">🔗 View Submission</a>` : ''}
+                               ${t.submission_link ? `<a href="${t.submission_link}" target="_blank" rel="noopener" style="font-size:12px; color:var(--accent);">🔗 View Submission</a>` : ''}
                            </div>`;
            }).join('')}
                </div>`;

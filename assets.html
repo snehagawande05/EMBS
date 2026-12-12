@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
@@ -10,27 +10,25 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg-base:       #0A0A0B;
-      --glass:         rgba(255,255,255,0.045);
-      --glass-strong:  rgba(255,255,255,0.08);
-      --glass-border:  rgba(255,255,255,0.09);
-      --glass-blur:    20px;
-      --text-primary:  #F4F4F5;
-      --text-muted:    #A1A1AA;
-      --text-dim:      #52525B;
-      --success:       #34D399;
-      --warning:       #FBBF24;
-      --radius:        16px;
-      --radius-sm:     10px;
+      --bg-base:       #F3F4F6;
+      --glass:         #FFFFFF;
+      --glass-strong:  #F9FAFB;
+      --glass-border:  #E5E7EB;
+      --glass-blur:    0px;
+      --text-primary:  #111827;
+      --text-muted:    #6B7280;
+      --text-dim:      #9CA3AF;
+      --accent:        #7C3AED;
+      --accent-glow:   #6D28D9;
+      --success:       #10B981;
+      --warning:       #D97706;
+      --radius:        12px;
+      --radius-sm:     8px;
     }
 
     body {
       font-family: 'Inter', sans-serif;
       background: var(--bg-base);
-      background-image:
-        radial-gradient(ellipse at 15% 0%,   rgba(255,255,255,0.04)  0%, transparent 50%),
-        radial-gradient(ellipse at 85% 100%, rgba(255,255,255,0.025) 0%, transparent 50%);
-      background-attachment: fixed;
       color: var(--text-primary);
       min-height: 100vh;
       display: flex;
@@ -55,7 +53,6 @@
       height: 48px;
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur));
       border-radius: var(--radius-sm);
       align-items: center;
       padding: 0 16px;
@@ -64,6 +61,7 @@
       cursor: pointer;
       margin-bottom: 16px;
       gap: 10px;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
     @media (max-width: 768px) { .mobile-nav-bar { display: flex; } }
 
@@ -80,7 +78,7 @@
     .title-area p  { font-size: 13px; color: var(--text-muted); margin-top: 4px; line-height: 1.5; }
 
     .btn-action {
-      background: var(--glass-strong);
+      background: var(--glass);
       border: 1px solid var(--glass-border);
       color: var(--text-primary);
       border-radius: var(--radius-sm);
@@ -91,14 +89,14 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      backdrop-filter: blur(var(--glass-blur));
       transition: background 0.18s, border-color 0.18s, transform 0.18s;
       white-space: nowrap;
       font-family: 'Inter', sans-serif;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
     .btn-action:hover {
-      background: rgba(255,255,255,0.13);
-      border-color: rgba(255,255,255,0.18);
+      background: var(--glass-strong);
+      border-color: #D1D5DB;
       transform: translateY(-1px);
     }
 
@@ -108,9 +106,8 @@
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
       overflow-x: auto;
-      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
       width: 100%;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .data-table {
@@ -121,7 +118,7 @@
       min-width: 700px;
     }
     .data-table th {
-      background: rgba(255,255,255,0.06);
+      background: #F9FAFB;
       color: var(--text-primary);
       padding: 13px 16px;
       font-weight: 600;
@@ -129,15 +126,16 @@
       text-transform: uppercase;
       letter-spacing: 0.5px;
       white-space: nowrap;
+      border-bottom: 1px solid var(--glass-border);
     }
     .data-table td {
       padding: 12px 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
+      border-bottom: 1px solid var(--glass-border);
       color: var(--text-muted);
     }
     .data-table td:first-child, .data-table td strong { color: var(--text-primary); }
     .data-table tr:last-child td { border-bottom: none; }
-    .data-table tr:hover td { background: rgba(255,255,255,0.025); }
+    .data-table tr:hover td { background: #F9FAFB; }
 
     /* Badges */
     .status-badge {
@@ -147,16 +145,14 @@
       font-weight: 600;
       display: inline-block;
     }
-    .badge-assigned  { background: rgba(251,191,36,0.12);  color: #FCD34D; }
-    .badge-available { background: rgba(52,211,153,0.12);  color: #6EE7B7; }
+    .badge-assigned  { background: #FEF3C7;  color: #92400E; }
+    .badge-available { background: #D1FAE5;  color: #065F46; }
 
     /* Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.65);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.4);
       z-index: 1000;
       display: none;
       align-items: center;
@@ -165,14 +161,12 @@
     }
 
     .modal-card {
-      background: rgba(18,18,20,0.80);
+      background: #FFFFFF;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
       max-width: 480px;
       width: 100%;
-      backdrop-filter: blur(28px) saturate(160%);
-      -webkit-backdrop-filter: blur(28px) saturate(160%);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
     }
 
     .modal-header {
@@ -200,7 +194,7 @@
       font-weight: 600;
     }
     .form-group input, .form-group select {
-      background: var(--glass);
+      background: #F9FAFB;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
@@ -208,29 +202,29 @@
       font-size: 14px;
       outline: none;
       font-family: 'Inter', sans-serif;
-      transition: border-color 0.18s, background 0.18s;
-      backdrop-filter: blur(10px);
+      transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
     }
     .form-group input::placeholder { color: var(--text-dim); }
     .form-group input:focus, .form-group select:focus {
-      border-color: rgba(255,255,255,0.22);
-      background: var(--glass-strong);
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
     }
 
-    /* Dark dropdown so option text is clearly readable */
+    /* Light dropdown so option text is clearly readable */
     .form-group select {
-      background-color: #1a1a1c;
-      color-scheme: dark;
+      background-color: #FFFFFF;
+      color-scheme: light;
     }
     .form-group select option {
-      background: #1a1a1c;
-      color: #F4F4F5;
+      background: #FFFFFF;
+      color: #111827;
     }
 
     .btn-submit {
       width: 100%;
-      background: rgba(244,244,245,0.9);
-      color: #0A0A0B;
+      background: var(--accent);
+      color: #FFFFFF;
       border: none;
       border-radius: var(--radius-sm);
       padding: 11px;
@@ -238,15 +232,15 @@
       font-weight: 700;
       cursor: pointer;
       font-family: 'Space Grotesk', sans-serif;
-      transition: all 0.2s;
+      transition: background 0.2s, transform 0.2s;
       margin-top: 4px;
     }
-    .btn-submit:hover { background: #ffffff; transform: translateY(-1px); }
+    .btn-submit:hover { background: var(--accent-glow); transform: translateY(-1px); }
 
     code {
       font-family: 'SF Mono', 'Fira Code', monospace;
       font-size: 12px;
-      background: var(--glass-strong);
+      background: #F3F4F6;
       border: 1px solid var(--glass-border);
       border-radius: 5px;
       padding: 2px 6px;
@@ -286,7 +280,7 @@
         </thead>
         <tbody id="assetsRowsContainer">
           <tr>
-            <td colspan="6" style="padding:32px; text-align:center; color:var(--text-dim);">
+            <td colspan="6" style="padding:32px; text-align:center; color:var(--text-muted);">
               Syncing inventory...
             </td>
           </tr>
@@ -300,7 +294,11 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3>💻 Register Hardware Asset</h3>
-        <button style="background:none; border:none; color:var(--text-muted); font-size:22px; cursor:pointer; line-height:1;" onclick="toggleAssetModal(false)">×</button>
+        <button
+          style="background:none; border:none; color:var(--text-muted); font-size:22px; cursor:pointer; line-height:1; transition: background 0.15s; padding: 4px 8px; border-radius: 6px;"
+          onmouseover="this.style.background='#F3F4F6'"
+          onmouseout="this.style.background='none'"
+          onclick="toggleAssetModal(false)">×</button>
       </div>
       <div class="modal-body">
         <form id="newAssetForm" onsubmit="submitAssetData(event)">
@@ -351,7 +349,7 @@
 
     function setAssetsMessage(msg) {
       document.getElementById('assetsRowsContainer').innerHTML =
-        `<tr><td colspan="6" style="padding:28px; text-align:center; color:var(--text-dim);">${msg}</td></tr>`;
+        `<tr><td colspan="6" style="padding:28px; text-align:center; color:var(--text-muted);">${msg}</td></tr>`;
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -388,11 +386,11 @@
 
         document.getElementById('assetsRowsContainer').innerHTML = arr.map(a => `
           <tr>
-            <td><code>${a.asset_id}</code></td>
+            <td><code style="color: var(--accent); font-weight: 600;">${a.asset_id}</code></td>
             <td><strong>${a.asset_name}</strong></td>
             <td>${a.asset_type}</td>
             <td><code>${a.serial_no}</code></td>
-            <td>${a.assigned_to || '<span style="color:var(--text-dim);">Pool Available</span>'}</td>
+            <td>${a.assigned_to || '<span style="color:var(--text-muted);">Pool Available</span>'}</td>
             <td>
               <span class="status-badge ${a.status === 'assigned' ? 'badge-assigned' : 'badge-available'}">
                 ${a.status}

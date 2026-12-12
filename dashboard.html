@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -19,29 +19,25 @@
     }
 
     :root {
-      --bg-base: #0A0A0B;
-      --glass: rgba(255, 255, 255, 0.045);
-      --glass-strong: rgba(255, 255, 255, 0.08);
-      --glass-border: rgba(255, 255, 255, 0.09);
-      --glass-blur: 20px;
-      --text-primary: #F4F4F5;
-      --text-muted: #A1A1AA;
-      --text-dim: #6B7280;
-      --accent: #A8AFC4;
-      --accent-glow: #D4D9E6;
-      --success: #34D399;
-      --error: #F87171;
-      --radius: 16px;
-      --radius-sm: 10px;
+      --bg-base: #F3F4F6; /* Light grey background */
+      --glass: #FFFFFF; /* Solid white for cards */
+      --glass-strong: #F9FAFB;
+      --glass-border: #E5E7EB; /* Light grey border */
+      --glass-blur: 0px;
+      --text-primary: #111827; /* Dark text */
+      --text-muted: #6B7280; /* Medium grey text */
+      --text-dim: #9CA3AF; /* Light grey text */
+      --accent: #7C3AED; /* Purple accent */
+      --accent-glow: #6D28D9; /* Darker purple */
+      --success: #10B981;
+      --error: #EF4444;
+      --radius: 12px;
+      --radius-sm: 8px;
     }
 
     body {
       font-family: 'Inter', sans-serif;
       background: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% -10%, rgba(255, 255, 255, 0.05), transparent 45%),
-        radial-gradient(circle at 90% 0%, rgba(255, 255, 255, 0.03), transparent 40%);
-      background-attachment: fixed;
       color: var(--text-primary);
       min-height: 100vh;
       display: flex;
@@ -68,9 +64,7 @@
 
     .topbar {
       height: 60px;
-      background: rgba(20, 20, 23, 0.55);
-      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+      background: #FFFFFF;
       border-bottom: 1px solid var(--glass-border);
       display: flex;
       align-items: center;
@@ -125,7 +119,7 @@
     }
 
     .hamburger:active {
-      background: rgba(255, 255, 255, 0.08);
+      background: #F3F4F6;
       color: var(--text-primary);
     }
 
@@ -176,7 +170,7 @@
     }
 
     .breadcrumb span {
-      color: var(--accent-glow);
+      color: var(--accent);
     }
 
     .branch-badge {
@@ -186,7 +180,6 @@
       padding: 5px 12px;
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur));
       border-radius: 20px;
       font-size: 12px;
       color: var(--accent-glow);
@@ -216,19 +209,18 @@
     .stat-card {
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
       border-radius: var(--radius);
       padding: 20px;
       position: relative;
       overflow: hidden;
-      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
     }
 
     .stat-card:hover {
-      border-color: rgba(255, 255, 255, 0.18);
-      background: var(--glass-strong);
+      border-color: #D1D5DB;
       transform: translateY(-2px);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
     }
 
     .stat-card::before {
@@ -241,27 +233,27 @@
     }
 
     .stat-card.blue::before {
-      background: linear-gradient(90deg, #3F3F46, #A1A1AA);
+      background: linear-gradient(90deg, #3B82F6, #60A5FA);
     }
 
     .stat-card.cyan::before {
-      background: linear-gradient(90deg, #155E63, #22D3EE);
+      background: linear-gradient(90deg, #06B6D4, #22D3EE);
     }
 
     .stat-card.green::before {
-      background: linear-gradient(90deg, #065F46, #34D399);
+      background: linear-gradient(90deg, #10B981, #34D399);
     }
 
     .stat-card.red::before {
-      background: linear-gradient(90deg, #7F1D1D, #F87171);
+      background: linear-gradient(90deg, #EF4444, #F87171);
     }
 
     .stat-card.yellow::before {
-      background: linear-gradient(90deg, #78350F, #FBBF24);
+      background: linear-gradient(90deg, #F59E0B, #FBBF24);
     }
 
     .stat-card.purple::before {
-      background: linear-gradient(90deg, #4C1D95, #A78BFA);
+      background: linear-gradient(90deg, #8B5CF6, #A78BFA);
     }
 
     .stat-row {
@@ -272,7 +264,7 @@
 
     .stat-label {
       font-size: 12.5px;
-      color: var(--text-dim);
+      color: var(--text-muted);
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.4px;
@@ -292,27 +284,27 @@
     }
 
     .stat-icon.blue {
-      background: rgba(255, 255, 255, 0.05);
+      background: #EFF6FF;
     }
 
     .stat-icon.green {
-      background: rgba(52, 211, 153, 0.10);
+      background: #ECFDF5;
     }
 
     .stat-icon.red {
-      background: rgba(248, 113, 113, 0.10);
+      background: #FEF2F2;
     }
 
     .stat-icon.yellow {
-      background: rgba(251, 191, 36, 0.10);
+      background: #FFFBEB;
     }
 
     .stat-icon.purple {
-      background: rgba(167, 139, 250, 0.10);
+      background: #F5F3FF;
     }
 
     .stat-icon.cyan {
-      background: rgba(34, 211, 238, 0.10);
+      background: #ECFEFF;
     }
 
     .stat-value {
@@ -321,15 +313,16 @@
       font-weight: 700;
       line-height: 1;
       margin-bottom: 4px;
+      color: var(--text-primary);
     }
 
     .stat-change {
       font-size: 12px;
-      color: var(--text-dim);
+      color: var(--text-muted);
     }
 
     .skeleton {
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.05) 25%, rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.05) 75%);
+      background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
       background-size: 200% 100%;
       animation: shimmer 1.4s infinite;
       border-radius: 6px;
@@ -368,7 +361,6 @@
     .qa-btn {
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur));
       border-radius: var(--radius);
       padding: 14px 12px;
       text-align: center;
@@ -377,12 +369,14 @@
       text-decoration: none;
       display: block;
       color: inherit;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     .qa-btn:hover {
-      border-color: rgba(255, 255, 255, 0.18);
+      border-color: #D1D5DB;
       background: var(--glass-strong);
       transform: translateY(-2px);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     }
 
     .qa-icon {
@@ -429,7 +423,7 @@
     }
 
     .branch-select option {
-      background: #18181B;
+      background: #FFFFFF;
       color: var(--text-primary);
     }
 
@@ -441,10 +435,9 @@
     .panel {
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
       border-radius: var(--radius);
       overflow: hidden;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
     }
 
     .panel-header {
@@ -453,6 +446,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      background: #F9FAFB;
     }
 
     .panel-title {
@@ -463,9 +457,10 @@
 
     .panel-link {
       font-size: 12px;
-      color: var(--accent-glow);
+      color: var(--accent);
       cursor: pointer;
       text-decoration: none;
+      font-weight: 500;
     }
 
     .emp-row {
@@ -473,13 +468,13 @@
       align-items: center;
       gap: 12px;
       padding: 10px 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--glass-border);
       cursor: pointer;
       transition: background 0.15s;
     }
 
     .emp-row:hover {
-      background: rgba(255, 255, 255, 0.04);
+      background: #F9FAFB;
     }
 
     .emp-row:last-child {
@@ -490,13 +485,13 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: var(--glass-strong);
+      background: #F3F4F6;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 14px;
       font-weight: 600;
-      color: var(--accent-glow);
+      color: var(--accent);
       border: 1.5px solid var(--glass-border);
     }
 
@@ -528,26 +523,26 @@
     }
 
     .pill-active {
-      background: rgba(52, 211, 153, 0.12);
-      color: #6EE7B7;
-      border: 1px solid rgba(52, 211, 153, 0.2);
+      background: #D1FAE5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
     }
 
     .pill-pending {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--accent-glow);
-      border: 1px solid var(--glass-border);
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FDE68A;
     }
 
     .leave-row {
       padding: 12px 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--glass-border);
       cursor: pointer;
       transition: background 0.15s;
     }
 
     .leave-row:hover {
-      background: rgba(255, 255, 255, 0.04);
+      background: #F9FAFB;
     }
 
     .leave-row:last-child {
@@ -596,15 +591,15 @@
     }
 
     .btn-approve {
-      background: rgba(52, 211, 153, 0.15);
-      color: #6EE7B7;
-      border: 1px solid rgba(52, 211, 153, 0.3);
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
     }
 
     .btn-reject {
-      background: rgba(248, 113, 113, 0.1);
-      color: #FCA5A5;
-      border: 1px solid rgba(248, 113, 113, 0.2);
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
     }
 
     .stat-card {
@@ -619,9 +614,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(5, 5, 6, 0.6);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.4);
       z-index: 2000;
       display: none;
       align-items: center;
@@ -640,14 +633,12 @@
       width: 100%;
       max-width: 460px;
       max-height: 80vh;
-      background: rgba(20, 20, 23, 0.92);
+      background: #FFFFFF;
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
       border-radius: var(--radius);
       display: flex;
       flex-direction: column;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
       transform: translateY(10px);
       transition: transform 0.18s ease;
     }
@@ -682,7 +673,7 @@
     }
 
     .modal-close:hover {
-      background: rgba(255, 255, 255, 0.08);
+      background: #F3F4F6;
       color: var(--text-primary);
     }
 
@@ -707,7 +698,7 @@
       height: 26px;
       border-radius: 50%;
       border: 1px solid var(--glass-border);
-      background: var(--glass);
+      background: #FFFFFF;
       color: var(--text-muted);
       font-size: 12px;
       cursor: pointer;
@@ -719,7 +710,7 @@
     }
 
     .stat-eye-btn:hover {
-      background: var(--glass-strong);
+      background: #F3F4F6;
       color: var(--text-primary);
     }
 
@@ -731,19 +722,20 @@
 
     .panel-add-btn {
       font-size: 12px;
-      color: var(--accent-glow);
+      color: var(--accent);
       cursor: pointer;
       padding: 3px 10px;
       border: 1px solid var(--glass-border);
       border-radius: 20px;
-      background: var(--glass);
+      background: #FFFFFF;
       white-space: nowrap;
       transition: background 0.15s, border-color 0.15s;
+      font-weight: 500;
     }
 
     .panel-add-btn:hover {
-      background: var(--glass-strong);
-      border-color: rgba(255, 255, 255, 0.18);
+      background: #F9FAFB;
+      border-color: #D1D5DB;
     }
 
     .qform-group {
@@ -765,31 +757,34 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.3px;
-      color: var(--text-dim);
+      color: var(--text-muted);
       margin-bottom: 6px;
+      font-weight: 600;
     }
 
     .qform-input,
     .qform-select {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
+      background: #F9FAFB;
       border: 1px solid var(--glass-border);
       color: var(--text-primary);
       font-family: 'Inter', sans-serif;
       font-size: 13.5px;
       outline: none;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
     .qform-input:focus,
     .qform-select:focus {
-      border-color: rgba(255, 255, 255, 0.28);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+      background: #FFFFFF;
     }
 
     .qform-select option {
-      background: #18181B;
+      background: #FFFFFF;
       color: var(--text-primary);
     }
 
@@ -809,7 +804,7 @@
     .qform-btn {
       flex: 1;
       padding: 11px;
-      border-radius: 10px;
+      border-radius: 8px;
       border: none;
       cursor: pointer;
       font-size: 13.5px;
@@ -819,22 +814,23 @@
     }
 
     .qform-btn-primary {
-      background: var(--accent-glow);
-      color: #0A0A0B;
+      background: var(--accent);
+      color: #FFFFFF;
     }
 
     .qform-btn-primary:hover {
+      background: var(--accent-glow);
       opacity: 0.9;
     }
 
     .qform-btn-secondary {
-      background: var(--glass);
+      background: #F3F4F6;
       color: var(--text-muted);
       border: 1px solid var(--glass-border);
     }
 
     .qform-btn-secondary:hover {
-      background: var(--glass-strong);
+      background: #E5E7EB;
       color: var(--text-primary);
     }
 
@@ -854,6 +850,7 @@
     .loading-logo {
       font-size: 40px;
       animation: pulse 1.5s ease-in-out infinite;
+      color: var(--accent);
     }
 
     .loading-text {
@@ -1431,8 +1428,8 @@
             <span class="status-pill ${punchedOut ? 'pill-pending' : 'pill-active'}">${punchedOut ? 'Punched Out' : 'Present'}</span>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; font-size:13px;">
-            <div><div class="modal-field-label">In Time</div><div style="font-weight:600; color:#6EE7B7;">${a.in_time || '—'}</div></div>
-            <div><div class="modal-field-label">Out Time</div><div style="font-weight:600; color:${punchedOut ? '#FCA5A5' : 'var(--text-dim)'};">${a.out_time || 'Still In'}</div></div>
+            <div><div class="modal-field-label">In Time</div><div style="font-weight:600; color:#059669;">${a.in_time || '—'}</div></div>
+            <div><div class="modal-field-label">Out Time</div><div style="font-weight:600; color:${punchedOut ? '#DC2626' : 'var(--text-dim)'};">${a.out_time || 'Still In'}</div></div>
             <div><div class="modal-field-label">Late By</div><div style="font-weight:600;">${lateMins > 0 ? lateMins + ' mins' : 'On time'}</div></div>
             <div><div class="modal-field-label">Method</div><div style="font-weight:600;">${a.method || '—'}</div></div>
             <div style="grid-column:1/-1;"><div class="modal-field-label">Remarks</div><div>${a.remarks || '—'}</div></div>
@@ -1459,7 +1456,7 @@
         submissionHtml = `
           <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--glass-border);">
             <div class="modal-field-label">Submission</div>
-            <a href="${t.submission_link}" target="_blank" rel="noopener" style="color:var(--accent-glow); font-size:13px; word-break:break-all;">${t.submission_link}</a>
+            <a href="${t.submission_link}" target="_blank" rel="noopener" style="color:var(--accent); font-size:13px; word-break:break-all;">${t.submission_link}</a>
             ${t.submission_note ? `<div style="margin-top:6px; font-size:13px; color:var(--text-muted);">📝 ${t.submission_note}</div>` : ''}
           </div>`;
       }
@@ -1933,37 +1930,36 @@
   <style>
     .ob-overlay {
       position: fixed; inset: 0;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.4);
       z-index: 5000;
       display: none; align-items: center; justify-content: center;
       padding: 16px;
     }
     .ob-overlay.open { display: flex; }
     .ob-card {
-      background: rgba(18, 18, 20, 0.94);
+      background: #FFFFFF;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
       max-width: 480px; width: 100%; max-height: 86vh;
       overflow-y: auto;
-      backdrop-filter: blur(28px) saturate(160%); -webkit-backdrop-filter: blur(28px) saturate(160%);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
     }
     .ob-header { padding: 24px 24px 14px; text-align: center; border-bottom: 1px solid var(--glass-border); }
     .ob-header .ob-icon { font-size: 34px; margin-bottom: 8px; }
-    .ob-header h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; margin-bottom: 4px; }
+    .ob-header h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; margin-bottom: 4px; color: var(--text-primary); }
     .ob-header p { color: var(--text-muted); font-size: 13px; }
     .ob-body { padding: 18px 24px; display: flex; flex-direction: column; gap: 12px; }
-    .ob-item { background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 14px 16px; }
+    .ob-item { background: #F9FAFB; border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 14px 16px; }
     .ob-item-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; color: var(--text-primary); }
     .ob-item-content { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
-    .ob-footer { padding: 16px 24px 22px; position: sticky; bottom: 0; background: rgba(18, 18, 20, 0.95); }
+    .ob-footer { padding: 16px 24px 22px; position: sticky; bottom: 0; background: #FFFFFF; border-top: 1px solid var(--glass-border); }
     .ob-btn {
-      width: 100%; padding: 12px; border-radius: 10px; border: none;
-      background: var(--accent-glow, #D4D9E6); color: #0A0A0B;
+      width: 100%; padding: 12px; border-radius: 8px; border: none;
+      background: var(--accent); color: #FFFFFF;
       font-weight: 700; font-size: 14px; cursor: pointer;
+      transition: background 0.15s;
     }
-    .ob-btn:hover { opacity: 0.9; }
+    .ob-btn:hover { background: var(--accent-glow); }
   </style>
 
   <div class="ob-overlay" id="onboardingModal">

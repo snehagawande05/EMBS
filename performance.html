@@ -19,29 +19,26 @@
     }
 
     :root {
-      --bg-base: #0A0A0B;
-      --glass: rgba(255, 255, 255, 0.045);
-      --glass-strong: rgba(255, 255, 255, 0.08);
-      --glass-border: rgba(255, 255, 255, 0.09);
-      --glass-blur: 20px;
-      --text-primary: #F4F4F5;
-      --text-muted: #A1A1AA;
-      --text-dim: #6B7280;
-      --accent-glow: #D4D9E6;
-      --success: #34D399;
-      --warning: #FBBF24;
-      --danger: #F87171;
-      --radius: 16px;
-      --radius-sm: 10px;
+      --bg-base: #F3F4F6;
+      --glass: #FFFFFF;
+      --glass-strong: #F9FAFB;
+      --glass-border: #E5E7EB;
+      --glass-blur: 0px;
+      --text-primary: #111827;
+      --text-muted: #6B7280;
+      --text-dim: #9CA3AF;
+      --accent: #7C3AED;
+      --accent-glow: #6D28D9;
+      --success: #10B981;
+      --warning: #D97706;
+      --danger: #EF4444;
+      --radius: 12px;
+      --radius-sm: 8px;
     }
 
     body {
       font-family: 'Inter', sans-serif;
       background: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% -10%, rgba(255, 255, 255, 0.05), transparent 45%),
-        radial-gradient(circle at 90% 0%, rgba(255, 255, 255, 0.03), transparent 40%);
-      background-attachment: fixed;
       color: var(--text-primary);
       min-height: 100vh;
       display: flex;
@@ -79,7 +76,6 @@
       height: 50px;
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur));
       border-radius: var(--radius-sm);
       align-items: center;
       padding: 0 16px;
@@ -87,6 +83,7 @@
       color: var(--text-muted);
       cursor: pointer;
       margin-bottom: 16px;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     @media (max-width: 768px) {
@@ -118,9 +115,9 @@
     }
 
     .btn-action {
-      background: var(--glass-strong);
+      background: var(--glass);
       border: 1px solid var(--glass-border);
-      color: #fff;
+      color: var(--text-primary);
       border-radius: var(--radius-sm);
       padding: 10px 18px;
       font-size: 14px;
@@ -129,14 +126,14 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      backdrop-filter: blur(var(--glass-blur));
       transition: background 0.18s, border-color 0.18s, transform 0.18s;
       white-space: nowrap;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     .btn-action:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.18);
+      background: var(--glass-strong);
+      border-color: #D1D5DB;
       transform: translateY(-1px);
     }
 
@@ -153,14 +150,15 @@
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
       padding: 16px 18px;
-      backdrop-filter: blur(var(--glass-blur));
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .stat-label {
       font-size: 11px;
-      color: var(--text-dim);
+      color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.6px;
+      font-weight: 600;
     }
 
     .stat-value {
@@ -172,7 +170,7 @@
 
     .stat-sub {
       font-size: 11.5px;
-      color: var(--text-muted);
+      color: var(--text-dim);
       margin-top: 3px;
     }
 
@@ -196,11 +194,12 @@
       font-family: 'Inter', sans-serif;
       outline: none;
       cursor: pointer;
-      backdrop-filter: blur(var(--glass-blur));
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     .filter-bar select option {
-      background: #1a1a1e;
+      background: #FFFFFF;
+      color: var(--text-primary);
     }
 
     /* Table */
@@ -210,8 +209,7 @@
       border-radius: var(--radius);
       overflow-x: auto;
       width: 100%;
-      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .data-table {
@@ -223,16 +221,17 @@
     }
 
     .data-table th {
-      background: rgba(255, 255, 255, 0.06);
+      background: #F9FAFB;
       color: var(--text-primary);
       padding: 14px 16px;
       font-weight: 600;
       white-space: nowrap;
+      border-bottom: 1px solid var(--glass-border);
     }
 
     .data-table td {
       padding: 12px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--glass-border);
       vertical-align: middle;
     }
 
@@ -241,11 +240,11 @@
     }
 
     .data-table tr:hover td {
-      background: rgba(255, 255, 255, 0.025);
+      background: #F9FAFB;
     }
 
     .data-table tr:nth-child(even) td {
-      background: rgba(255, 255, 255, 0.015);
+      background: #F9FAFB;
     }
 
     /* Score bar */
@@ -259,7 +258,7 @@
     .score-bar-track {
       flex: 1;
       height: 6px;
-      background: rgba(255, 255, 255, 0.08);
+      background: #E5E7EB;
       border-radius: 99px;
       overflow: hidden;
     }
@@ -292,23 +291,23 @@
     }
 
     .grade-a {
-      background: rgba(52, 211, 153, 0.15);
-      color: #34D399;
+      background: #D1FAE5;
+      color: #065F46;
     }
 
     .grade-b {
-      background: rgba(96, 165, 250, 0.15);
-      color: #93C5FD;
+      background: #EFF6FF;
+      color: #1D4ED8;
     }
 
     .grade-c {
-      background: rgba(251, 191, 36, 0.15);
-      color: #FBBF24;
+      background: #FEF3C7;
+      color: #92400E;
     }
 
     .grade-d {
-      background: rgba(248, 113, 113, 0.15);
-      color: #F87171;
+      background: #FEF2F2;
+      color: #991B1B;
     }
 
     .empty-state {
@@ -326,9 +325,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.4);
       z-index: 1000;
       display: none;
       align-items: center;
@@ -337,14 +334,12 @@
     }
 
     .modal-card {
-      background: rgba(18, 18, 20, 0.88);
+      background: #FFFFFF;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
       max-width: 460px;
       width: 100%;
-      backdrop-filter: blur(28px) saturate(160%);
-      -webkit-backdrop-filter: blur(28px) saturate(160%);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
     }
 
     .modal-header {
@@ -382,27 +377,29 @@
     .form-group input,
     .form-group select,
     .form-group textarea {
-      background: rgba(255, 255, 255, 0.04);
+      background: #F9FAFB;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
-      color: #fff;
+      color: var(--text-primary);
       font-size: 14px;
       font-family: 'Inter', sans-serif;
       outline: none;
       width: 100%;
-      transition: border-color 0.18s, background 0.18s;
+      transition: border-color 0.18s, box-shadow 0.18s;
     }
 
     .form-group select option {
-      background: #1a1a1e;
+      background: #FFFFFF;
+      color: var(--text-primary);
     }
 
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus {
-      border-color: rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
     }
 
     /* Score slider in modal */
@@ -434,7 +431,7 @@
 
     input[type="range"] {
       width: 100%;
-      accent-color: #34D399;
+      accent-color: var(--accent);
       cursor: pointer;
       height: 6px;
     }
@@ -448,9 +445,9 @@
     .btn-submit {
       width: 100%;
       padding: 12px;
-      background: var(--glass-strong);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
+      background: var(--accent);
+      border: 1px solid transparent;
+      color: #FFFFFF;
       border-radius: var(--radius-sm);
       font-size: 14px;
       font-weight: 600;
@@ -461,7 +458,7 @@
     }
 
     .btn-submit:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: var(--accent-glow);
       transform: translateY(-1px);
     }
 
@@ -501,7 +498,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Avg. Score</div>
-        <div class="stat-value" id="statAvg" style="color:var(--accent-glow);">—</div>
+        <div class="stat-value" id="statAvg" style="color:var(--accent);">—</div>
         <div class="stat-sub">Out of 100</div>
       </div>
       <div class="stat-card">
@@ -581,7 +578,10 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3>🎯 Grade Employee Scorecard</h3>
-        <button style="background:none;border:none;color:var(--text-muted);font-size:24px;cursor:pointer;line-height:1;"
+        <button
+          style="background:none;border:none;color:var(--text-muted);font-size:24px;cursor:pointer;line-height:1;transition:background 0.15s;padding:4px 8px;border-radius:6px;"
+          onmouseover="this.style.background='#F3F4F6'"
+          onmouseout="this.style.background='none'"
           onclick="togglePerfModal(false)">×</button>
       </div>
       <div class="modal-body">
@@ -668,10 +668,10 @@
       display.textContent = score;
 
       let grade, color, bg;
-      if (score >= 80) { grade = 'A'; color = '#34D399'; bg = 'rgba(52,211,153,0.15)'; }
-      else if (score >= 60) { grade = 'B'; color = '#93C5FD'; bg = 'rgba(96,165,250,0.15)'; }
-      else if (score >= 40) { grade = 'C'; color = '#FBBF24'; bg = 'rgba(251,191,36,0.15)'; }
-      else { grade = 'D'; color = '#F87171'; bg = 'rgba(248,113,113,0.15)'; }
+      if (score >= 80) { grade = 'A'; color = '#065F46'; bg = '#D1FAE5'; }
+      else if (score >= 60) { grade = 'B'; color = '#1D4ED8'; bg = '#EFF6FF'; }
+      else if (score >= 40) { grade = 'C'; color = '#92400E'; bg = '#FEF3C7'; }
+      else { grade = 'D'; color = '#991B1B'; bg = '#FEF2F2'; }
 
       display.style.color = color;
       gradeTag.textContent = 'Grade ' + grade;
@@ -687,10 +687,10 @@
     }
 
     function getScoreColor(score) {
-      if (score >= 80) return '#34D399';
-      if (score >= 60) return '#93C5FD';
-      if (score >= 40) return '#FBBF24';
-      return '#F87171';
+      if (score >= 80) return '#10B981';
+      if (score >= 60) return '#1D4ED8';
+      if (score >= 40) return '#92400E';
+      return '#991B1B';
     }
 
     /* ── Load ── */
@@ -752,8 +752,8 @@
 
         return `
         <tr>
-          <td><code style="font-size:12px; color:var(--text-dim);">${r.perf_id}</code></td>
-          <td><strong style="color:var(--accent-glow);">${r.emp_id}</strong></td>
+          <td><code style="font-size:12px; color:var(--text-muted);">${r.perf_id}</code></td>
+          <td><strong style="color:var(--accent);">${r.emp_id}</strong></td>
           <td style="font-size:13px; color:var(--text-muted);">
             ${monthNames[r.month] || 'M' + r.month} ${r.year}
           </td>
@@ -769,7 +769,7 @@
           <td style="font-size:13px; color:var(--text-muted); max-width:180px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
             ${r.remarks || '—'}
           </td>
-          <td><code style="font-size:12px; color:var(--text-dim);">${r.reviewed_by || '—'}</code></td>
+          <td><code style="font-size:12px; color:var(--text-muted);">${r.reviewed_by || '—'}</code></td>
         </tr>`;
       }).join('');
     }

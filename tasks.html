@@ -1,10 +1,10 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark" />
+  <meta name="color-scheme" content="light" />
   <title>Tasks — Codeline.AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link
@@ -20,44 +20,42 @@
     }
 
     html {
-      background: #0A0A0B;
-      color-scheme: dark;
+      background: #F3F4F6;
+      color-scheme: light;
     }
 
     :root {
-      --bg-base: #0A0A0B;
-      --glass: rgba(255, 255, 255, 0.045);
-      --glass-strong: rgba(255, 255, 255, 0.08);
-      --glass-border: rgba(255, 255, 255, 0.09);
-      --glass-blur: 20px;
-      --text-primary: #F4F4F5;
-      --text-muted: #A1A1AA;
-      --text-dim: #52525B;
-      --success: #34D399;
-      --warning: #FBBF24;
-      --danger: #F87171;
-      --indigo: #818CF8;
-      --radius: 16px;
-      --radius-sm: 10px;
+      --bg-base: #F3F4F6;
+      --glass: #FFFFFF;
+      --glass-strong: #F9FAFB;
+      --glass-border: #E5E7EB;
+      --glass-blur: 0px;
+      --text-primary: #111827;
+      --text-muted: #6B7280;
+      --text-dim: #9CA3AF;
+      --accent: #7C3AED;
+      --accent-glow: #6D28D9;
+      --success: #10B981;
+      --warning: #D97706;
+      --danger: #EF4444;
+      --indigo: #6D28D9;
+      --radius: 12px;
+      --radius-sm: 8px;
 
       /* Column accent colours */
-      --col-todo: rgba(161, 161, 170, 0.10);
-      --col-todo-b: rgba(161, 161, 170, 0.20);
-      --col-prog: rgba(251, 191, 36, 0.08);
-      --col-prog-b: rgba(251, 191, 36, 0.22);
-      --col-verify: rgba(129, 140, 248, 0.08);
-      --col-verify-b: rgba(129, 140, 248, 0.22);
-      --col-done: rgba(52, 211, 153, 0.08);
-      --col-done-b: rgba(52, 211, 153, 0.22);
+      --col-todo: #F3F4F6;
+      --col-todo-b: #E5E7EB;
+      --col-prog: #FFFBEB;
+      --col-prog-b: #FDE68A;
+      --col-verify: #F5F3FF;
+      --col-verify-b: #DDD6FE;
+      --col-done: #ECFDF5;
+      --col-done-b: #A7F3D0;
     }
 
     body {
       font-family: 'Inter', sans-serif;
       background: var(--bg-base);
-      background-image:
-        radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, 0.04) 0%, transparent 50%),
-        radial-gradient(ellipse at 85% 100%, rgba(255, 255, 255, 0.025) 0%, transparent 50%);
-      background-attachment: fixed;
       color: var(--text-primary);
       min-height: 100vh;
       display: flex;
@@ -94,7 +92,6 @@
       height: 48px;
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur));
       border-radius: var(--radius-sm);
       align-items: center;
       padding: 0 16px;
@@ -103,6 +100,7 @@
       cursor: pointer;
       margin-bottom: 16px;
       gap: 10px;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     @media (max-width: 768px) {
@@ -134,7 +132,7 @@
     }
 
     .btn-action {
-      background: var(--glass-strong);
+      background: var(--glass);
       border: 1px solid var(--glass-border);
       color: var(--text-primary);
       border-radius: var(--radius-sm);
@@ -145,15 +143,15 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      backdrop-filter: blur(var(--glass-blur));
       transition: background 0.18s, border-color 0.18s, transform 0.18s;
       white-space: nowrap;
       font-family: 'Inter', sans-serif;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     .btn-action:hover {
-      background: rgba(255, 255, 255, 0.13);
-      border-color: rgba(255, 255, 255, 0.18);
+      background: var(--glass-strong);
+      border-color: #D1D5DB;
       transform: translateY(-1px);
     }
 
@@ -182,15 +180,16 @@
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
       padding: 14px 16px;
-      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .stat-label {
       font-size: 11px;
-      color: var(--text-dim);
+      color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.5px;
       margin-bottom: 5px;
+      font-weight: 600;
     }
 
     .stat-value {
@@ -255,7 +254,7 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 20px;
-      background: rgba(255, 255, 255, 0.07);
+      background: #F3F4F6;
       color: var(--text-muted);
       min-width: 22px;
       text-align: center;
@@ -274,7 +273,7 @@
       width: 20px;
       height: 20px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.07);
+      background: #F3F4F6;
       border: none;
       color: var(--text-muted);
       font-size: 13px;
@@ -285,7 +284,7 @@
     }
 
     .col-header-add:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: #E5E7EB;
       color: var(--text-primary);
     }
 
@@ -296,7 +295,7 @@
     }
 
     .col-todo .col-dot {
-      background: #A1A1AA;
+      background: #6B7280;
     }
 
     .col-prog .col-header {
@@ -305,7 +304,7 @@
     }
 
     .col-prog .col-dot {
-      background: #FBBF24;
+      background: #D97706;
     }
 
     .col-verify .col-header {
@@ -314,7 +313,7 @@
     }
 
     .col-verify .col-dot {
-      background: #818CF8;
+      background: #6D28D9;
     }
 
     .col-done .col-header {
@@ -323,7 +322,7 @@
     }
 
     .col-done .col-dot {
-      background: #34D399;
+      background: #10B981;
     }
 
     .col-body {
@@ -332,7 +331,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.018);
+      background: #F9FAFB;
       border: 1px solid var(--glass-border);
       border-top: none;
       border-radius: 0 0 var(--radius) var(--radius);
@@ -341,16 +340,17 @@
 
     /* ── Task cards ── */
     .task-card {
-      background: rgba(255, 255, 255, 0.05);
+      background: #FFFFFF;
       border: 1px solid var(--glass-border);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 12px 14px;
-      transition: border-color 0.18s, background 0.18s, transform 0.15s;
+      transition: border-color 0.18s, box-shadow 0.18s, transform 0.15s;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     .task-card:hover {
-      border-color: rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.07);
+      border-color: #D1D5DB;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
       transform: translateY(-1px);
     }
 
@@ -364,7 +364,7 @@
 
     .card-desc {
       font-size: 11.5px;
-      color: var(--text-dim);
+      color: var(--text-muted);
       margin-bottom: 8px;
       line-height: 1.4;
     }
@@ -379,7 +379,7 @@
 
     .card-due {
       font-size: 11px;
-      color: var(--text-dim);
+      color: var(--text-muted);
     }
 
     .card-due.overdue {
@@ -403,49 +403,49 @@
     }
 
     .badge-high {
-      background: rgba(248, 113, 113, 0.12);
-      color: #FCA5A5;
+      background: #FEF2F2;
+      color: #991B1B;
     }
 
     .badge-medium {
-      background: rgba(251, 191, 36, 0.12);
-      color: #FCD34D;
+      background: #FEF3C7;
+      color: #92400E;
     }
 
     .badge-low {
-      background: rgba(161, 161, 170, 0.12);
-      color: #A1A1AA;
+      background: #F3F4F6;
+      color: #4B5563;
     }
 
     .badge-todo {
-      background: rgba(161, 161, 170, 0.10);
-      color: #A1A1AA;
+      background: #F3F4F6;
+      color: #4B5563;
     }
 
     .badge-progress {
-      background: rgba(251, 191, 36, 0.12);
-      color: #FCD34D;
+      background: #FEF3C7;
+      color: #92400E;
     }
 
     .badge-review {
-      background: rgba(129, 140, 248, 0.12);
-      color: #818CF8;
+      background: #F5F3FF;
+      color: #6D28D9;
     }
 
     .badge-done {
-      background: rgba(52, 211, 153, 0.12);
-      color: #6EE7B7;
+      background: #D1FAE5;
+      color: #065F46;
     }
 
     .badge-rejected {
-      background: rgba(248, 113, 113, 0.12);
-      color: #F87171;
+      background: #FEF2F2;
+      color: #991B1B;
     }
 
     .badge-daily {
-      background: rgba(129, 140, 248, 0.15);
-      color: #A78BFA;
-      border: 1px solid rgba(129, 140, 248, 0.3);
+      background: #F5F3FF;
+      color: #6D28D9;
+      border: 1px solid #DDD6FE;
     }
 
     /* Inline action buttons on cards */
@@ -454,7 +454,7 @@
       align-items: center;
       gap: 5px;
       padding: 5px 11px;
-      border-radius: 8px;
+      border-radius: 6px;
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
@@ -475,43 +475,43 @@
     }
 
     .btn-assign {
-      background: rgba(251, 191, 36, 0.10);
-      border-color: rgba(251, 191, 36, 0.28);
-      color: #FCD34D;
+      background: #FEF3C7;
+      border-color: #FDE68A;
+      color: #92400E;
     }
 
     .btn-assign:hover {
-      background: rgba(251, 191, 36, 0.2);
+      background: #FDE68A;
     }
 
     .btn-revoke {
-      background: rgba(161, 161, 170, 0.08);
-      border-color: rgba(161, 161, 170, 0.2);
-      color: #A1A1AA;
+      background: #F3F4F6;
+      border-color: #E5E7EB;
+      color: #4B5563;
     }
 
     .btn-revoke:hover {
-      background: rgba(161, 161, 170, 0.18);
+      background: #E5E7EB;
     }
 
     .btn-accept {
-      background: rgba(52, 211, 153, 0.10);
-      border-color: rgba(52, 211, 153, 0.28);
-      color: #34D399;
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+      color: #065F46;
     }
 
     .btn-accept:hover {
-      background: rgba(52, 211, 153, 0.2);
+      background: #D1FAE5;
     }
 
     .btn-reject {
-      background: rgba(248, 113, 113, 0.08);
-      border-color: rgba(248, 113, 113, 0.25);
-      color: #F87171;
+      background: #FEF2F2;
+      border-color: #FECACA;
+      color: #991B1B;
     }
 
     .btn-reject:hover {
-      background: rgba(248, 113, 113, 0.18);
+      background: #FEE2E2;
     }
 
     /* Assign inline mini-form (inside TO DO card) */
@@ -527,7 +527,7 @@
 
     .assign-input {
       flex: 1;
-      background: rgba(255, 255, 255, 0.05);
+      background: #FFFFFF;
       border: 1px solid var(--glass-border);
       border-radius: 7px;
       padding: 6px 10px;
@@ -538,7 +538,7 @@
     }
 
     .assign-input:focus {
-      border-color: rgba(251, 191, 36, 0.4);
+      border-color: #D97706;
     }
 
     .assign-input::placeholder {
@@ -552,10 +552,10 @@
       gap: 6px;
       width: 100%;
       padding: 9px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px dashed rgba(255, 255, 255, 0.08);
-      color: var(--text-dim);
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px dashed #D1D5DB;
+      color: var(--text-muted);
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
@@ -565,9 +565,9 @@
     }
 
     .col-add-btn:hover {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.15);
-      color: var(--text-muted);
+      background: #F9FAFB;
+      border-color: #9CA3AF;
+      color: var(--text-primary);
     }
 
     .empty-col {
@@ -576,7 +576,7 @@
       justify-content: center;
       flex: 1;
       min-height: 80px;
-      color: var(--text-dim);
+      color: var(--text-muted);
       font-size: 12px;
       text-align: center;
       padding: 20px 12px;
@@ -585,15 +585,15 @@
     /* Submission preview in VERIFY col */
     .sub-preview {
       margin-top: 8px;
-      background: rgba(129, 140, 248, 0.06);
-      border: 1px solid rgba(129, 140, 248, 0.18);
+      background: #F5F3FF;
+      border: 1px solid #DDD6FE;
       border-radius: 8px;
       padding: 8px 10px;
       font-size: 11.5px;
     }
 
     .sub-preview a {
-      color: #818CF8;
+      color: #6D28D9;
       text-decoration: none;
       word-break: break-all;
     }
@@ -603,7 +603,7 @@
     }
 
     .sub-note {
-      color: var(--text-dim);
+      color: var(--text-muted);
       margin-top: 4px;
       font-size: 11px;
     }
@@ -612,7 +612,7 @@
     .review-info {
       margin-top: 8px;
       font-size: 11px;
-      color: var(--text-dim);
+      color: var(--text-muted);
     }
 
     .review-info span {
@@ -623,8 +623,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.4);
       z-index: 1000;
       display: none;
       align-items: center;
@@ -637,13 +636,12 @@
     }
 
     .modal-card {
-      background: rgba(18, 18, 20, 0.92);
+      background: #FFFFFF;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
       max-width: 480px;
       width: 100%;
-      backdrop-filter: blur(28px) saturate(160%);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
       max-height: 90vh;
       overflow-y: auto;
     }
@@ -660,8 +658,7 @@
       align-items: center;
       position: sticky;
       top: 0;
-      background: rgba(18, 18, 20, 0.95);
-      backdrop-filter: blur(20px);
+      background: #FFFFFF;
       z-index: 1;
     }
 
@@ -692,7 +689,7 @@
     .form-group input,
     .form-group select,
     .form-group textarea {
-      background: var(--glass);
+      background: #F9FAFB;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
@@ -700,7 +697,7 @@
       font-size: 14px;
       outline: none;
       font-family: 'Inter', sans-serif;
-      transition: border-color 0.18s, background 0.18s;
+      transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
       resize: none;
     }
 
@@ -712,19 +709,20 @@
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus {
-      border-color: rgba(255, 255, 255, 0.22);
-      background: var(--glass-strong);
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
     }
 
     .form-group select option {
-      background: #1a1a1c;
+      background: #FFFFFF;
       color: var(--text-primary);
     }
 
     .btn-submit {
       width: 100%;
-      background: rgba(244, 244, 245, 0.9);
-      color: #0A0A0B;
+      background: var(--accent);
+      color: #FFFFFF;
       border: none;
       border-radius: var(--radius-sm);
       padding: 11px;
@@ -737,7 +735,7 @@
     }
 
     .btn-submit:hover {
-      background: #ffffff;
+      background: var(--accent-glow);
       transform: translateY(-1px);
     }
 
@@ -752,8 +750,8 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(129, 140, 248, 0.08);
-      border: 1px solid rgba(129, 140, 248, 0.22);
+      background: #F5F3FF;
+      border: 1px solid #DDD6FE;
       border-radius: var(--radius-sm);
       padding: 10px 14px;
       margin-bottom: 14px;
@@ -762,7 +760,7 @@
     }
 
     .link-preview a {
-      color: #818CF8;
+      color: #6D28D9;
       text-decoration: none;
     }
 
@@ -779,9 +777,9 @@
     .btn-accept-lg {
       flex: 1;
       padding: 10px;
-      background: rgba(52, 211, 153, 0.10);
-      border: 1px solid rgba(52, 211, 153, 0.28);
-      color: #34D399;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
       border-radius: var(--radius-sm);
       font-size: 13px;
       font-weight: 700;
@@ -791,7 +789,7 @@
     }
 
     .btn-accept-lg:hover {
-      background: rgba(52, 211, 153, 0.2);
+      background: #D1FAE5;
     }
 
     .btn-accept-lg:disabled {
@@ -802,9 +800,9 @@
     .btn-reject-lg {
       flex: 1;
       padding: 10px;
-      background: rgba(248, 113, 113, 0.08);
-      border: 1px solid rgba(248, 113, 113, 0.25);
-      color: #F87171;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
       border-radius: var(--radius-sm);
       font-size: 13px;
       font-weight: 700;
@@ -814,7 +812,7 @@
     }
 
     .btn-reject-lg:hover {
-      background: rgba(248, 113, 113, 0.18);
+      background: #FEE2E2;
     }
 
     .btn-reject-lg:disabled {
@@ -825,7 +823,7 @@
     code {
       font-family: 'SF Mono', 'Fira Code', monospace;
       font-size: 11.5px;
-      background: var(--glass-strong);
+      background: #F3F4F6;
       border: 1px solid var(--glass-border);
       border-radius: 5px;
       padding: 2px 6px;
@@ -838,14 +836,13 @@
       bottom: 28px;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background: rgba(30, 30, 34, 0.96);
-      border: 1px solid var(--glass-border);
-      color: var(--text-primary);
+      background: #111827;
+      border: 1px solid #374151;
+      color: #F9FAFB;
       padding: 11px 22px;
       border-radius: 50px;
       font-size: 13.5px;
       font-weight: 500;
-      backdrop-filter: blur(16px);
       z-index: 9999;
       opacity: 0;
       transition: opacity 0.25s, transform 0.25s;
@@ -853,6 +850,7 @@
       max-width: 90vw;
       text-align: center;
       pointer-events: none;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
     }
 
     .toast.show {
@@ -862,7 +860,7 @@
 
     /* Loading skeleton */
     .skeleton {
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.09) 50%, rgba(255, 255, 255, 0.04) 100%);
+      background: linear-gradient(90deg, #F3F4F6 0%, #E5E7EB 50%, #F3F4F6 100%);
       background-size: 200% 100%;
       animation: shimmer 1.5s infinite;
       border-radius: 8px;
@@ -888,8 +886,7 @@
     .board-loading-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(10, 10, 11, 0.72);
-      backdrop-filter: blur(4px);
+      background: rgba(243, 244, 246, 0.8);
       display: none;
       align-items: center;
       justify-content: center;
@@ -907,7 +904,7 @@
       width: 34px;
       height: 34px;
       border: 3px solid var(--glass-border);
-      border-top-color: var(--indigo);
+      border-top-color: var(--accent);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
@@ -920,7 +917,7 @@
 
     .board-loading-text {
       font-size: 13px;
-      color: var(--text-muted);
+      color: var(--text-primary);
       font-weight: 500;
     }
 
@@ -928,16 +925,16 @@
     .btn-spin {
       width: 12px;
       height: 12px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      border-top-color: #fff;
+      border: 2px solid rgba(0, 0, 0, 0.15);
+      border-top-color: #4B5563;
       border-radius: 50%;
       display: inline-block;
       animation: spin 0.7s linear infinite;
       vertical-align: middle;
     }
 
-     .assign-select {
-      background: #1a1a1c;
+    .assign-select {
+      background: #FFFFFF;
       border: 1px solid var(--glass-border);
       color: var(--text-primary);
       border-radius: 8px;
@@ -945,18 +942,18 @@
       font-size: 12px;
       font-family: inherit;
       max-width: 140px;
-      color-scheme: dark;
+      color-scheme: light;
     }
 
     .assign-select option {
-      background: #1a1a1c;
-      color: #F4F4F5;
+      background: #FFFFFF;
+      color: #111827;
     }
 
     .assign-select option:checked,
     .assign-select option:hover {
-      background: #2a2a2e;
-      color: #FFFFFF;
+      background: #F3F4F6;
+      color: #111827;
     }
 
     /* ── Toggle Switch for Daily Task ── */
@@ -964,13 +961,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--glass);
+      background: #F9FAFB;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
       padding: 12px 14px;
       margin-bottom: 2px;
     }
-    
+
     .toggle-info {
       display: flex;
       flex-direction: column;
@@ -985,9 +982,9 @@
 
     .toggle-sub {
       font-size: 11px;
-      color: var(--text-dim);
+      color: var(--text-muted);
     }
-    
+
     .switch {
       position: relative;
       display: inline-block;
@@ -995,23 +992,26 @@
       height: 24px;
       flex-shrink: 0;
     }
-    
-    .switch input { 
+
+    .switch input {
       opacity: 0;
       width: 0;
       height: 0;
     }
-    
+
     .slider {
       position: absolute;
       cursor: pointer;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background-color: rgba(255, 255, 255, 0.1);
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #E5E7EB;
       transition: .3s;
       border: 1px solid var(--glass-border);
       border-radius: 24px;
     }
-    
+
     .slider:before {
       position: absolute;
       content: "";
@@ -1019,16 +1019,17 @@
       width: 16px;
       left: 3px;
       bottom: 3px;
-      background-color: var(--text-muted);
+      background-color: #FFFFFF;
       transition: .3s;
       border-radius: 50%;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     }
-    
+
     input:checked + .slider {
-      background-color: var(--indigo);
-      border-color: var(--indigo);
+      background-color: var(--accent);
+      border-color: var(--accent);
     }
-    
+
     input:checked + .slider:before {
       transform: translateX(18px);
       background-color: #fff;
@@ -1067,7 +1068,7 @@
       </div>
       <div class="stat-card">
         <div class="stat-label">Pending Review</div>
-        <div class="stat-value" id="statVerify" style="color:var(--indigo);">—</div>
+        <div class="stat-value" id="statVerify" style="color:var(--accent);">—</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">Completed</div>
@@ -1157,7 +1158,10 @@
     <div class="modal-card wide">
       <div class="modal-header">
         <h3>🔍 Review Submission</h3>
-        <button style="background:none;border:none;color:var(--text-muted);font-size:22px;cursor:pointer;line-height:1;"
+        <button
+          style="background:none;border:none;color:var(--text-muted);font-size:22px;cursor:pointer;line-height:1;transition:background 0.15s;padding:4px 8px;border-radius:6px;"
+          onmouseover="this.style.background='#F3F4F6'"
+          onmouseout="this.style.background='none'"
           onclick="closeReviewModal()">×</button>
       </div>
       <div class="modal-body">
@@ -1166,7 +1170,7 @@
         <div id="reviewTaskMeta" style="font-size:12px;color:var(--text-muted);margin-bottom:16px;"></div>
 
         <div
-          style="font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.5px;font-weight:600;margin-bottom:6px;">
+          style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;font-weight:600;margin-bottom:6px;">
           Submitted Link</div>
         <div class="link-preview">
           <span>🔗</span>
@@ -1175,14 +1179,14 @@
 
         <div id="reviewNoteWrap" style="display:none;margin-bottom:14px;">
           <div
-            style="font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.5px;font-weight:600;margin-bottom:5px;">
+            style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;font-weight:600;margin-bottom:5px;">
             Employee Note</div>
           <div id="reviewEmployeeNote"
-            style="font-size:13px;color:var(--text-muted);background:var(--glass);border:1px solid var(--glass-border);border-radius:8px;padding:10px 12px;">
+            style="font-size:13px;color:var(--text-muted);background:#F9FAFB;border:1px solid var(--glass-border);border-radius:8px;padding:10px 12px;">
           </div>
         </div>
 
-        <div id="reviewSubDate" style="font-size:12px;color:var(--text-dim);margin-bottom:16px;"></div>
+        <div id="reviewSubDate" style="font-size:12px;color:var(--text-muted);margin-bottom:16px;"></div>
 
         <div class="form-group">
           <label>Review Note (Required for Rejection)</label>
@@ -1202,7 +1206,10 @@
     <div class="modal-card">
       <div class="modal-header">
         <h3>📋 Create New Task</h3>
-        <button style="background:none;border:none;color:var(--text-muted);font-size:22px;cursor:pointer;line-height:1;"
+        <button
+          style="background:none;border:none;color:var(--text-muted);font-size:22px;cursor:pointer;line-height:1;transition:background 0.15s;padding:4px 8px;border-radius:6px;"
+          onmouseover="this.style.background='#F3F4F6'"
+          onmouseout="this.style.background='none'"
           onclick="closeCreateModal()">×</button>
       </div>
       <div class="modal-body">
@@ -1210,7 +1217,7 @@
           <label>Task Title *</label>
           <input type="text" id="tTitle" placeholder="e.g. Monthly Report Submit" />
         </div>
-        
+
         <!-- New Toggle Switch for Daily Task -->
         <div class="form-group">
           <label>Task Type</label>
@@ -1386,10 +1393,10 @@
         ? `<div class="card-desc">${(t.description || '').slice(0, 80)}${t.description.length > 80 ? '…' : ''}</div>`
         : '';
       const dueHtml = `<span class="card-due">📅 ${dueDate || 'No due date'}</span>`;
-      
+
       // Added visual badge for Daily Tasks
-      const dailyBadge = t.is_daily 
-        ? `<span class="badge badge-daily">🔄 Daily</span>` 
+      const dailyBadge = t.is_daily
+        ? `<span class="badge badge-daily">🔄 Daily</span>`
         : '';
 
       let actionsHtml = '';
@@ -1433,7 +1440,7 @@
         extraHtml = `
           <div class="review-info">
             <span>✓ Accepted</span>${t.reviewed_by ? ` by <code>${t.reviewed_by}</code>` : ''}${reviewDate ? ` · ${reviewDate}` : ''}
-            ${t.review_note ? `<div style="margin-top:3px;color:var(--text-dim);">${t.review_note.slice(0, 60)}${t.review_note.length > 60 ? '…' : ''}</div>` : ''}
+            ${t.review_note ? `<div style="margin-top:3px;color:var(--text-muted);">${t.review_note.slice(0, 60)}${t.review_note.length > 60 ? '…' : ''}</div>` : ''}
           </div>`;
       }
 
@@ -1459,7 +1466,7 @@
       document.getElementById('boardLoadingOverlay').classList.remove('show');
     }
 
-    let EMPLOYEES_CACHE = null; 
+    let EMPLOYEES_CACHE = null;
     async function fetchEmployees() {
       if (EMPLOYEES_CACHE && EMPLOYEES_CACHE.length > 0) return EMPLOYEES_CACHE;
       try {
@@ -1656,9 +1663,9 @@
       if (!title) { showToast('Task title is required.'); return; }
       const btn = document.getElementById('createBtn');
       btn.disabled = true; btn.textContent = 'Creating...';
-      
+
       const isDaily = document.getElementById('tIsDaily').checked; // Get toggle state
-      
+
       try {
         const res = await fetch(API_URL, {
           method: 'POST',

@@ -19,29 +19,26 @@
     }
 
     :root {
-      --bg-base: #0A0A0B;
-      --glass: rgba(255, 255, 255, 0.045);
-      --glass-strong: rgba(255, 255, 255, 0.08);
-      --glass-border: rgba(255, 255, 255, 0.09);
-      --glass-blur: 20px;
-      --text-primary: #F4F4F5;
-      --text-muted: #A1A1AA;
-      --text-dim: #6B7280;
-      --accent-glow: #D4D9E6;
-      --success: #34D399;
-      --warning: #FBBF24;
-      --danger: #F87171;
-      --radius: 16px;
-      --radius-sm: 10px;
+      --bg-base: #F3F4F6;
+      --glass: #FFFFFF;
+      --glass-strong: #F9FAFB;
+      --glass-border: #E5E7EB;
+      --glass-blur: 0px;
+      --text-primary: #111827;
+      --text-muted: #6B7280;
+      --text-dim: #9CA3AF;
+      --accent: #7C3AED;
+      --accent-glow: #6D28D9;
+      --success: #10B981;
+      --warning: #D97706;
+      --danger: #EF4444;
+      --radius: 12px;
+      --radius-sm: 8px;
     }
 
     body {
       font-family: 'Inter', sans-serif;
       background: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% -10%, rgba(255, 255, 255, 0.05), transparent 45%),
-        radial-gradient(circle at 90% 0%, rgba(255, 255, 255, 0.03), transparent 40%);
-      background-attachment: fixed;
       color: var(--text-primary);
       min-height: 100vh;
       display: flex;
@@ -78,7 +75,6 @@
       height: 50px;
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur));
       border-radius: var(--radius-sm);
       align-items: center;
       padding: 0 16px;
@@ -86,6 +82,7 @@
       color: var(--text-muted);
       cursor: pointer;
       margin-bottom: 16px;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     @media (max-width: 768px) {
@@ -116,9 +113,9 @@
     }
 
     .btn-action {
-      background: var(--glass-strong);
+      background: var(--glass);
       border: 1px solid var(--glass-border);
-      color: #fff;
+      color: var(--text-primary);
       border-radius: var(--radius-sm);
       padding: 10px 18px;
       font-size: 14px;
@@ -127,15 +124,15 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      backdrop-filter: blur(var(--glass-blur));
       transition: background 0.18s, border-color 0.18s, transform 0.18s;
       white-space: nowrap;
       font-family: 'Inter', sans-serif;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     .btn-action:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.18);
+      background: var(--glass-strong);
+      border-color: #D1D5DB;
       transform: translateY(-1px);
     }
 
@@ -155,7 +152,7 @@
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
       padding: 3px;
-      backdrop-filter: blur(var(--glass-blur));
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     .view-toggle button {
@@ -172,8 +169,8 @@
     }
 
     .view-toggle button.active {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
+      background: #F3F4F6;
+      color: var(--text-primary);
     }
 
     .date-nav {
@@ -195,6 +192,7 @@
       align-items: center;
       justify-content: center;
       transition: background 0.15s;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     .date-nav button:hover {
@@ -236,6 +234,7 @@
       border: 1px solid var(--glass-border);
       padding: 5px 10px;
       border-radius: 20px;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     .legend-dot {
@@ -252,8 +251,7 @@
       border-radius: var(--radius);
       overflow-x: auto;
       width: 100%;
-      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
     }
 
     .roster-table {
@@ -263,7 +261,7 @@
     }
 
     .roster-table th {
-      background: rgba(255, 255, 255, 0.06);
+      background: #F9FAFB;
       color: var(--text-primary);
       padding: 10px 8px;
       font-weight: 600;
@@ -272,6 +270,7 @@
       font-size: 11.5px;
       position: sticky;
       top: 0;
+      border-bottom: 1px solid var(--glass-border);
     }
 
     .roster-table th.emp-col-header {
@@ -280,28 +279,32 @@
       position: sticky;
       left: 0;
       z-index: 3;
-      background: rgba(20, 20, 22, 0.96);
+      background: #F9FAFB;
       min-width: 160px;
     }
 
     .roster-table th .day-name {
       display: block;
-      color: var(--text-dim);
+      color: var(--text-muted);
       font-size: 9.5px;
       text-transform: uppercase;
       letter-spacing: 0.4px;
     }
 
     .roster-table th.is-today {
-      background: rgba(255, 255, 255, 0.1);
+      background: #EDE9FE;
     }
 
     .roster-table td {
       padding: 6px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      border-right: 1px solid rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--glass-border);
+      border-right: 1px solid var(--glass-border);
       text-align: center;
       vertical-align: middle;
+    }
+
+    .roster-table td:last-child {
+      border-right: none;
     }
 
     .roster-table td.emp-col {
@@ -310,12 +313,12 @@
       position: sticky;
       left: 0;
       z-index: 2;
-      background: rgba(14, 14, 16, 0.97);
+      background: #FFFFFF;
       white-space: nowrap;
     }
 
     .roster-table tr:hover td.emp-col {
-      background: rgba(24, 24, 27, 0.97);
+      background: #F9FAFB;
     }
 
     .emp-name-cell strong {
@@ -326,7 +329,7 @@
 
     .emp-name-cell span {
       font-size: 10.5px;
-      color: var(--text-dim);
+      color: var(--text-muted);
     }
 
     .shift-cell {
@@ -346,28 +349,26 @@
     }
 
     .shift-cell.is-assignable:hover {
-      filter: brightness(1.25);
+      filter: brightness(0.95);
       transform: scale(1.04);
     }
 
     .shift-cell.is-empty {
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px dashed rgba(255, 255, 255, 0.08);
-      color: var(--text-dim);
+      background: #F9FAFB;
+      border: 1px dashed #D1D5DB;
+      color: var(--text-muted);
     }
 
     .shift-cell.is-empty.is-assignable:hover {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.18);
+      background: #F3F4F6;
+      border-color: #9CA3AF;
     }
 
     /* Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.4);
       z-index: 1000;
       display: none;
       align-items: center;
@@ -376,14 +377,12 @@
     }
 
     .modal-card {
-      background: rgba(18, 18, 20, 0.85);
+      background: #FFFFFF;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
       max-width: 420px;
       width: 100%;
-      backdrop-filter: blur(28px) saturate(160%);
-      -webkit-backdrop-filter: blur(28px) saturate(160%);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
       max-height: 90vh;
       overflow-y: auto;
     }
@@ -409,7 +408,7 @@
       font-size: 12.5px;
       color: var(--text-muted);
       margin-bottom: 16px;
-      background: var(--glass);
+      background: #F9FAFB;
       border: 1px solid var(--glass-border);
       padding: 10px 12px;
       border-radius: var(--radius-sm);
@@ -433,14 +432,14 @@
       padding: 11px 14px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.03);
+      background: #F9FAFB;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
     }
 
     .shift-option:hover {
-      background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(255, 255, 255, 0.18);
+      background: #F3F4F6;
+      border-color: #D1D5DB;
     }
 
     .shift-option .so-name {
@@ -451,15 +450,15 @@
 
     .shift-option .so-time {
       font-size: 11.5px;
-      color: var(--text-dim);
+      color: var(--text-muted);
     }
 
     .btn-remove-assignment {
       width: 100%;
       padding: 10px;
-      background: rgba(248, 113, 113, 0.08);
-      border: 1px solid rgba(248, 113, 113, 0.2);
-      color: #FCA5A5;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
       border-radius: var(--radius-sm);
       font-size: 13px;
       font-weight: 600;
@@ -468,7 +467,7 @@
     }
 
     .btn-remove-assignment:hover {
-      background: rgba(248, 113, 113, 0.16);
+      background: #FEE2E2;
     }
 
     /* New shift template modal */
@@ -494,21 +493,22 @@
     }
 
     .form-group input {
-      background: rgba(255, 255, 255, 0.04);
+      background: #F9FAFB;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
-      color: #fff;
+      color: var(--text-primary);
       font-size: 14px;
       font-family: 'Inter', sans-serif;
       outline: none;
       width: 100%;
-      transition: border-color 0.18s, background 0.18s;
+      transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
     }
 
     .form-group input:focus {
-      border-color: rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
     }
 
     @media (max-width: 900px) {
@@ -520,9 +520,9 @@
     .btn-submit {
       width: 100%;
       padding: 12px;
-      background: var(--glass-strong);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
+      background: var(--accent);
+      border: 1px solid transparent;
+      color: #FFFFFF;
       border-radius: var(--radius-sm);
       font-size: 14px;
       font-weight: 600;
@@ -532,7 +532,7 @@
     }
 
     .btn-submit:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: var(--accent-glow);
       transform: translateY(-1px);
     }
 
@@ -608,7 +608,9 @@
       <div class="modal-header">
         <h3>📌 Assign Shift</h3>
         <button
-          style="background:none; border:none; color:var(--text-muted); font-size:22px; cursor:pointer; line-height:1; padding:8px; margin:-8px; border-radius:8px;"
+          style="background:none; border:none; color:var(--text-muted); font-size:22px; cursor:pointer; line-height:1; padding:8px; margin:-8px; border-radius:8px; transition: background 0.15s;"
+          onmouseover="this.style.background='#F3F4F6'; this.style.color='#111827'"
+          onmouseout="this.style.background='none'; this.style.color='var(--text-muted)'"
           onclick="toggleAssignModal(false)">×</button>
       </div>
       <div class="modal-body">
@@ -630,7 +632,9 @@
       <div class="modal-header">
         <h3>⚙️ Shift Templates</h3>
         <button
-          style="background:none; border:none; color:var(--text-muted); font-size:22px; cursor:pointer; line-height:1; padding:8px; margin:-8px; border-radius:8px;"
+          style="background:none; border:none; color:var(--text-muted); font-size:22px; cursor:pointer; line-height:1; padding:8px; margin:-8px; border-radius:8px; transition: background 0.15s;"
+          onmouseover="this.style.background='#F3F4F6'; this.style.color='#111827'"
+          onmouseout="this.style.background='none'; this.style.color='var(--text-muted)'"
           onclick="toggleShiftTemplateModal(false)">×</button>
       </div>
       <div class="modal-body">
@@ -675,12 +679,12 @@
 
     // Soft, distinguishable colors cycled per shift_id
     const SHIFT_COLOR_PALETTE = [
-      { bg: 'rgba(96,165,250,0.18)',  fg: '#93C5FD' },
-      { bg: 'rgba(52,211,153,0.18)',  fg: '#6EE7B7' },
-      { bg: 'rgba(251,191,36,0.18)',  fg: '#FCD34D' },
-      { bg: 'rgba(167,139,250,0.18)', fg: '#C4B5FD' },
-      { bg: 'rgba(244,114,182,0.18)', fg: '#F9A8D4' },
-      { bg: 'rgba(248,113,113,0.18)', fg: '#FCA5A5' },
+      { bg: '#EFF6FF', fg: '#1D4ED8' },
+      { bg: '#D1FAE5', fg: '#065F46' },
+      { bg: '#FEF3C7', fg: '#92400E' },
+      { bg: '#F5F3FF', fg: '#6D28D9' },
+      { bg: '#FCE7F3', fg: '#9D174D' },
+      { bg: '#FEF2F2', fg: '#991B1B' },
     ];
     let shiftColorMap = {};
 
@@ -815,7 +819,7 @@
     function renderLegend() {
       const legend = document.getElementById('shiftLegend');
       if (shiftTemplates.length === 0) {
-        legend.innerHTML = '<span style="font-size:12px; color:var(--text-dim);">No shift templates available.</span>';
+        legend.innerHTML = '<span style="font-size:12px; color:var(--text-muted);">No shift templates available.</span>';
         return;
       }
       legend.innerHTML = shiftTemplates.map(s => {
@@ -920,7 +924,7 @@
 
       const list = document.getElementById('shiftOptionList');
       if (shiftTemplates.length === 0) {
-        list.innerHTML = '<p style="font-size:13px; color:var(--text-dim);">No shift templates found. Please create one first from "Manage Shift Templates".</p>';
+        list.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">No shift templates found. Please create one first from "Manage Shift Templates".</p>';
       } else {
         list.innerHTML = shiftTemplates.map(s => `
           <div class="shift-option" onclick="assignShiftToCell('${s.shift_id}')">
@@ -992,7 +996,7 @@
     function renderExistingShiftsList() {
       const list = document.getElementById('existingShiftsList');
       if (shiftTemplates.length === 0) {
-        list.innerHTML = '<p style="font-size:13px; color:var(--text-dim);">No shift templates available.</p>';
+        list.innerHTML = '<p style="font-size:13px; color:var(--text-muted);">No shift templates available.</p>';
         return;
       }
       list.innerHTML = shiftTemplates.map(s => `

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -19,30 +19,26 @@
     }
 
     :root {
-      --bg-base: #0A0A0B;
-      --glass: rgba(255, 255, 255, 0.045);
-      --glass-strong: rgba(255, 255, 255, 0.08);
-      --glass-border: rgba(255, 255, 255, 0.09);
-      --glass-blur: 20px;
-      --text-primary: #F4F4F5;
-      --text-muted: #A1A1AA;
-      --text-dim: #6B7280;
-      --accent: #A8AFC4;
-      --accent-glow: #D4D9E6;
-      --success: #34D399;
-      --warning: #FBBF24;
-      --error: #F87171;
-      --radius: 16px;
-      --radius-sm: 10px;
+      --bg-base: #F3F4F6;
+      --glass: #FFFFFF;
+      --glass-strong: #F9FAFB;
+      --glass-border: #E5E7EB;
+      --glass-blur: 0px;
+      --text-primary: #111827;
+      --text-muted: #6B7280;
+      --text-dim: #9CA3AF;
+      --accent: #7C3AED;
+      --accent-glow: #6D28D9;
+      --success: #10B981;
+      --warning: #D97706;
+      --error: #EF4444;
+      --radius: 12px;
+      --radius-sm: 8px;
     }
 
     body {
       font-family: 'Inter', sans-serif;
       background: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% -10%, rgba(255, 255, 255, 0.05), transparent 45%),
-        radial-gradient(circle at 90% 0%, rgba(255, 255, 255, 0.03), transparent 40%);
-      background-attachment: fixed;
       color: var(--text-primary);
       min-height: 100vh;
       display: flex;
@@ -79,7 +75,6 @@
       height: 50px;
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur));
       border-radius: var(--radius-sm);
       align-items: center;
       padding: 0 16px;
@@ -87,6 +82,7 @@
       cursor: pointer;
       color: var(--text-muted);
       margin-bottom: 16px;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     @media (max-width: 768px) {
@@ -132,8 +128,6 @@
     .punch-engine-box {
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
       border-radius: var(--radius);
       padding: 24px;
       display: flex;
@@ -141,22 +135,22 @@
       justify-content: center;
       align-items: center;
       text-align: center;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .live-clock {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 32px;
       font-weight: 700;
-      color: var(--accent-glow);
+      color: var(--accent);
       margin: 10px 0 4px;
       letter-spacing: 1px;
     }
 
     .btn-punch {
-      background: var(--glass-strong);
-      color: #fff;
+      background: var(--glass);
+      color: var(--text-primary);
       border: 3px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur));
       border-radius: 50%;
       width: 120px;
       height: 120px;
@@ -168,22 +162,21 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: 0 0 24px rgba(255, 255, 255, 0.06);
-      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
       margin: 16px 0;
     }
 
     .btn-punch:hover {
       transform: scale(1.03);
-      box-shadow: 0 0 32px rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      background: var(--glass-strong);
+      border-color: #D1D5DB;
     }
 
     .filter-deck {
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 20px;
@@ -191,43 +184,45 @@
       gap: 12px;
       align-items: center;
       flex-wrap: wrap;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .input-date-picker,
     .dropdown-select {
-      background: rgba(255, 255, 255, 0.04);
+      background: #F9FAFB;
       border: 1px solid var(--glass-border);
-      color: #fff;
+      color: var(--text-primary);
       padding: 9px 12px;
       border-radius: var(--radius-sm);
       font-size: 13.5px;
       outline: none;
-      transition: border-color 0.18s, background 0.18s;
+      transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
     }
 
     .input-text-box {
-      background: rgba(255, 255, 255, 0.04);
+      background: #F9FAFB;
       border: 1px solid var(--glass-border);
-      color: #fff;
+      color: var(--text-primary);
       padding: 9px 14px;
       border-radius: var(--radius-sm);
       font-size: 13.5px;
       outline: none;
       flex: 1;
       min-width: 200px;
-      transition: border-color 0.18s, background 0.18s;
+      transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
     }
 
     .input-date-picker:focus,
     .dropdown-select:focus,
     .input-text-box:focus {
-      border-color: rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
     }
 
     select option {
-      background: #18181B;
-      color: #fff;
+      background: #FFFFFF;
+      color: var(--text-primary);
     }
 
     @media (max-width: 600px) {
@@ -253,11 +248,10 @@
     .table-container {
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
       border-radius: var(--radius);
       overflow-x: auto;
       width: 100%;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
     }
 
     .data-table {
@@ -269,16 +263,17 @@
     }
 
     .data-table th {
-      background: rgba(255, 255, 255, 0.06);
+      background: #F9FAFB;
       color: var(--text-primary);
       padding: 14px 16px;
       font-weight: 600;
       white-space: nowrap;
+      border-bottom: 1px solid var(--glass-border);
     }
 
     .data-table td {
       padding: 12px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--glass-border);
     }
 
     .data-table tr:last-child td {
@@ -286,11 +281,11 @@
     }
 
     .data-table tr:hover td {
-      background: rgba(255, 255, 255, 0.025);
+      background: #F9FAFB;
     }
 
     .data-table tr:nth-child(even) td {
-      background: rgba(255, 255, 255, 0.015);
+      background: #F9FAFB;
     }
 
     .status-badge {
@@ -302,15 +297,15 @@
     }
 
     .badge-present {
-      background: rgba(52, 211, 153, 0.12);
-      color: #6EE7B7;
-      border: 1px solid rgba(52, 211, 153, 0.2);
+      background: #D1FAE5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
     }
 
     .badge-absent {
-      background: rgba(248, 113, 113, 0.12);
-      color: #FCA5A5;
-      border: 1px solid rgba(248, 113, 113, 0.2);
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 1px solid #FECACA;
     }
 
     .pagination-bar {
@@ -326,12 +321,11 @@
 
     .btn-nav {
       background: var(--glass);
-      color: #fff;
+      color: var(--text-primary);
       border: 1px solid var(--glass-border);
       border-radius: 6px;
       padding: 6px 12px;
       cursor: pointer;
-      backdrop-filter: blur(var(--glass-blur));
       transition: background 0.18s;
     }
 
@@ -379,15 +373,15 @@
     /* Punch success flash */
     @keyframes punchFlash {
       0% {
-        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5);
       }
 
       70% {
-        box-shadow: 0 0 0 20px rgba(52, 211, 153, 0);
+        box-shadow: 0 0 0 20px rgba(16, 185, 129, 0);
       }
 
       100% {
-        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
       }
     }
 
@@ -400,21 +394,22 @@
       border: 1px solid var(--glass-border);
       border-radius: var(--radius);
       padding: 18px 20px;
-      backdrop-filter: blur(var(--glass-blur));
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
       user-select: none;
+      box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
 
     .summary-toggle-card:hover {
       transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.18);
+      border-color: #D1D5DB;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     }
 
     .summary-toggle-card.active {
-      border-color: var(--accent-glow);
+      border-color: var(--accent);
       background: var(--glass-strong);
-      box-shadow: 0 0 0 1px var(--accent-glow) inset;
+      box-shadow: 0 0 0 1px var(--accent) inset;
     }
   </style>
 </head>
@@ -434,7 +429,7 @@
       </div>
       <div style="text-align:right; line-height:1.4;">
         <div id="livePortalTimeClock"
-          style="font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:700; color:var(--accent-glow);">
+          style="font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:700; color:var(--accent);">
           --:--</div>
         <div id="livePortalDateDisplay" style="font-size:12px; color:var(--text-muted);">--</div>
       </div>
@@ -444,26 +439,26 @@
     <div id="todaySummaryRow" style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:20px;">
       <div id="cardPresent" class="summary-toggle-card active" onclick="selectSummaryView('present')">
         <div
-          style="font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">
+          style="font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px; font-weight:600;">
           Total Present Today</div>
         <div id="summaryPresent"
-          style="font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; color:#34D399;">—</div>
+          style="font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; color:var(--success);">—</div>
         <div style="font-size:12px; color:var(--text-muted); margin-top:3px;" id="summaryDate">—</div>
       </div>
       <div id="cardAbsent" class="summary-toggle-card" onclick="selectSummaryView('absent')">
         <div
-          style="font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">
+          style="font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px; font-weight:600;">
           Absent Today</div>
         <div id="summaryAbsent"
-          style="font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; color:#F87171;">—</div>
+          style="font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; color:var(--error);">—</div>
         <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">Not punched in</div>
       </div>
       <div id="cardOut" class="summary-toggle-card" onclick="selectSummaryView('out')">
         <div
-          style="font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">
+          style="font-size:11px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px; font-weight:600;">
           Punched Out</div>
         <div id="summaryOut"
-          style="font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; color:var(--accent-glow);">—
+          style="font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; color:var(--accent);">—
         </div>
         <div style="font-size:12px; color:var(--text-muted); margin-top:3px;">Completed today</div>
       </div>
@@ -471,18 +466,18 @@
 
     <!-- Today's Detail List — toggles based on which summary card is selected -->
     <div
-      style="background:var(--glass); border:1px solid var(--glass-border); border-radius:var(--radius); padding:18px 20px; margin-bottom:20px; backdrop-filter:blur(var(--glass-blur));">
+      style="background:var(--glass); border:1px solid var(--glass-border); border-radius:var(--radius); padding:18px 20px; margin-bottom:20px; box-shadow: 0 1px 3px 0 rgba(0,0,0,0.1);">
       <div
         style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
         <div id="summaryListTitle"
-          style="font-family:'Space Grotesk',sans-serif; font-size:15px; font-weight:600; color:var(--accent-glow);">
+          style="font-family:'Space Grotesk',sans-serif; font-size:15px; font-weight:600; color:var(--accent);">
           📋 Present Today</div>
         <button onclick="loadTodaySummary()"
-          style="background:var(--glass-strong); border:1px solid var(--glass-border); color:#fff; border-radius:8px; padding:6px 14px; font-size:12px; cursor:pointer;">↻
+          style="background:var(--glass); border:1px solid var(--glass-border); color:var(--text-primary); border-radius:8px; padding:6px 14px; font-size:12px; cursor:pointer; font-weight: 500;">↻
           Refresh</button>
       </div>
       <div id="todayPunchList" style="display:flex; flex-direction:column; gap:8px;">
-        <div style="text-align:center; color:var(--text-dim); font-size:13px; padding:20px;">Load ho raha hai...</div>
+        <div style="text-align:center; color:var(--text-muted); font-size:13px; padding:20px;">Load ho raha hai...</div>
       </div>
     </div>
 
@@ -492,7 +487,7 @@
         oninput="triggerLogSearch()" style="max-width:220px;" />
       <input type="date" id="filterDate" class="input-date-picker" onchange="triggerLogSearch()" />
       <button onclick="CURRENT_PAGE_TRACKER=1; loadAttendanceMasterLogs();"
-        style="background:var(--glass-strong); border:1px solid var(--glass-border); color:#fff; border-radius:var(--radius-sm); padding:9px 16px; font-size:13px; cursor:pointer;">Refresh</button>
+        style="background:var(--glass); border:1px solid var(--glass-border); color:var(--text-primary); border-radius:var(--radius-sm); padding:9px 16px; font-size:13px; cursor:pointer; font-weight: 500;">Refresh</button>
     </div>
 
     <div class="table-container">
@@ -509,7 +504,7 @@
         </thead>
         <tbody id="attendanceLogsContainer">
           <tr>
-            <td colspan="6" style="padding: 32px; text-align: center; color: var(--text-dim);">Logs stream structure
+            <td colspan="6" style="padding: 32px; text-align: center; color: var(--text-muted);">Logs stream structure
               updating... Please wait.</td>
           </tr>
         </tbody>
@@ -669,7 +664,7 @@
           document.getElementById('scannerStatusMsg').textContent = '✅ ' + msg;
           // Flash animation on scanner box
           const video = document.getElementById('qrVideo');
-          video.style.borderColor = 'rgba(52,211,153,0.8)';
+          video.style.borderColor = 'rgba(16, 185, 129, 0.8)';
           setTimeout(() => { video.style.borderColor = ''; }, 1200);
           loadAttendanceMasterLogs();
         } else {
@@ -724,7 +719,7 @@
         renderSummaryList(CURRENT_SUMMARY_VIEW);
 
       } catch (err) {
-        document.getElementById('todayPunchList').innerHTML = '<div style="text-align:center; color:#F87171; font-size:13px; padding:20px;">Failed to load. Please check your network connection.</div>';
+        document.getElementById('todayPunchList').innerHTML = '<div style="text-align:center; color:var(--error); font-size:13px; padding:20px;">Failed to load. Please check your network connection.</div>';
       }
     }
 
@@ -766,11 +761,11 @@
         titleEl.textContent = '🔴 Absent Today';
         const absentEmployees = activeEmployees.filter(emp => !presentEmails.has(String(emp.email || '').toLowerCase()));
         listEl.innerHTML = absentEmployees.length === 0
-          ? '<div style="text-align:center; color:var(--text-dim); font-size:13px; padding:20px;">Everyone is present today 🎉</div>'
+          ? '<div style="text-align:center; color:var(--text-muted); font-size:13px; padding:20px;">Everyone is present today 🎉</div>'
           : absentEmployees.map(emp => `
-            <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:rgba(255,255,255,0.025); border-radius:10px; border:1px solid rgba(255,255,255,0.05); flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:#F9FAFB; border-radius:10px; border:1px solid var(--glass-border); flex-wrap:wrap; gap:8px;">
               <div style="display:flex; align-items:center; gap:10px;">
-                <div style="width:36px; height:36px; border-radius:50%; background:rgba(248,113,113,0.12); border:1px solid rgba(248,113,113,0.2); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#FCA5A5; flex-shrink:0;">
+                <div style="width:36px; height:36px; border-radius:50%; background:#FEF2F2; border:1px solid #FECACA; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#991B1B; flex-shrink:0;">
                   ${(emp.emp_id || '?').slice(-2)}
                 </div>
                 <div>
@@ -778,25 +773,25 @@
                   <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">${emp.emp_id || ''} · ${emp.branch_id || ''}</div>
                 </div>
               </div>
-              <span style="font-size:11.5px; color:#F87171; font-weight:600;">Not punched in</span>
+              <span style="font-size:11.5px; color:var(--error); font-weight:600;">Not punched in</span>
             </div>`).join('');
         return;
       }
 
       if (items.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center; color:var(--text-dim); font-size:13px; padding:20px;">${emptyMsg}</div>`;
+        listEl.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:13px; padding:20px;">${emptyMsg}</div>`;
         return;
       }
 
       listEl.innerHTML = items.map(l => {
         const inT = l['In-Time'] ? fmt12Hr(l['In-Time']) : '—';
         const outT = l['Out-Time'] && String(l['Out-Time']).trim() ? fmt12Hr(l['Out-Time']) : 'Still In';
-        const outColor = outT === 'Still In' ? '#A1A1AA' : '#FCA5A5';
+        const outColor = outT === 'Still In' ? 'var(--text-muted)' : 'var(--error)';
         const name = l['Name'] || employeeName(l['Email']);
         return `
-          <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:rgba(255,255,255,0.025); border-radius:10px; border:1px solid rgba(255,255,255,0.05); flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:#F9FAFB; border-radius:10px; border:1px solid var(--glass-border); flex-wrap:wrap; gap:8px;">
             <div style="display:flex; align-items:center; gap:10px;">
-              <div style="width:36px; height:36px; border-radius:50%; background:rgba(52,211,153,0.12); border:1px solid rgba(52,211,153,0.2); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#6EE7B7; flex-shrink:0;">
+              <div style="width:36px; height:36px; border-radius:50%; background:#D1FAE5; border:1px solid #A7F3D0; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:#065F46; flex-shrink:0;">
                 ${(name || '?').slice(0, 2).toUpperCase()}
               </div>
               <div>
@@ -806,11 +801,11 @@
             </div>
             <div style="display:flex; gap:18px; align-items:center;">
               <div style="text-align:center;">
-                <div style="font-size:10px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.4px;">IN</div>
-                <div style="font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:700; color:#6EE7B7;">${inT}</div>
+                <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.4px; font-weight:600;">IN</div>
+                <div style="font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:700; color:var(--success);">${inT}</div>
               </div>
               <div style="text-align:center;">
-                <div style="font-size:10px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.4px;">OUT</div>
+                <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.4px; font-weight:600;">OUT</div>
                 <div style="font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:700; color:${outColor};">${outT}</div>
               </div>
             </div>
@@ -865,19 +860,19 @@
     function renderAttendanceRowsMatrix(logsArray) {
       const container = document.getElementById('attendanceLogsContainer');
       if (!logsArray || logsArray.length === 0) {
-        container.innerHTML = `<tr><td colspan="6" style="padding:24px; text-align:center; color:var(--text-dim);">No logs found for this filter.</td></tr>`;
+        container.innerHTML = `<tr><td colspan="6" style="padding:24px; text-align:center; color:var(--text-muted);">No logs found for this filter.</td></tr>`;
         return;
       }
       container.innerHTML = logsArray.map(log => {
         const formattedDate = log['Date'] ? new Date(log['Date']).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '—';
         return `
         <tr>
-          <td><strong style="color:var(--accent-glow);">${log['Name'] || '—'}</strong></td>
+          <td><strong style="color:var(--accent);">${log['Name'] || '—'}</strong></td>
           <td>${log['Phone'] || '—'}</td>
           <td>${log['Email'] || '—'}</td>
           <td>${formattedDate}</td>
-          <td style="color:#6EE7B7; font-weight:500;">⏱️ ${formatTime12Hour(log['In-Time'])}</td>
-          <td style="color:#FCA5A5; font-weight:500;">⏱️ ${log['Out-Time'] ? formatTime12Hour(log['Out-Time']) : 'Still In'}</td>
+          <td style="color:var(--success); font-weight:500;">⏱️ ${formatTime12Hour(log['In-Time'])}</td>
+          <td style="color:var(--error); font-weight:500;">⏱️ ${log['Out-Time'] ? formatTime12Hour(log['Out-Time']) : 'Still In'}</td>
         </tr>`;
       }).join('');
     }
