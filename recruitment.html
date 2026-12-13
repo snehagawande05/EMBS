@@ -814,6 +814,65 @@
       margin-bottom: 20px;
       box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
     }
+        /* ── Spacing fix ── */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    /* Page sidebar se chipke nahi */
+    body .main-workspace {
+      padding: 24px 28px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    /* Desktop par Menu bar chhupao */
+    body .mobile-nav-bar { display: none; }
+
+    /* Header: title left, Refresh right */
+    .header-block {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .title-area h1 { font-size: 24px; margin: 0; }
+    .title-area p { font-size: 13.5px; color: var(--text-muted); margin: 4px 0 0; }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Naam, Details, Stage, Action ke beech medium gap */
+    .candidates-table th:nth-child(-n+3),
+    .candidates-table td:nth-child(-n+3):not(.table-empty-hint) {
+      width: 1%;
+      white-space: nowrap;
+      padding-right: 56px;
+    }
+    .row-name-block { min-width: 200px; }
+
+    @media (max-width: 768px) {
+      body .main-workspace { padding: 14px; }
+      body .mobile-nav-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        margin-bottom: 14px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .candidates-table th:nth-child(-n+3),
+      .candidates-table td:nth-child(-n+3):not(.table-empty-hint) { padding-right: 20px; }
+    }
   </style>
 </head>
 
