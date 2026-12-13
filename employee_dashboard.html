@@ -817,8 +817,8 @@
         <span class="lg-wo"><i></i>WO • Week Off</span>
         <span class="lg-ph"><i></i>PH • Holiday</span>
         <span class="lg-al"><i></i>AL • Appr. Leave</span>
-        <span class="lg-late"><i></i>Late +Xm</span>
-        <span class="lg-early"><i></i>Early -Xm</span>
+         <span class="lg-late"><i></i>Late +Xh Xm</span>
+<span class="lg-early"><i></i>Early -Xh Xm</span>
         <span class="lg-hd"><i></i>HD • Half Day</span>
         <span class="lg-ab"><i></i>AB • Absent/LOP</span>
       </div>
@@ -1741,7 +1741,11 @@
       return String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
     }
     function clockHHMM(t) { const m = timeToMinutes(t); return m === null ? '' : minToHHMM(m); }
-
+function fmtDur(min) {
+  const h = Math.floor(min / 60), m = min % 60;
+  if (!h) return `${m}m`;
+  return m ? `${h}h ${m}m` : `${h}h`;
+}
     function setCalFilter(f) {
       CAL_FILTER = f;
       document.querySelectorAll('#calFilters .cd-chip').forEach(c => c.classList.toggle('active', c.dataset.filter === f));
@@ -1872,8 +1876,8 @@
             tone = 'hd'; cat = 'flags'; badge = 'HD'; mid = clockHHMM(inT); deduct = '-0.5d'; bottom = deduct; statusLabel = 'Half Day'; cntHalf++;
           } else if (status === 'irregular') {
             cat = 'flags'; mid = clockHHMM(inT); cntIrregular++; statusLabel = 'Irregular Timing';
-            if (lateFlag) { tone = 'late'; badge = `Late +${lateMin}m`; bottom = earlyFlag ? 'Late In • Early Out' : 'Late In'; }
-            else if (earlyFlag) { tone = 'early'; badge = `Early -${earlyMin}m`; bottom = 'Early Out'; }
+             if (lateFlag) { tone = 'late'; badge = `Late +${fmtDur(lateMin)}`; bottom = earlyFlag ? 'Late In • Early Out' : 'Late In'; }
+else if (earlyFlag) { tone = 'early'; badge = `Early -${fmtDur(earlyMin)}`; bottom = 'Early Out'; }
             else { tone = 'early'; badge = 'No Out'; bottom = 'Missed Punch'; }
             if (Math.max(lateFlag ? lateMin : 0, earlyFlag ? earlyMin : 0) > CAL_DEDUCT_AFTER_MIN) { deduct = '-0.25d'; bottom = deduct; }
           } else if (status === 'absent') {
