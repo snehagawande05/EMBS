@@ -2,7 +2,7 @@
 // Codeline.AI EBMS - Central System Core Manager
 // File: app.js
 // ============================================================
-const API_URL = 'https://script.google.com/macros/s/AKfycbxwIu874IZvX-7Lsp2yJ7vBYLMsFT3-_8A8xAL5z6OMeWvalR19EUxv2FfqJtpUYcJUpA/exec';
+// NOTE: API_URL is defined in config.js (load config.js before app.js)
  // ============================================================
 // GLOBAL PAGE LOADER — full-screen overlay
 //

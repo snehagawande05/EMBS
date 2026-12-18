@@ -85,7 +85,7 @@
       const timer = setTimeout(() => done(null), 8000);
       window.addEventListener('message', onMsg);
       frame.style.display = 'none';
-      frame.srcdoc = '<script src="app.js"><\/script><script>var d={};try{d={token:AppSession.getToken(),emp:(AppSession.getUser()||{}).employee_id}}catch(e){}parent.postMessage(d,"*")<\/script>';
+      frame.srcdoc = '<script src="config.js"><\/script><script src="app.js"><\/script><script>var d={};try{d={token:AppSession.getToken(),emp:(AppSession.getUser()||{}).employee_id}}catch(e){}parent.postMessage(d,"*")<\/script>';
       document.body.appendChild(frame);
     });
   }
