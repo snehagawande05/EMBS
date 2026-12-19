@@ -10,19 +10,19 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg-base:      #000000;
-      --card-bg:      #131318;
-      --card-bg-2:    #17171E;
-      --glass-border: rgba(255,255,255,0.09);
-      --glass-border-strong: rgba(255,255,255,0.16);
-      --text-primary: #F5F5F7;
-      --text-muted:   #9C9CA8;
-      --text-dim:     #5C5C68;
-      --accent-a:     #67E8F9;
+      --bg-base:      #F3F4F6;
+      --card-bg:      #FFFFFF;
+      --card-bg-2:    #F9FAFB;
+      --glass-border: #E5E7EB;
+      --glass-border-strong: #D1D5DB;
+      --text-primary: #111827;
+      --text-muted:   #6B7280;
+      --text-dim:     #9CA3AF;
+      --accent-a:     #7C3AED;
       --accent-b:     #A78BFA;
-      --accent-grad:  linear-gradient(100deg, var(--accent-a), var(--accent-b));
-      --error:        #FB7185;
-      --success:      #34D399;
+      --accent-grad:  linear-gradient(100deg, #7C3AED, #A78BFA);
+      --error:        #EF4444;
+      --success:      #10B981;
       --radius:       24px;
       --radius-sm:    12px;
       --mono: 'JetBrains Mono', monospace;
@@ -320,6 +320,54 @@
       border-radius: 8px; padding: 6px 12px; display: inline-block;
     }
     .status-card .submit-btn { margin-top: 22px; }
+
+    /* ============================================================
+       LIGHT THEME OVERRIDES (white + purple, matches dashboard)
+       ============================================================ */
+    .progress-shell,
+    .form-shell { background: var(--glass-border); }
+    .progress-card { background: rgba(255,255,255,0.92); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .form-card { box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 8px 24px rgba(17,24,39,0.05); }
+    .step-item.is-done .step-dot { color: #FFFFFF; }
+    .progress-bar-track { background: #E5E7EB; }
+    .field-group label { color: #374151; }
+    .field-group input[type="text"],
+    .field-group input[type="tel"],
+    .field-group input[type="email"],
+    .field-group input[type="date"],
+    .field-group select,
+    .field-group textarea { background: #F9FAFB; }
+    .field-group select option { background: #FFFFFF; color: #111827; }
+    .field-group input::placeholder,
+    .field-group textarea::placeholder { color: #9CA3AF; }
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.12);
+    }
+    .field-group input[type="date"] { color-scheme: light; }
+    .field-group select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7' fill='none'%3E%3Cpath d='M1 1L5.5 6L10 1' stroke='%236B7280' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+    .dropzone:hover { border-color: rgba(124,58,237,0.5); background: #F5F3FF; }
+    .dropzone.is-dragover { border-color: var(--accent-a); background: #EDE9FE; }
+    .dropzone.has-file { border-color: rgba(16,185,129,0.5); }
+    .dz-icon { background: #FFFFFF; }
+    .submit-btn {
+      background: var(--accent-a);
+      color: #FFFFFF;
+      box-shadow: none;
+    }
+    .submit-btn:hover:not(:disabled) {
+      background: #6D28D9;
+      box-shadow: 0 8px 22px rgba(124,58,237,0.25);
+    }
+    .status-overlay { background: rgba(17,24,39,0.45); }
+    .status-card { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+    .status-icon.success { background: #ECFDF5; border-color: #A7F3D0; }
+    .status-icon.error { background: #FEF2F2; border-color: #FECACA; }
+    .status-id { background: #F5F3FF; border-color: #DDD6FE; }
   </style>
 </head>
 <body>
@@ -566,7 +614,6 @@
     // ============================================================
     // CONFIG
     // ============================================================
-    
     const MIN_FILE_BYTES = 300 * 1024;
     const MAX_FILE_BYTES = 4 * 1024 * 1024;
 
