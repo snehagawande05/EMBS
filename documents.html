@@ -356,13 +356,15 @@
       cursor: not-allowed;
     }
 
-    /* Document viewer modal */
+    /* ============================================
+       Document viewer modal — WHITE theme
+       ============================================ */
     .viewer-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       z-index: 2000;
       display: none;
       align-items: center;
@@ -371,53 +373,69 @@
     }
 
     .viewer-card {
-      background: rgba(14, 14, 16, 0.85);
-      border: 1px solid var(--glass-border);
+      background: #FFFFFF;
+      border: 1px solid #E4E4E7;
       border-radius: var(--radius);
-      max-width: 660px;
+      max-width: 700px;
       width: 100%;
-      backdrop-filter: blur(28px) saturate(160%);
-      -webkit-backdrop-filter: blur(28px) saturate(160%);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
       max-height: 90vh;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
     }
 
     .viewer-header {
       padding: 16px 22px;
-      border-bottom: 1px solid var(--glass-border);
+      border-bottom: 1px solid #E4E4E7;
+      background: #FFFFFF;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-shrink: 0;
     }
 
-    .viewer-header h3 {
+    .viewer-card .viewer-header h3 {
       font-family: 'Space Grotesk', sans-serif;
       font-size: 15px;
       font-weight: 700;
-      color: var(--text-primary);
+      color: #18181B !important;
+    }
+
+    .viewer-close {
+      background: none;
+      border: none;
+      color: #71717A;
+      font-size: 24px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 4px;
+      transition: color 0.15s;
+    }
+
+    .viewer-close:hover {
+      color: #18181B;
     }
 
     .viewer-body {
-      margin: 16px 20px;
-      padding: 20px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid var(--glass-border);
+      margin: 18px 22px;
+      padding: 28px 30px;
+      background: #FFFFFF;
+      border: 1px solid #E4E4E7;
       border-radius: var(--radius-sm);
-      color: #D4D4D8;
-      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      color: #18181B;
+      font-family: 'Courier New', 'SF Mono', monospace;
       white-space: pre-wrap;
-      font-size: 13px;
-      line-height: 1.7;
+      font-size: 13.5px;
+      line-height: 1.75;
       overflow-y: auto;
       flex: 1;
     }
 
     .viewer-footer {
       padding: 14px 22px;
-      border-top: 1px solid var(--glass-border);
+      border-top: 1px solid #E4E4E7;
+      background: #FAFAFA;
       display: flex;
       justify-content: flex-end;
       gap: 10px;
@@ -425,9 +443,9 @@
     }
 
     .btn-print {
-      background: var(--glass-strong);
-      border: 1px solid var(--glass-border);
-      color: var(--text-primary);
+      background: #18181B;
+      border: 1px solid #18181B;
+      color: #FFFFFF;
       border-radius: var(--radius-sm);
       padding: 8px 16px;
       font-size: 13px;
@@ -438,7 +456,23 @@
     }
 
     .btn-print:hover {
-      background: rgba(255, 255, 255, 0.13);
+      background: #3F3F46;
+      border-color: #3F3F46;
+    }
+
+    .viewer-footer .btn-nav {
+      background: #FFFFFF;
+      border: 1px solid #D4D4D8;
+      color: #3F3F46;
+      border-radius: var(--radius-sm);
+      padding: 8px 16px;
+      font-weight: 600;
+      backdrop-filter: none;
+    }
+
+    .viewer-footer .btn-nav:hover:not(:disabled) {
+      background: #F4F4F5;
+      color: #18181B;
     }
 
     code {
@@ -450,86 +484,6 @@
       padding: 2px 6px;
       color: var(--text-muted);
     }
-    /* ===== LIGHT THEME OVERRIDES ===== */
-:root {
-  --bg-base: #F4F5F7;
-  --glass: #FFFFFF;
-  --glass-strong: #F3F4F6;
-  --glass-border: #E5E7EB;
-  --text-primary: #111827;
-  --text-muted: #6B7280;
-  --text-dim: #9CA3AF;
-}
-
-body {
-  background: var(--bg-base);
-  background-image: none;
-}
-
-.generation-box,
-.table-container,
-.mobile-nav-bar {
-  box-shadow: 0 1px 3px rgba(17, 24, 39, 0.08);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  border-color: #111827;
-  background: #FFFFFF;
-}
-
-.form-group select option {
-  background: #FFFFFF;
-  color: #111827;
-}
-
-.btn-generate {
-  background: #111827;
-  color: #FFFFFF;
-}
-
-.btn-generate:hover:not(:disabled) {
-  background: #000000;
-}
-
-.data-table th {
-  background: #F3F4F6;
-}
-
-.data-table td {
-  border-bottom: 1px solid #F3F4F6;
-}
-
-.data-table tr:hover td {
-  background: #F9FAFB;
-}
-
-.btn-preview:hover {
-  border-color: #9CA3AF;
-}
-
-.btn-print:hover {
-  background: #E5E7EB;
-}
-
-.viewer-overlay {
-  background: rgba(17, 24, 39, 0.45);
-}
-
-.viewer-card {
-  background: #FFFFFF;
-  box-shadow: 0 28px 70px rgba(17, 24, 39, 0.25);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.viewer-body {
-  background: #F9FAFB;
-  color: #374151;
-}
   </style>
 </head>
 
@@ -561,12 +515,13 @@ body {
           </div>
           <div class="form-group">
             <label>Letter Type *</label>
-            <select id="docTemplateType" required>
+            <select id="docTemplateType" required onchange="renderLetterTypeFields()">
               <option value="Offer Letter">Offer Letter</option>
               <option value="Appointment Letter">Appointment Letter</option>
               <option value="Warning Letter">Warning Letter</option>
             </select>
           </div>
+          <div id="dynamicLetterFields"></div>
           <div class="form-group">
             <label>Custom Notes (Optional)</label>
             <textarea id="docCustomNotes" placeholder=" Write additional clauses or notes...."></textarea>
@@ -618,9 +573,7 @@ body {
     <div class="viewer-card">
       <div class="viewer-header">
         <h3 id="viewerHeaderDocTitle">📄 Document Preview</h3>
-        <button
-          style="background:none; border:none; color:var(--text-muted); font-size:22px; cursor:pointer; line-height:1;"
-          onclick="closeDocumentLiveViewerPopup()">×</button>
+        <button class="viewer-close" onclick="closeDocumentLiveViewerPopup()">×</button>
       </div>
       <div class="viewer-body" id="viewerContainerTextPlaneBody">Loading...</div>
       <div class="viewer-footer">
@@ -640,7 +593,83 @@ body {
     let TOTAL_PAGES_LIMIT = 1;
     let LOCAL_CACHED_ARCHIVE_DATA_MATRIX_ARRAY = [];
 
-    document.addEventListener('DOMContentLoaded', () => { downloadGeneratedDocumentsArchive(); });
+    // ---- Letter type wise form fields ----
+    const SALUTATION = { key: 'salutation', label: 'Salutation', type: 'select', options: ['Mr.', 'Ms.', 'Mrs.', 'Dr.'] };
+    const REF_SERIAL = { key: 'ref_serial', label: 'Ref Serial No.', type: 'text', placeholder: 'e.g. 012' };
+
+    const LETTER_FIELDS = {
+      'Offer Letter': [
+        SALUTATION,
+        { key: 'position', label: 'Position', type: 'text', placeholder: 'e.g. Software Developer' },
+        { key: 'remuneration', label: 'Monthly Remuneration (Stipend)', type: 'text', placeholder: 'e.g. ₹15,000' },
+        { key: 'join_by', label: 'Join By Date', type: 'date' },
+        { key: 'probation_months', label: 'Probation (months)', type: 'number', placeholder: 'e.g. 3', min: 0 },
+        { key: 'mobile', label: 'Mobile', type: 'tel', placeholder: 'e.g. 98XXXXXXXX' },
+        { key: 'email', label: 'Email', type: 'email', placeholder: 'name@example.com' },
+        REF_SERIAL
+      ],
+      'Appointment Letter': [
+        SALUTATION,
+        { key: 'designation', label: 'Designation', type: 'text', placeholder: 'e.g. Software Developer' },
+        { key: 'joining_date', label: 'Date of Joining', type: 'date' },
+        { key: 'employment_type', label: 'Employment Type', type: 'select', options: ['Full-time', 'Part-time', 'Intern', 'Contract'] },
+        { key: 'probation_months', label: 'Probation (months)', type: 'number', placeholder: 'e.g. 3', min: 0 },
+        { key: 'salary', label: 'Monthly Salary / Stipend', type: 'text', placeholder: 'e.g. ₹25,000' },
+        { key: 'work_location', label: 'Work Location', type: 'text', value: 'Nagpur' },
+        { key: 'working_hours', label: 'Working Hours', type: 'text', value: '10:00 AM to 7:00 PM (Mon-Fri), 10:00 AM to 5:00 PM (Sat)' },
+        { key: 'notice_period', label: 'Notice Period', type: 'text', placeholder: 'e.g. 30 days' },
+        { key: 'reporting_to', label: 'Reporting To', type: 'text', placeholder: 'e.g. Team Lead name' },
+        REF_SERIAL
+      ],
+      'Warning Letter': [
+        SALUTATION,
+        { key: 'warning_level', label: 'Warning Level', type: 'select', options: ['1st Warning', '2nd Warning', 'Final Warning'] },
+        { key: 'reason', label: 'Reason', type: 'select', options: ['Late coming', 'Absenteeism', 'Performance', 'Misconduct', 'Policy violation'] },
+        { key: 'incident_date', label: 'Incident Date', type: 'date' },
+        { key: 'incident_details', label: 'Incident Details', type: 'textarea', placeholder: 'What happened...' },
+        { key: 'previous_warning', label: 'Previous Warning (Optional)', type: 'text', placeholder: 'e.g. 1st warning issued on 10 Oct 2026', optional: true },
+        { key: 'expected_improvement', label: 'Expected Improvement', type: 'textarea', placeholder: 'What should improve...' },
+        { key: 'reply_deadline_days', label: 'Reply Deadline (days)', type: 'number', placeholder: 'e.g. 3', min: 1 },
+        REF_SERIAL
+      ]
+    };
+
+    function escAttr(v) {
+      return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    }
+
+    function renderLetterTypeFields() {
+      const type = document.getElementById('docTemplateType').value;
+      const fields = LETTER_FIELDS[type] || [];
+      document.getElementById('dynamicLetterFields').innerHTML = fields.map(f => {
+        const id = 'lf_' + f.key;
+        const req = f.optional ? '' : 'required';
+        let control;
+        if (f.type === 'select') {
+          control = `<select id="${id}" ${req}>${f.options.map(o => `<option value="${escAttr(o)}">${escAttr(o)}</option>`).join('')}</select>`;
+        } else if (f.type === 'textarea') {
+          control = `<textarea id="${id}" ${req} placeholder="${escAttr(f.placeholder)}"></textarea>`;
+        } else {
+          control = `<input type="${f.type}" id="${id}" ${req} value="${escAttr(f.value)}" placeholder="${escAttr(f.placeholder)}" ${f.min != null ? `min="${f.min}"` : ''} />`;
+        }
+        return `<div class="form-group"><label>${escAttr(f.label)}${f.optional ? '' : ' *'}</label>${control}</div>`;
+      }).join('');
+    }
+
+    function collectLetterFields() {
+      const type = document.getElementById('docTemplateType').value;
+      const out = {};
+      (LETTER_FIELDS[type] || []).forEach(f => {
+        const el = document.getElementById('lf_' + f.key);
+        out[f.key] = el ? el.value.trim() : '';
+      });
+      return out;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderLetterTypeFields();
+      downloadGeneratedDocumentsArchive();
+    });
 
     function closeDocumentLiveViewerPopup() {
       document.getElementById('documentTextContentLiveViewerOverlay').style.display = 'none';
@@ -713,7 +742,8 @@ body {
         action: 'generateDocument',
         emp_id: document.getElementById('docEmpId').value.trim(),
         doc_type: document.getElementById('docTemplateType').value,
-        custom_notes: document.getElementById('docCustomNotes').value
+        custom_notes: document.getElementById('docCustomNotes').value,
+        ...collectLetterFields()
       };
 
       try {
@@ -722,6 +752,7 @@ body {
         if (output.status === 'success') {
           showToast('Document generated successfully!');
           document.getElementById('documentGenerationFormNode').reset();
+          renderLetterTypeFields();
           CURRENT_PAGE_TRACKER = 1;
           downloadGeneratedDocumentsArchive();
         } else { showToast(output.message || 'Error in generation.'); }
@@ -742,8 +773,9 @@ body {
 
     function executePrintSimulationDocBlock() {
       const text = document.getElementById('viewerContainerTextPlaneBody').textContent;
+      const safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const win = window.open('', '_blank');
-      win.document.write(`<html><head><title>Document — Codeline.AI</title><style>body{font-family:monospace;padding:40px;white-space:pre-wrap;line-height:1.7;color:#000;font-size:14px;}</style></head><body>${text}</body></html>`);
+      win.document.write(`<html><head><title>Document — Codeline.AI</title><style>body{font-family:'Courier New',monospace;padding:40px;white-space:pre-wrap;line-height:1.7;color:#000;background:#fff;font-size:14px;}</style></head><body>${safe}</body></html>`);
       win.document.close();
       win.print();
     }
