@@ -432,6 +432,12 @@
       flex: 1;
     }
 
+    .viewer-body.html-doc {
+      white-space: normal;
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 0;
+    }
+
     .viewer-footer {
       padding: 14px 22px;
       border-top: 1px solid #E4E4E7;
@@ -767,15 +773,30 @@
       const doc = LOCAL_CACHED_ARCHIVE_DATA_MATRIX_ARRAY[idx];
       if (!doc) return;
       document.getElementById('viewerHeaderDocTitle').textContent = `📄 ${doc.doc_type} — [${doc.doc_id}]`;
-      document.getElementById('viewerContainerTextPlaneBody').textContent = doc.content || 'Content is not available.';
+      const body = document.getElementById('viewerContainerTextPlaneBody');
+      const content = doc.content || 'Content is not available.';
+      // New letters are generated as HTML (letterhead layout); old ones are plain text
+      if (/^\s*<div/i.test(content)) {
+        body.classList.add('html-doc');
+        body.innerHTML = content;
+      } else {
+        body.classList.remove('html-doc');
+        body.textContent = content;
+      }
       document.getElementById('documentTextContentLiveViewerOverlay').style.display = 'flex';
     }
 
     function executePrintSimulationDocBlock() {
-      const text = document.getElementById('viewerContainerTextPlaneBody').textContent;
-      const safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const body = document.getElementById('viewerContainerTextPlaneBody');
+      const isHtml = body.classList.contains('html-doc');
+      const inner = isHtml
+        ? body.innerHTML
+        : body.textContent.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const style = isHtml
+        ? 'body{margin:0;background:#fff;}'
+        : "body{font-family:'Courier New',monospace;padding:40px;white-space:pre-wrap;line-height:1.7;color:#000;background:#fff;font-size:14px;}";
       const win = window.open('', '_blank');
-      win.document.write(`<html><head><title>Document — Codeline.AI</title><style>body{font-family:'Courier New',monospace;padding:40px;white-space:pre-wrap;line-height:1.7;color:#000;background:#fff;font-size:14px;}</style></head><body>${safe}</body></html>`);
+      win.document.write(`<html><head><title>Document — Codeline.AI</title><style>${style}</style></head><body>${inner}</body></html>`);
       win.document.close();
       win.print();
     }
